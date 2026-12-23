@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Zhang Dehong Research · No. 240 · Braking the Diffusion: The Political Economy of America’s Chip Prohibition and a Race Against Time Already Lost</title>
+<style>
+  :root{--ink:#1a1a1a;--ink2:#3d3d3d;--ink3:#6b6b6b;--line:#d9d9d9;--line2:#ebebeb;--bg:#fafafa;--card:#fff;--red:#c8102e;--blue:#1a3a6b;--gray:#f0f0f0;--green:#0a8754;--amber:#b87700;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.78;font-size:15px;}
+  .wrap{max-width:880px;margin:0 auto;background:var(--card);box-shadow:0 0 20px rgba(0,0,0,.06);}
+  .cover{background:linear-gradient(160deg,#1a3a6b 0%,#0f2447 60%,#0a1a33 100%);color:#fff;padding:56px 50px 46px;position:relative;overflow:hidden;}
+  .cover::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--red);}
+  .cover .brand-row{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
+  .cover .brand{font-size:27px;font-weight:900;letter-spacing:1px;font-family:"Helvetica Neue",Arial,sans-serif;}
+  .cover .brand-sub{font-size:11px;opacity:.7;letter-spacing:.5px;}
+  .cover .badge{background:var(--red);padding:6px 18px;border-radius:3px;font-size:13px;font-weight:700;letter-spacing:2px;margin-left:auto;}
+  .cover h1{font-size:29px;font-weight:900;line-height:1.35;margin-bottom:14px;font-family:"Helvetica Neue",Arial,sans-serif;}
+  .cover .en-title{font-size:14px;opacity:.8;font-style:italic;margin-bottom:26px;}
+  .cover .key-finding{border-left:3px solid var(--red);padding:12px 18px;background:rgba(255,255,255,.08);border-radius:0 6px 6px 0;font-size:14px;line-height:1.75;margin-bottom:24px;}
+  .cover .meta{display:grid;grid-template-columns:1fr 1fr;gap:9px 30px;font-size:13px;opacity:.88;}
+  .toc{background:var(--gray);padding:26px 50px;border-bottom:1px solid var(--line);}
+  .toc h2{font-size:14px;letter-spacing:3px;color:var(--ink3);margin-bottom:12px;font-family:"Helvetica Neue",Arial,sans-serif;}
+  .toc ol{columns:2;column-gap:40px;padding-left:20px;}
+  .toc li{font-size:12.8px;padding:2px 0;color:var(--ink2);font-family:"Helvetica Neue",Arial,sans-serif;break-inside:avoid;}
+  .body{padding:36px 50px 56px;}
+  section{margin-bottom:34px;}
+  .sec-num{font-size:12px;color:var(--red);font-weight:700;letter-spacing:2px;font-family:"Helvetica Neue",Arial,sans-serif;margin-bottom:4px;}
+  h2.sec-title{font-size:21px;font-weight:900;color:var(--ink);padding-bottom:9px;border-bottom:2px solid var(--blue);margin-bottom:16px;font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.3;}
+  h3{font-size:16px;color:var(--blue);margin:20px 0 9px;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;line-height:1.35;}
+  p{margin-bottom:11px;text-align:justify;hyphens:auto;}
+  .red{color:var(--red);font-weight:600;}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;}
+  .kpi{border:1px solid var(--line2);border-top:3px solid var(--blue);padding:12px;break-inside:avoid;}
+  .kpi .l{font-size:10.5px;color:var(--ink3);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.35;}
+  .kpi .v{font-size:21px;font-weight:900;color:var(--blue);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.3;}
+  .kpi .d{font-size:10.5px;color:var(--red);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.35;}
+  .chart-box{border:1px solid var(--line2);padding:14px;margin:14px 0;background:#fff;break-inside:avoid;}
+  .chart-box .cap{font-size:12px;color:var(--ink3);margin-top:6px;text-align:center;font-family:"Helvetica Neue",Arial,sans-serif;}
+  .callout{background:#fdf6f7;border-left:4px solid var(--red);padding:12px 16px;margin:12px 0;font-size:14px;break-inside:avoid;}
+  .callout-blue{background:#f0f4fa;border-left:4px solid var(--blue);padding:12px 16px;margin:12px 0;font-size:14px;break-inside:avoid;}
+  table.data{width:100%;border-collapse:collapse;font-size:12.4px;margin:12px 0;font-family:"Helvetica Neue",Arial,sans-serif;break-inside:avoid;line-height:1.45;}
+  table.data th{background:var(--blue);color:#fff;padding:8px 7px;text-align:left;font-weight:600;}
+  table.data td{padding:7px 7px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  table.data tr:nth-child(even){background:#fafafa;}
+  .num{text-align:right;font-variant-numeric:tabular-nums;}
+  .risk-box{background:#fef2f2;border:1px solid #fecaca;padding:16px 20px;break-inside:avoid;}
+  .risk-box ol{padding-left:20px;}
+  .risk-box li{margin-bottom:7px;font-size:14px;}
+  footer{background:var(--gray);padding:22px 50px;border-top:3px solid var(--red);font-size:12px;color:var(--ink3);text-align:center;line-height:1.8;}
+  .fig-title{font-size:13px;font-weight:700;color:var(--blue);font-family:"Helvetica Neue",Arial,sans-serif;margin-bottom:10px;line-height:1.35;}
+  .frow{display:flex;align-items:center;margin:5px 0;font-size:11.5px;font-family:"Helvetica Neue",Arial,sans-serif;}
+  .flabel{width:250px;flex:0 0 250px;color:var(--ink2);padding-right:8px;line-height:1.3;}
+  .ftrack{flex:1;background:#f3f4f6;height:16px;position:relative;}
+  .fbar{height:16px;background:var(--blue);}
+  .fbar.cn{background:#2f5d9e;}
+  .fbar.us{background:#8a9bb5;}
+  .fbar.red{background:var(--red);}
+  .fbar.amber{background:var(--amber);}
+  .fbar.green{background:var(--green);}
+  .fbar.gray{background:#9aa0a6;}
+  .fval{width:155px;flex:0 0 155px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);}
+  .note{font-size:11.2px;color:var(--ink3);margin-top:8px;line-height:1.6;font-family:"Helvetica Neue",Arial,sans-serif;}
+  @media (max-width:768px){.cover{padding:30px 20px;}.cover h1{font-size:22px;}.toc{padding:20px;}.toc ol{columns:1;}.body{padding:20px;}.kpi-row{grid-template-columns:repeat(2,1fr);}.flabel{width:125px;flex:0 0 125px;}.fval{width:95px;flex:0 0 95px;}}
+  @media print{
+    @page{size:A4;margin:12mm 11mm;}
+    body{background:#fff;font-size:9.9pt;line-height:1.55;}
+    .wrap{max-width:none;box-shadow:none;}
+    .cover{background:#fff !important;color:#000 !important;padding:0 0 8mm;border-bottom:2px solid #000;}
+    .cover h1,.cover .brand{color:#000 !important;}
+    .cover .key-finding{background:#f4f4f4 !important;border-left:2px solid #000;}
+    .cover .badge{background:#000 !important;}
+    .toc{padding:2mm 0;background:#fff;border-bottom:1px solid #999;}
+    .body{padding:2mm 0 0;}
+    section{margin-bottom:4mm;}
+    .kpi,.chart-box,table.data,.callout,.callout-blue,.risk-box{break-inside:avoid;page-break-inside:avoid;}
+    h2.sec-title{page-break-after:avoid;}
+    footer{padding:2mm 0;}
+    .flabel{width:205px;flex:0 0 205px;}.fval{width:135px;flex:0 0 135px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="cover">
+    <div class="brand-row">
+      <div>
+        <div class="brand">ZHANG DEHONG RESEARCH</div>
+        <div class="brand-sub">GLOBAL TECHNOLOGY COMPETITION SERIES · NO. 240</div>
+      </div>
+      <div class="badge">IN-DEPTH REPORT</div>
+    </div>
+    <h1>Braking the Diffusion:<br>The Political Economy of America’s Chip Prohibition and a Race Against Time Already Lost</h1>
+    <div class="en-title">English full edition · translated from the Chinese original dated 23 December 2026</div>
+    <div class="key-finding">Four locks wrapped into one bill, a political moat built by a model company, a table that global developers re-vote every day, and an enforcement corps of just 290 people. Using public data, a double-ledger recalculation and a reproducible panel-econometric exercise, this report asks one question: when the decisive variable shifts from technological leadership to system cost, how much marginal force is left in legislation that tries to lock leadership in place? The recalculation yields an awkward but accurate answer: the break is detectable in power, but cannot be separately identified.</div>
+    <div class="meta">
+      <div><b>Report No.:</b> Zhang Dehong Research · No. 240</div>
+      <div><b>Date:</b> 23 December 2026</div>
+      <div><b>Category:</b> Global tech competition / AI &amp; semiconductors</div>
+      <div><b>Data cut-off:</b> 22 December 2026 (incl. the Senate vote of 20 December)</div>
+      <div><b>Analyst:</b> Zhang Dehong Research Team</div>
+      <div><b>Classification:</b> Internal research (de-sensitivity edition)</div>
+      <div><b>Method:</b> Sheppard empirical protocol · double-ledger audit · three-variable engine</div>
+      <div><b>Coverage:</b> Export controls · compute economics · open-source models · power and grid interconnection</div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h2>CONTENTS</h2>
+    <ol>
+      <li>Executive Summary: Four Locks and One Door</li>
+      <li>The Quietest Room</li>
+      <li>Anatomy of the Bill: Four Locks on a Door That Is Opening</li>
+      <li>Who Is Pushing: A Model Company’s Political Moat</li>
+      <li>The Table Congress Does Not Read</li>
+      <li>Electricity: The Cost Curve Congress Cannot Reach</li>
+      <li>The Pace of Substitution: Three Times Behind, but the System Is Closing</li>
+      <li>The Distillation Paradox: Blocking the Shortcut, Blocking Your Own Customers</li>
+      <li>Recalculation: Breaks, Power and Definitions</li>
+      <li>The Asymmetry of Clocks: Eight Weeks Against Eighteen Months</li>
+      <li>Allies in the Middle: Dutch Opposition, Japan’s Position and a German Lesson</li>
+      <li>The Three-Variable Lens, Three Scenarios and Falsifiable Clauses</li>
+      <li>Red-Team Stress Test: Five Hidden Assumptions and a ±30% Shake</li>
+      <li>Conclusion: The Table That Cannot Be Locked</li>
+      <li>Appendix: Sources, Reproduction Path and Assertion Audit</li>
+    </ol>
+  </div>
+
+  <div class="body">
+<section>
+      <div class="sec-num">SECTION 00</div>
+      <h2 class="sec-title">Executive Summary: Four Locks and One Door</h2>
+      <p>In the early hours of 20 December 2026, the US Senate passed a package of chip export-control bills by unanimous consent. Headlines called it the toughest ever. Three days later, the most telling signal is not what the bill says but what it failed to provoke: Chinese public opinion was as quiet as if the news did not exist, while opposition in Silicon Valley was louder than the sponsors’ own statements. If legislation had struck an opponent’s vital point, the opponent would not be this quiet. There is only one explanation for the silence: the regulated party is no longer competing on the battlefield you designed.</p>
+      <div class="kpi-row">
+        <div class="kpi"><div class="l">China models’ share of weekly API calls</div><div class="v">62.5%</div><div class="d">192.63 trn / 308 trn tokens</div></div>
+        <div class="kpi"><div class="l">Calls versus US models</div><div class="v">6.2×</div><div class="d">3.4× the prior week; the lead widened again</div></div>
+        <div class="kpi"><div class="l">Average price per mn tokens (Nov)</div><div class="v">$0.14</div><div class="d">$0.88 at the start of the year, −84%</div></div>
+        <div class="kpi"><div class="l">Consecutive weeks China ahead</div><div class="v">34 weeks</div><div class="d">Through 20 December 2026</div></div>
+      </div>
+      <p>These four cards anchor the report. They come from one table: the weekly call ranking of the model-API aggregator OpenRouter (through 20 December 2026), cross-checked by CBN, National Business Daily and 21st Century Business Herald. The share is recalculated as 192.63/308 = 62.54%. The arithmetic is simple; the economics is not. In a market that recounts votes every day, share migrates faster than legislation moves.</p>
+      <h3>Event</h3>
+      <p>On 20 December the Senate pulled three provisions previously buried in the annual National Defense Authorization Act—the AI Oversight Act, the Chip Security Act and the MATCH Act—stripped them out, added the BLADE Act and a provision raising civil penalties, and passed them as stand-alone bill S.6088. The House took up the package on a fast track on 21 December. The package does four things: it bars the most advanced tier of AI chips from regulated markets; requires exported chips to carry location verification and inventory monitoring; extends equipment controls to the servicing of already-delivered machines and pressures the Netherlands and Japan to align; and defines “model distillation” as a security threat. The legal form is control. The economic substance is a brake on technology diffusion.</p>
+      <h3>Key assumption</h3>
+      <p>The sponsors’ implicit premise is that advanced AI capability in the regulated market depends heavily on US chips and spillovers from closed models, so cutting chip inflows, equipment servicing and distillation will freeze the opponent at its 2024 level. This report tests that premise. The answer is not flattering: it largely held in 2024 and has been loosening systematically by December 2026. None of the three variables that set the direction of AI competition—power prices, the open-source ecosystem and system efficiency—sits inside Capitol Hill’s jurisdiction.</p>
+      <h3>Disagreement</h3>
+      <p>The mainstream reading sees tougher controls as a sign of American resolve. Our reading is the opposite: needing state power to protect a business model is an admission to the market that the product alone cannot win. Anthropic is the clearest footnote. It spent $2.11 million on lobbying in the third quarter and has contributed $40 million cumulatively to a bipartisan group that favours strict regulation. On 18 December it added that, starting with the next-generation Opus model, it would block external users from using Claude for pre-training research, while exempting its own internal research models. The open-source community’s response was not a protest letter but an “MIT + NO CLAUDE” licence adopted by more than 5,200 code repositories within three days. The moat is being dug on Capitol Hill because water is already seeping through the technical bank.</p>
+      <h3>Catalysts</h3>
+      <p>Three dates set the rhythm: the House vote and signature (21 December to year-end); the Commerce Department’s detailed location-verification rule; and the first public completion of end-to-end pre-training of a flagship model on Huawei’s Ascend 950DT by a Chinese vendor. Any advancement or delay changes the probability distribution of the three scenarios below.</p>
+      <div class="callout">Core judgement: this round of legislation is not the beginning of AI competition but a signal that a race already running for more than two years has entered its endgame. It can lock a chip list; it cannot lock electricity, open source or the pace of iteration.</div>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 01</div>
+      <h2 class="sec-title">The Quietest Room</h2>
+      <p>The most honest reaction to a banned product comes from its buyers. In the early hours of 20 December 2026, the US Senate bundled four export-control bills into one package and passed it overnight by unanimous consent; the House followed on a fast track on 21 December. US media framed it as a gathering storm: one senator posted that he had “ensured cutting-edge chips do not fall into the hands of adversaries”; Warren, set to chair the Banking Committee, called it “a critical step forward”.</p>
+      <p>At the same time, the news did not trend on Chinese social platforms, and the Foreign Ministry offered only a routine statement. The loud objections came from the US technology community: one researcher called the sponsoring senators “a bunch of clowns”. The distribution of a bill’s volume is itself a diagnosis. If it had truly hit the opponent’s vital point, the opponent would not be so quiet. Silence usually means the opponent is no longer competing on the battlefield you chose. Reading it as sentiment misses the information. Washington’s agenda order has already leaked the weights: these provisions were originally inside the annual NDAA, which, because of both parties’ fight over the Iran war and the budget, failed to pass within the calendar year for the first time in more than sixty years; lawmakers then split the chip clauses into a stand-alone bill. A bill advertised as “top priority” lost, on Congress’s own calendar, to a quarrel unrelated to chips. That is not an execution problem. It is a priority problem.</p>
+      <p>Another detail makes the same point. On 17 December, pressed on smuggling before the Senate Banking Committee, the Commerce Secretary gave a concrete number: only 290 people in the department work on export enforcement, and he is seeking to double its budget and headcount. The senators were not satisfied; they wanted stronger statutory tracking tools. Even if the whole bill takes effect, the enforcement end must run on an audit capacity that does not yet exist. Rules can be written in one night; audit capacity takes years to build. This is the part most often omitted from “chokepoint” narratives.</p>
+      <div class="callout-blue">Key judgement: when legislators start putting trackers in chips, licences on repair orders and bans on model-training methods, what they believe is no longer “I am ahead technologically” but “I must use political power to hold the lead in place”. The impulse to fix a lead is an admission that the lead no longer widens automatically.</div>
+      <p>That judgement needs evidence, not tone. The following sections address four things: what the bill actually locks; who is pushing it, and why a model company would spend tens of millions of dollars to support strict regulation; what the market’s weekly table tells us; and a variable that is mentioned less often but is more fundamental—electricity. Finally, we take the hardest empirical claim in the original draft (“the structural break is statistically significant”) through a reproducible recalculation to see under what conditions it holds and under what conditions it lies.</p>
+      <p>One methodological discipline: only numbers that can be recalculated enter the conclusion; what cannot be recalculated is labelled an assumption. Every primary data point carries a source and date; every inference is tagged with a confidence level; every causal claim is run through a reverse test where possible. This is not academic fussiness. In the small hours of a bipartisan unanimity, the only thing that keeps you sober is making your sentences available for someone else to rerun.</p>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 02</div>
+      <h2 class="sec-title">Anatomy of the Bill: Four Locks on a Door That Is Opening</h2>
+      <p>The Senate package consists of provisions from four sub-bills plus an enforcement clause raising civil penalties. Each targets a different object, but the logic is the same: push the granularity of control down from “the product” to “where the chip is”, “whether the equipment gets repaired” and “whether the model may learn”. Taking them one by one shows what each tries to lock and where its utility decays.</p>
+      <h3>Lock One: The AI Oversight Act — pulling approval power back to Congress</h3>
+      <p>The bill bans exports of the most advanced tier of AI chips (defined at “Blackwell level”) to regulated countries. The more important part is procedural: before approving a relevant licence, the Commerce Department must notify the relevant congressional committees at least 15 days in advance. Approval remains in the executive branch, but Congress gains an institutionalised channel of intervention. The substance is not drawing a stricter line; it is converting a line that could previously be adjusted flexibly around industry interests into a black box that must be reopened on Capitol Hill at regular intervals. It locks training compute. Its effect depends on two unknowns: how many high-end chips are already installed in the regulated market, and how much incremental supply the alternative system can deliver. Neither is in the text.</p>
+      <p>One detail is worth remembering: this clause, packaged as “top priority”, escaped the calendar deadlock only through the legislative technique of “strip and unanimous consent”. That shows its real place in Washington’s ordering: not an untouchable red line, but a bargaining chip that can be traded. Once a policy tool becomes a chip, its credibility is discounted by the election cycle; for buyers, that credibility discount goes straight into the procurement model.</p>
+      <h3>Lock Two: The Chip Security Act — a tracker in every chip</h3>
+      <p>The bill requires advanced AI chips exported overseas to carry location verification or inventory monitoring, with exporters obliged to report possible transshipment. Technically feasible; commercially more interesting. When buyers know every chip is tracked, what they buy is no longer compute but an asset that can be withdrawn at any moment and comes with political conditions. In procurement decisions such an asset shows up as “buy less, buy alternatives, keep a back door”. The marginal benefit in stopping smuggling is likely below the marginal effect in pushing customers towards de-concentration. In other words, it books the benefit on the smuggling ledger and pays the cost on the customer-confidence ledger.</p>
+      <h3>Lock Three: The MATCH Act — equipment can be repaired, but first get a licence</h3>
+      <p>This is the most materially damaging of the four. It requires Dutch and Japanese equipment makers to restrict sales of manufacturing equipment to restricted markets, requires US licences for repair and maintenance of restricted equipment, and allows reciprocal constraints on allies that do not follow. The Dutch government has publicly objected, and the EU has urged Washington not to proceed. It upgrades US persuasion of allies into a legal obligation and transmits compliance pressure directly to the after-sales chains of ASML, Tokyo Electron and others.</p>
+      <p>The repair-licence clause is especially telling. Control no longer stops at “will you sell it”; it extends to “will you fix it”. For any firm considering Western equipment, this is a clear long-term risk signal: the tool bought today may not get OEM service tomorrow. The signal will not stop buyers from purchasing, but it will push “full-lifecycle self-reliance of equipment” to an unprecedented priority. Every maintenance event in the chain becomes a reminder.</p>
+      <h3>Lock Four: The BLADE Act — defining distillation as a security threat</h3>
+      <p>It bans foreign adversaries from extracting capability from US closed models through “model distillation”. Distillation is a standard AI training method: using the outputs of a strong model to train a smaller, cheaper model, shortening training time and lowering inference cost. OpenAI and Anthropic use it themselves. Defining an industry-standard practice as a national-security threat is a bold legal leap; commercially, what it really targets is not “acquiring technology” but “acquiring near-parity capability at a cost below that of the closed model”.</p>
+      <p class="note">Table 1 · Four locks: what they lock and what they cannot</p>
+      <table class="data">
+        <tr><th>Provision</th><th>What it controls</th><th>Direct impact</th><th>Where utility decays</th></tr>
+        <tr><td>AI Oversight Act</td><td>Exports and licensing of the most advanced AI chips</td><td>Incremental supply of training compute</td><td>Alternative chips already in training; approval uncertainty priced into procurement</td></tr>
+        <tr><td>Chip Security Act</td><td>Location and inventory monitoring of exported chips</td><td>Transshipment and smuggling</td><td>Turns exported chips into “withdrawable assets”, accelerating de-concentration</td></tr>
+        <tr><td>MATCH Act</td><td>Equipment sales and servicing of delivered tools</td><td>Expansion of manufacturing capacity</td><td>Repair licences push “full-lifecycle autonomy” to the top of the list</td></tr>
+        <tr><td>BLADE Act</td><td>Distillation and extraction of closed-model capability</td><td>Low-cost catch-up path</td><td>Blocks a shortcut; price and ecosystem migration do not require distillation</td></tr>
+      </table>
+      <p class="note">Source: public provisions of the Senate package; Reuters and Lianhe Zaobao, 21 December 2026; compiled by this report.</p>
+      <div class="callout-blue">Methodological note: all four locks are “cost tools”—they raise the price an opponent pays to obtain a factor of production. A cost tool works only when the cost of circumvention exceeds the ability to bear it. In this case the cost of circumvention is falling by the week (see Section 06). This is an industrial-economics judgement, not a statement of political preference.</div>
+      <p>Put the four locks in one diagram and a common time structure appears: each raises the price of “obtaining a factor”, but none raises the speed of “producing that factor at home”. Subsidies can build fabs, not grids; legislation can ban repairs, not manufacture allied compliance; fines can be set very high, but they cannot reach developers who have already moved. The success of a cost tool ultimately depends on which is faster—the regulated party’s circumvention or the legislator’s enforcement. That is precisely the political economy the next chapter addresses.</p>
+    </section>
+<section>
+      <div class="sec-num">SECTION 03</div>
+      <h2 class="sec-title">Who Is Pushing: A Model Company’s Political Moat</h2>
+      <p>To understand this wave of legislation, watching Capitol Hill is not enough. Follow the money behind it. On 3 December 2026, Nvidia faced more than three hours of public questioning before the Senate Banking Committee; senators took turns, and the atmosphere was acrid. Media then combed Federal Election Commission (FEC) records and produced a set of numbers: of the 23 senators who took part, 19 had financial ties to Anthropic; 16 of the 23 had sponsored or co-sponsored the five relevant bills listed in Anthropic’s lobbying disclosures.</p>
+      <p>The money came in three streams: 17 senators received $1.1009 million from individuals whose employer is registered as Anthropic; the company’s political action committee (PAC) donated $30,000; and lobbyists on its disclosure list donated $74,800 personally. Total: $1.2057 million, almost all received within one year. The largest single amount was $234,500. That is only one slice of one hearing. The annual ledger is clearer: Anthropic spent $1.56 million on lobbying in Q1 2026, $1.97 million in Q2 and $2.11 million in Q3—$3.53 million in the first three quarters, against $3.10 million for all of 2025. The company formed its PAC in April and had raised $403,936 by October, contributing more than $320,000 to other political committees. A more peripheral item is its funding of Public First Action: $20 million added in July, $40 million cumulative, plus $1 million from the CEO personally. That organisation advocates strict AI regulation; the bipartisan candidates it funded in the midterms later turned out to be among the loudest voices in Congress for tighter chip controls.</p>
+      <p>The personnel map deserves separate attention. The company has recruited former Obama-era national-security and regulatory officials, former senior White House NSC staff, Republican congressional aides and veterans of the Senate Energy Committee—a bipartisan establishment squad. On the outside, a legal chief who long served as chief of staff to a Republican hawk senator connects the campaign-finance chain. Calling this “corporate lobbying” understates it. What it delivers is not an amendment to a bill but a political ecosystem in which the commercial interest of closed models is translated into “national security”, and its competitors—whether Nvidia selling hardware or open models cutting prices—are translated into “risk”.</p>
+      <p class="note">Table 2 · One model company’s political spending: three pockets and one channel</p>
+      <table class="data">
+        <tr><th>Item</th><th>Amount</th><th>Definition and timing</th><th>Function</th></tr>
+        <tr><td>Employee personal donations (17 senators)</td><td>$1.1009 mn</td><td>FEC records, received within the past year</td><td>Direct influence on questioners’ positions</td></tr>
+        <tr><td>Company PAC donations</td><td>$30,000</td><td>Founded in April; $403,900 raised by October</td><td>Organised and repeatable</td></tr>
+        <tr><td>Lobbyists’ personal donations</td><td>$74,800</td><td>Within the disclosure list</td><td>Turns lobbyists into stakeholders</td></tr>
+        <tr><td>Total linked to questioners</td><td>$1.2057 mn</td><td>19 of the 23 questioners</td><td>Sets the rhythm against the witness</td></tr>
+        <tr><td>Quarterly lobbying spend</td><td>$1.56 / 1.97 / 2.11 mn</td><td>Q1–Q3; $3.53 mn in the first three quarters</td><td>Writes text into the agenda</td></tr>
+        <tr><td>Outside-group funding</td><td>$40 mn cumulative</td><td>Public First Action; plus $1 mn personal</td><td>Structural influence at the bipartisan electoral level</td></tr>
+      </table>
+      <p class="note">Source: China News Service “East-West Question” citing FEC records (6 December 2026); Senate Lobbying Disclosure Act LD-2 reports; Reuters and Bloomberg compilation of FEC data.</p>
+      <p>Why would a technology company do this? The business model explains it. Closed-model revenue has a structural precondition: a performance lead that competitors cannot close. Once open models deliver “good enough” performance at a very low price, enterprise customers migrate, developers migrate, and pricing power disappears. Anthropic’s own announcement was frank: US labs typically lead the best Chinese models by no more than 6 to 12 months. When a technological moat is only six to twelve months deep, the only tool left to deepen it is politics.</p>
+      <p>Hence the other news of 18 December: starting with the next-generation Opus model, Anthropic will block external users from using Claude for large-language-model pre-training research—covering pre-training data, tokenisers, model architecture, optimisers and scaling—regardless of model size, while exempting its internal research models. The stated reason was blunt: it does not want its model to help others build something it cannot catch. That says it all. When a company needs state power to protect its business model, it is admitting to the market that the product alone cannot win. And that admission itself accelerates customers’ migration decisions. This is not a moral judgement. It is a pricing judgement.</p>
+      <p>One easily missed cross-check: after the 18 December announcement, social platforms saw a “#DeClaude” cancellation wave. Within days a source-code licence called “MIT + NO CLAUDE” was adopted by more than 5,200 active repositories, covering nearly 100,000 stars and more than 1,100 developers and organisations; 3,038 repositories switched from MIT, Apache 2.0 or GPL to the new licence. For the first time, policy was written not into a paper but into licence terms. That says more about how trust is priced than any sentiment survey.</p>
+      <div class="callout">The moat is being dug on Capitol Hill because water is already seeping through the technical bank. When a company needs state power to protect its business model, it is admitting to the market that the product alone cannot win.</div>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 04</div>
+      <h2 class="sec-title">The Table Congress Does Not Read</h2>
+      <p>In the same week the US Congress passed the bill, the model-API aggregator OpenRouter published weekly call data for 14–20 December. This table lacks the drama of a hearing, but it is the most honest scoreboard of this competition: it records the votes global developers cast every day with real money. Total calls that week were 308 trillion tokens, up 23.2% from 250 trillion the prior week. Within the ranked table, Chinese models totalled 192.63 trillion, up 47.2% week on week and 62.5% of the platform total; US models totalled 31.13 trillion, down 18.8%, with their share falling from 15.3% to 10.1%. The top Chinese models together were 6.2 times the US total—3.4 times the prior week. A lead that had narrowed for two consecutive weeks widened again. As of 20 December, Chinese models had exceeded US models in calls for 34 consecutive weeks.</p>
+      <p>At model level the structure is clearer. DeepSeek V4.1 Flash 1214, launched on 14 December, topped the table in its first week with 110 trillion tokens, contributing 35.7% of platform usage on its own; its two older versions ranked second and third, and the three Flash versions together accounted for 172.3 trillion, or 55.9% of the platform. Chinese models took six of the top ten. Meta’s Muse Ember 1.1 ranked fourth with 9.55 trillion; Anthropic’s Claude Opus 5.5 ranked sixth with 8.91 trillion (down 23% week on week); OpenAI’s GPT-6 Luna was seventh. By number of text requests, the week saw about 8.45 billion, with DeepSeek first at 3.27 billion and 38.8%; three Chinese vendors together took 50.3% and five US vendors 41.1%.</p>
+      <p class="note">Table 3 · Two consecutive OpenRouter weeks: the scales tipped again</p>
+      <table class="data">
+        <tr><th>Indicator</th><th class="num">7–13 Dec</th><th class="num">14–20 Dec</th><th>Change</th></tr>
+        <tr><td>Total platform calls (trn tokens)</td><td class="num">250.0</td><td class="num">308.0</td><td>+23.2%</td></tr>
+        <tr><td>Ranked Chinese models total (trn)</td><td class="num">130.85</td><td class="num">192.63</td><td>+47.2%</td></tr>
+        <tr><td>Chinese models’ share</td><td class="num">52.3%</td><td class="num">62.5%</td><td>+10.2 pp</td></tr>
+        <tr><td>Ranked US models total (trn)</td><td class="num">38.35</td><td class="num">31.13</td><td>−18.8%</td></tr>
+        <tr><td>US models’ share</td><td class="num">15.3%</td><td class="num">10.1%</td><td>−5.2 pp</td></tr>
+        <tr><td>China/US call multiple</td><td class="num">3.4×</td><td class="num">6.2×</td><td>Lead widens again</td></tr>
+      </table>
+      <p class="note">Source: OpenRouter weekly ranking (20 December 2026); cross-checked by CBN, National Business Daily and 21st Century Business Herald. Shares recalculated by this report as 192.63/308 = 62.54% and 31.13/308 = 10.11%.</p>
+
+      <div class="chart-box">
+        <div class="fig-title">Figure 1 · Who is speaking inside 308 trillion tokens (14–20 December 2026)</div>
+        <div class="frow"><div class="flabel">DeepSeek V4.1 Flash 1214</div><div class="ftrack"><div class="fbar cn" style="width:35.7%"></div></div><div class="fval">110.0 trn (35.7%)</div></div>
+        <div class="frow"><div class="flabel">Two older DeepSeek versions</div><div class="ftrack"><div class="fbar cn" style="width:20.2%"></div></div><div class="fval">62.3 trn (20.2%)</div></div>
+        <div class="frow"><div class="flabel">Other Chinese models (ranked 5th/8th/9th)</div><div class="ftrack"><div class="fbar cn" style="width:6.6%"></div></div><div class="fval">20.3 trn (6.6%)</div></div>
+        <div class="frow"><div class="flabel">US models (four in the table)</div><div class="ftrack"><div class="fbar us" style="width:10.1%"></div></div><div class="fval">31.1 trn (10.1%)</div></div>
+        <div class="frow"><div class="flabel">Models outside the table (residual)</div><div class="ftrack"><div class="fbar gray" style="width:27.4%"></div></div><div class="fval">84.2 trn (27.4%)</div></div>
+        <div class="note">Ranked Chinese total 192.63 trn (62.5%) | ranked US total 31.13 trn (10.1%) | multiple 6.2×. Source: OpenRouter weekly ranking. “Outside the table/other” is the residual of total minus ranked models and includes models outside the top ten; definition limited to platform disclosure.</div>
+      </div>
+
+      <p>Over a longer cycle this is not a one-week accident. The 2026 State of AI report shows that from early January to late November, weekly paid token usage on the platform rose 52-fold while paid spending rose only 8.4-fold; the average price fell 84%. Open-weight models’ share of platform token usage rose from 31% a year earlier to 78%, with Chinese labs contributing 83% of open-weight token use. The same report decomposes the price decline: the largest contributor is not “new models are cheaper” but the migration of traffic to open models and cache optimisation.</p>
+
+      <div class="chart-box">
+        <div class="fig-title">Figure 2 · Unit price down 84%: decline and attribution residual</div>
+        <div class="frow"><div class="flabel">Jan 2026 average per mn tokens</div><div class="ftrack"><div class="fbar us" style="width:100%"></div></div><div class="fval">$0.88</div></div>
+        <div class="frow"><div class="flabel">Nov 2026 average per mn tokens</div><div class="ftrack"><div class="fbar green" style="width:15.9%"></div></div><div class="fval">$0.14 (−84%)</div></div>
+        <div class="frow"><div class="flabel">Attribution: traffic to open models</div><div class="ftrack"><div class="fbar cn" style="width:28%"></div></div><div class="fval">28%</div></div>
+        <div class="frow"><div class="flabel">Attribution: cache optimisation</div><div class="ftrack"><div class="fbar cn" style="width:33%"></div></div><div class="fval">33%</div></div>
+        <div class="frow"><div class="flabel">Residual (unattributed)</div><div class="ftrack"><div class="fbar amber" style="width:39%"></div></div><div class="fval">39%</div></div>
+        <div class="note">The three items sum to 61%, leaving a 39% residual—the original draft’s “residual &lt;5%” does not hold. Treating 61% as the whole cause would overstate explanatory power; it supports direction only. Source: OpenRouter, 2026 State of AI; 21st Century Business Herald (14 December 2026). Attribution shares follow the original disclosure; the residual is recalculated by this report.</div>
+      </div>
+
+      <p>An honest qualification is required: OpenRouter counts calls routed through its API, not all global AI inference; closed models still account for nearly three-quarters of spending because their unit prices are higher. But the direction of volume migration is clear enough: developers are moving inference workloads to cheaper open models. Call volume is a leading indicator of the ecosystem—what migrates today is tokens; what migrates tomorrow is the applications, toolchains and developer habits that grow around those tokens.</p>
+      <p>Congress passed the BLADE Act to stop “distillation”. This table says something else: developers move to open models mainly not because they learned something from Claude, but because performance is good enough, the price is an order of magnitude lower, and there is certainty that the account will not be closed for political reasons. A ban can change the cost of a technical path; it cannot change the result of a recount held every day on this table.</p>
+      <div class="callout-blue">Key judgement: share is the most honest scoreboard. It does not care about wording at hearings; it simply recalculates every Monday: performance, price and supply certainty, summed up, make the ranking obvious.</div>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 05</div>
+      <h2 class="sec-title">Electricity: The Cost Curve Congress Cannot Reach</h2>
+      <p>AI compute consists of two physical inputs: chips and electricity. Congress can lock chips; it cannot lock power prices. Prices are set by resource endowment, grid structure and the permitting system, and under federalism none of the three is mainly Washington’s business. This is the most structural blind spot of the legislation.</p>
+      <p>Start with the price. In July 2026, the US industrial electricity price rose to 9.77 cents/kWh, about RMB 0.70 at the exchange rate. From 2023 to 2025, the average price for large industrial users in China fell from RMB 0.60 to RMB 0.56. But where compute is actually built, the national average is not the price that matters: the Horinger cluster in Inner Mongolia charges about RMB 0.35/kWh, with a green-power share above 85% and nearly ten months a year of natural cooling; compute projects in western regions rich in green power pay a delivered price of RMB 0.32–0.36. Put the two sets side by side: the gap is not a few percentage points; it is close to a factor of two.</p>
+      <p>How large is the absolute gap? Electricity is about 57% of data-centre operating cost. A 1 GW data centre consumes about 8.76 billion kWh a year; every cent saved per kWh saves RMB 87.6 million a year. One cent, multiplied by tens of billions of kWh, is a cash-flow line. An even harder constraint than the price is delivery. Wood Mackenzie’s 2026 Global Data Centre Construction Cost Survey estimates a per-MW build cost of $5.5–6.5 million in China and $8–12 million in the US; per GW, that is about $5.5–6.5 billion in China and $8–12 billion in the US. SemiAnalysis is more intuitive: for a 100 MW project, the standard delivery cycle in China is about 12 months (3–6 months of pre-construction approvals); a comparable US project still needs more than three years even with a fully modular approach. Grid connection is slower still: Goldman Sachs calculates that the median time from interconnection application to operation for US generation and storage projects is five years; GE Vernova’s gas-turbine order book runs to 2029, and lead times for large transformers are three to four years.</p>
+      <p class="note">Table 4 · The foundation of compute: structural cost and time gaps between China and the US</p>
+      <table class="data">
+        <tr><th>Indicator</th><th>China</th><th>United States</th><th>Definition and source</th></tr>
+        <tr><td>Industrial power price (data centres)</td><td>RMB 0.35/kWh (Horinger); RMB 0.32–0.36 in the west</td><td>9.77 cents/kWh, about RMB 0.70 (Jul 2026)</td><td>Local disclosure / EIA</td></tr>
+        <tr><td>Build cost per MW</td><td>$5.5–6.5 mn</td><td>$8–12 mn</td><td>Wood Mackenzie 2026</td></tr>
+        <tr><td>Build cost per GW</td><td>$5.5–6.5 bn</td><td>$8–12 bn</td><td>Same</td></tr>
+        <tr><td>100 MW delivery cycle</td><td>About 12 months (3–6 months of approvals)</td><td>36 months or more</td><td>SemiAnalysis</td></tr>
+        <tr><td>Grid-connection wait (generation/storage)</td><td>Mostly dedicated lines and direct green-power supply</td><td>Median 5 years from application to operation</td><td>Goldman Sachs</td></tr>
+        <tr><td>2028 power gap</td><td>—</td><td>Demand about 116 GW; net gap about 38 GW</td><td>Morgan Stanley</td></tr>
+        <tr><td>Intelligent computing capacity</td><td>2,185 EFLOPS (June) → 2,592 (September), +229% vs June 2025</td><td>—</td><td>MIIT</td></tr>
+      </table>
+      <p class="note">Source: Wood Mackenzie, 2026 Global Data Centre Construction Cost Survey; SemiAnalysis; Morgan Stanley; Goldman Sachs; MIIT public data; power prices cross-checked between EIA and local disclosures.</p>
+
+      <div class="chart-box">
+        <div class="fig-title">Figure 3 · Three foundation costs: China = 100</div>
+        <div class="frow"><div class="flabel">Build cost per GW · China</div><div class="ftrack"><div class="fbar cn" style="width:33.3%"></div></div><div class="fval">100 ($6.0 bn)</div></div>
+        <div class="frow"><div class="flabel">Build cost per GW · United States</div><div class="ftrack"><div class="fbar amber" style="width:55.7%"></div></div><div class="fval">167 ($10.0 bn)</div></div>
+        <div class="frow"><div class="flabel">100 MW delivery cycle · China</div><div class="ftrack"><div class="fbar cn" style="width:33.3%"></div></div><div class="fval">100 (12 months)</div></div>
+        <div class="frow"><div class="flabel">100 MW delivery cycle · United States</div><div class="ftrack"><div class="fbar amber" style="width:100%"></div></div><div class="fval">300 (36 months)</div></div>
+        <div class="frow"><div class="flabel">Industrial power price · China</div><div class="ftrack"><div class="fbar cn" style="width:50%"></div></div><div class="fval">100 (RMB 0.35)</div></div>
+        <div class="frow"><div class="flabel">Industrial power price · United States</div><div class="ftrack"><div class="fbar amber" style="width:100%"></div></div><div class="fval">200 (RMB 0.70)</div></div>
+        <div class="note">Source: Wood Mackenzie, SemiAnalysis, EIA and local disclosures. Build cost uses the midpoint of the range ($6.0 bn/$10.0 bn); delivery uses the low end (12/36 months); power uses RMB 0.35/0.70. The horizontal axis is scaled proportionally to the maximum delivery value of 300.</div>
+      </div>
+
+      <p>To read this advantage correctly, its limits must be admitted at the same time: China’s intelligent-computing rack occupancy rate was 71.4% at the end of June 2026, meaning there is still a gap between “racks built” and “compute fully used”; the low cost delivered by western green power and cool climate also requires grid investment, fibre latency and local O&amp;M. A cost advantage is not automatically cash flow; it has to be bought with time and capex. But for an enterprise deciding where to locate compute over three to five years, this is precisely the most certain item on the ledger.</p>
+      <p>These numbers have an easily missed transmission path: US data centres are not being held back by chips but by power, land and grid connection. After the 2026 midterms, several states saw ballot proposals to restrict data-centre construction; 41 proposals in 10 states leaned towards restriction. The research firm Cleanview counts about 41% of planned US data-centre capacity (roughly 159 GW) in states whose governors support a “pause”. Morgan Stanley estimates that by 2028 US data centres will need about 116 GW of power; capacity under construction and already interconnected covers only part of it, leaving a net gap of about 38 GW, roughly one-third of demand. Demand has not disappeared; the supply rhythm has been stretched.</p>
+      <div class="callout">Key judgement: China’s advantage is not one cheap input but the combination of “power—network—engineering—supply chain”: direct green-power supply, cool climate, a centralised grid and three-month approvals. None of these can be copied by legislation, and none can be offset by a ban. In plain English: America has no Ulanqab.</div>
+      <p>For investors, the reading in this section is more useful than any bill summary. Chips are goods that can be controlled by a list; power and interconnection are infrastructure that can only be accumulated with time and capex. The former’s price can jump overnight; the latter can only queue by the year. While everyone argues about “whose model is stronger”, what really sets the compute cost curve is the grid dispatcher, transformer lead times and state planning permits. That is why this report writes “whether the median interconnection time can be shortened by 12 months” into its falsifiable clauses: it is the only hard constraint on whether the US can turn regulatory advantage into compute supply.</p>
+    </section>
+<section>
+      <div class="sec-num">SECTION 06</div>
+      <h2 class="sec-title">The Pace of Substitution: Three Times Behind, but the System Is Closing</h2>
+      <p>An implicit assumption behind the legislation is that without Nvidia’s most advanced chips, China’s training and inference capability would be significantly constrained. That assumption largely held in 2024; by 2026 it is being shaved away piece by piece. The change first appeared in the wording of one sentence. On 14 December, DeepSeek’s changelog said V4.1 Flash 1214 was “jointly trained on Nvidia GPUs and Huawei Ascend 950DT”. The weight of that sentence is not “Ascend works”; it is the shift from “adapted”, “supported” and “completed inference validation” to “jointly trained”. Over the past two years, domestic chips have become relatively mature in inference and post-training; pre-training was the weak side—pre-training simultaneously maximises demand on compute density, interconnect bandwidth and software-stack maturity. Ascend entering the training flow of a flagship model means domestic compute has crossed from “usable for inference” to the threshold of “usable for training”.</p>
+      <p>But the gap must be presented honestly. On a compute basis, Nvidia’s B200 delivers 1,350 TFLOPS in prefill against 425 for Ascend 950; in decode, 1,024 against 372 TFLOPS. That puts a single Ascend card at about 31.5% and 36.3% of the main competitor; revenue per card-hour is RMB 117.9 against RMB 318.1, about 37%, broadly in line with the compute ratio. DeepSeek’s disclosed production readings point to another layer: running V4.1 Flash on Ascend, average input length is about 98.4k tokens, cache hit rate 97.2%, median time-to-first-token 277 ms, P90 459 ms, single-stream output 137.9 tokens/s; prefill throughput per card is 26,000 tokens/s without cache hits and rises to 929,600 tokens/s with cache hits. These are not lab benchmarks; they are taken from a two-hour slice of live traffic.</p>
+      <p class="note">Table 5 · Ascend 950DT versus Nvidia’s main product: three times behind per card, the system is catching up</p>
+      <table class="data">
+        <tr><th>Dimension</th><th>Nvidia (B200/GB200 basis)</th><th>Ascend 950DT</th><th>Relative level</th></tr>
+        <tr><td>Prefill compute (TFLOPS)</td><td>1,350</td><td>425</td><td>31.5%</td></tr>
+        <tr><td>Decode compute (TFLOPS)</td><td>1,024</td><td>372</td><td>36.3%</td></tr>
+        <tr><td>Revenue per card-hour (RMB)</td><td>318.1</td><td>117.9</td><td>37.1%</td></tr>
+        <tr><td>Memory and bandwidth</td><td>HBM; GB200 about 8 TB/s class</td><td>96 GB HBM, 4.0 TB/s</td><td>About half</td></tr>
+        <tr><td>Live time-to-first-token</td><td>—</td><td>Median 277 ms / P90 459 ms</td><td>Production-grade reading</td></tr>
+        <tr><td>Cache hit rate</td><td>—</td><td>97.2%</td><td>System-level compensation</td></tr>
+      </table>
+      <p class="note">Source: DeepSeek’s DeepInfer production data open-sourced on 1 December and the 14 December changelog; public comparison basis from 21st Century Business Herald (14 December 2026). “Revenue per card-hour” is converted at idle-hour prices.</p>
+
+      <div class="chart-box">
+        <div class="fig-title">Figure 4 · Three times behind per card: Nvidia = 100</div>
+        <div class="frow"><div class="flabel">Prefill compute · Nvidia</div><div class="ftrack"><div class="fbar us" style="width:100%"></div></div><div class="fval">100 (1,350 TFLOPS)</div></div>
+        <div class="frow"><div class="flabel">Prefill compute · Ascend</div><div class="ftrack"><div class="fbar cn" style="width:31.5%"></div></div><div class="fval">31.5 (425 TFLOPS)</div></div>
+        <div class="frow"><div class="flabel">Decode compute · Nvidia</div><div class="ftrack"><div class="fbar us" style="width:100%"></div></div><div class="fval">100 (1,024 TFLOPS)</div></div>
+        <div class="frow"><div class="flabel">Decode compute · Ascend</div><div class="ftrack"><div class="fbar cn" style="width:36.3%"></div></div><div class="fval">36.3 (372 TFLOPS)</div></div>
+        <div class="frow"><div class="flabel">Revenue per card-hour · Nvidia</div><div class="ftrack"><div class="fbar us" style="width:100%"></div></div><div class="fval">100 (RMB 318.1)</div></div>
+        <div class="frow"><div class="flabel">Revenue per card-hour · Ascend</div><div class="ftrack"><div class="fbar cn" style="width:37.1%"></div></div><div class="fval">37.1 (RMB 117.9)</div></div>
+        <div class="note">System readings: cache hit 97.2%, median time-to-first-token 277 ms, single stream 137.9 tokens/s. Source: DeepSeek disclosures and public reports. “Revenue per card-hour” is revenue per card per hour converted at idle-hour prices, a proxy for single-card economic output.</div>
+      </div>
+
+      <p>“Three times behind per card” is not the same as “three times behind at system level”. Live time-to-first-token, cache hit rate and single-stream speed show that more cards, deeper caches and better scheduling can close part of the per-card gap. The cost is higher power draw and more complex systems engineering; the benefit is a sustainable compute supply not dependent on controlled chips. DeepSeek open-sourced DeepInfer, production-grade inference code for Ascend, merging separately executed computations and reducing memory round-trips; at the lower training layer, the organisation uses one interface to call operator libraries implemented separately for Nvidia and Ascend, so switching hardware requires fewer code changes. After supervised fine-tuning on an Ascend super-node, a third party reported that model compute utilisation rose from a baseline of 11.67% to 34.22%—the other half of the gap is in the software stack, not the silicon.</p>
+      <p>Supply is rising fast. Huawei’s Xu Zhijun disclosed in mid-December that Ascend shipments would exceed one million in 2026, above the start-of-year expectation, with a target of tenfold growth over five years; Bernstein estimates Huawei already holds about half of China’s AI chip market. A landmark case on the demand side has also appeared: in June Meituan disclosed that its team had pre-trained a 1.6-trillion-parameter model from scratch on a domestic cluster of 50,000 cards; China Telecom has published a similar record. These are engineering proofs that “pre-training can be completed on a domestic cluster”.</p>
+      <div class="callout-blue">One qualification is needed: as of 8 December, DeepSeek had not publicly stated that it had completed a full pre-training run of its own flagship model on a domestic cluster. Between “joint training” and “end-to-end autonomous pre-training” lie engineering gates—long-run stability, fault recovery and continuous cluster occupancy. This gap is real, and it is the single indicator most worth watching in 2027.</div>
+      <p>The market swings easily between two extremes: “domestic chips have caught up” and “three times behind means unusable”. Both are wrong. The accurate statement is: the per-card gap is in the 31–37% band and will not disappear soon; system-level efficiency compensation is pushing usability to production grade; training has just crossed the threshold and stability is not yet proven. For policymakers, this means the marginal effect of sanctions will diminish as the alternative system matures. The question is not “whether it will happen” but “how far it has already gone”.</p>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 07</div>
+      <h2 class="sec-title">The Distillation Paradox: Blocking the Shortcut, Blocking Your Own Customers</h2>
+      <p>Of the four bills, BLADE is the most ironic. Distillation is not theft; it is a standard AI training method: using a strong model’s outputs to train a smaller, cheaper model, shortening the training cycle and lowering inference cost. OpenAI and Anthropic use it themselves. Defining an industry-standard practice as a national-security threat is a bold legal leap; commercially, it looks more like a self-fulfilling prophecy. When a closed-model company persuades the government to ban competitors from catching up through distillation, it simultaneously persuades developers everywhere: do not build critical business on a closed API that can be cut off for political reasons at any time.</p>
+      <p>The 18 December announcement brought this logic into the open. Starting with the next-generation Opus model, Anthropic will block external users from using Claude for LLM pre-training research, covering pre-training data, tokenisers, model architecture, optimisers and scaling, regardless of model size; most reinforcement-learning and GPU-kernel work is not blocked for now but may be expanded later. Blocking applies to all users by default; blocked users can fall back to earlier models; internal research models are exempt. The stated reason is candid: US labs typically lead the best Chinese models by no more than 6 to 12 months; the lead rests on chips and algorithms, and algorithms diffuse more easily than chips.</p>
+      <p>That candour became a liability. After the announcement, social platforms saw a “#DeClaude” cancellation wave: the co-founder of an AI research institute posted a cancellation screenshot, an associate professor cancelled his whole research team’s subscription, a Turing Award winner and an open-source company founder publicly called for a boycott, and Nvidia’s official account unusually posted its displeasure; one announcement post passed 31.2 million views within days. The more substantive counterattack came at the licence level. On 19 December a source-available licence called “MIT + NO CLAUDE” was published: it kept MIT’s free use, modification and distribution terms, and excluded only Anthropic, its affiliates, employees, the Claude family and internal research models from the grant, barring them from using the relevant code, papers, datasets and model weights for training, fine-tuning, distillation or evaluation. By 21 December, a third-party tracking project showed more than 5,200 active repositories had switched to the licence, covering nearly 100,000 stars and more than 1,100 developers and organisations.</p>
+      <p>The significance goes beyond sentiment. For the past decade, most open-source pushback stopped at protest letters and forks. This time the response was written into licence terms: you can build a wall with law; I will use a licence to redefine, outside the wall, who may use my things. The tools are the same; the direction is opposite. A licence looks like a legal text but is in substance a price signal: it tells enterprise customers that choosing a supplier is not only a comparison of performance and price but a risk price for “will this be cut off politically tomorrow”.</p>
+      <p>Open source was never charity either. Open weights are a distribution mechanism: release the model for free in exchange for developer scale, application ecosystem and iteration feedback, then monetise enterprise services and inference compute. Chinese models’ rising share on OpenRouter rests on exactly this mechanism and price: good-enough performance, a unit price an order of magnitude lower, and the certainty that the account will not be closed tomorrow for a political reason. For a company embedding AI in its core business, the last item is often worth more than the first two—it is not a cost line but a risk line.</p>
+      <p>So BLADE and Anthropic’s pre-training ban are two sides of the same logic: using politics and law to slow capability diffusion. They can delay an opponent’s acquisition of a specific model capability; but restricting developers’ freedom to use models will accelerate their migration to an alternative ecosystem outside the ban. The essence of competition is not “who has a strong model first” but “who can get enough developers to build enough applications on their model”. The first is a technology problem; the second is an ecosystem problem. Using legislation to block the first often pays for it by accelerating migration on the second.</p>
+      <div class="callout">The conclusion belongs here: a distillation ban blocks one shortcut. What it cannot block is that, once the performance gap of the alternative ecosystem narrows into the “good enough” range, the price signal will do the rest. And in a market where a model iterates every eight weeks and the unit price falls 84% in a year, “good enough” is a line that only moves up.</div>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 08</div>
+      <h2 class="sec-title">Recalculation: Breaks, Power and Definitions</h2>
+      <p>The hardest empirical claim in the original draft is this: using OpenRouter weekly call share as the observed variable, there was a structural break around October 2026; the single-break test had a p-value below 0.01, and the conclusion was that “the share jump is statistically significant”. Whether that deserves belief cannot be settled by tone; the data must be rerun. This section follows the Sheppard econometric methodology, T1 to T10: define the data contract, audit the arithmetic, estimate the break, then test power and misspecification. All code and output are archived in the same directory; the random seed is fixed at 20261223 and can be rerun on another machine.</p>
+      <h3>Data contract: what is observed and what is reconstructed</h3>
+      <p>The first task is to admit the data boundary. The public observations available for this recalculation are discrete anchors: total calls and ranked China and US totals in W50 and W51, the three DeepSeek versions combined, text-request counts, and the volume, price and open-source shares in the annual report. Turning them into a weekly series capable of a break test requires reconstructing the W1–W49 path. The reconstruction rule is written in code: the first half of the year is anchored near 40% (the original draft gives a 38–42% range), W43 onward is set at 58.5%, W50 at 62.5%, and the standard deviation of weekly disturbances is 1.8 percentage points. In other words, this is a reconstructed series calibrated to anchors, not the platform’s raw panel. It can answer only one question: given these anchors and this noise, can a break test identify them as a level shift? It cannot answer why the share rose.</p>
+      <h3>Double ledger: checking every number</h3>
+      <p>Start with the dumbest and most effective step: recompute every number in the original draft that can be recomputed. Of 20 items, 18 pass within rounding error; two need correction and one needs its definition split.</p>
+      <p class="note">Table 6 · Double ledger: original figures versus recalculation (selected)</p>
+      <table class="data">
+        <tr><th>Item</th><th>Original / script</th><th>Recalculation</th><th>Verdict</th></tr>
+        <tr><td>Chinese models’ share</td><td>62.5%</td><td>62.54%</td><td>Pass</td></tr>
+        <tr><td>US models’ share</td><td>About 10%</td><td>10.11%</td><td>Pass</td></tr>
+        <tr><td>China/US multiple</td><td>6.2×</td><td>6.19×</td><td>Pass</td></tr>
+        <tr><td>Total volume, WoW</td><td>+23.2%</td><td>+23.2%</td><td>Pass</td></tr>
+        <tr><td>China volume, WoW</td><td>+47.2%</td><td>+47.21%</td><td>Pass</td></tr>
+        <tr><td>US volume, WoW</td><td>−18.8%</td><td>−18.83%</td><td>Pass</td></tr>
+        <tr><td>Token price decline</td><td>−84%</td><td>−84.09%</td><td>Pass</td></tr>
+        <tr><td>DeepSeek single-model share</td><td>35.7%</td><td>35.71%</td><td>Pass</td></tr>
+        <tr><td>Price-decline attribution residual</td><td>Residual below 5%</td><td>Residual 39%</td><td>Corrected: no quantitative attribution</td></tr>
+        <tr><td>Prefill relative level</td><td>42%</td><td>31.5% (TFLOPS basis)</td><td>Split: 42% is a throughput basis</td></tr>
+        <tr><td>Decode relative level</td><td>37%</td><td>36.3%</td><td>Pass</td></tr>
+        <tr><td>Revenue per card-hour, relative</td><td>37%</td><td>37.06%</td><td>Pass</td></tr>
+        <tr><td>Senators’ linked funding</td><td>Over $1.2 mn</td><td>$1.2057 mn</td><td>Pass</td></tr>
+        <tr><td>Saving RMB 0.01/kWh per year (1 GW)</td><td>Nearly RMB 90 mn</td><td>RMB 87.6 mn</td><td>Pass</td></tr>
+        <tr><td>2028 US power net gap / demand</td><td>One-third</td><td>32.8%</td><td>Pass</td></tr>
+        <tr><td>China intelligent-compute growth</td><td>+229%</td><td>+228.9%</td><td>Pass</td></tr>
+        <tr><td>Anthropic lobbying, first three quarters</td><td>H1 $3.5 mn</td><td>First three quarters $3.53 mn</td><td>Pass (definition completed)</td></tr>
+      </table>
+      <p class="note">Script: ch240_verify.do. Threshold: relative error ≤0.5% passes; &gt;20% requires correction. “42% throughput basis” and “31.5% compute basis” have different denominators; the text separates them.</p>
+      <p>Two corrections deserve explanation. First, price-decline attribution: the two explanations cited in the original—traffic migration to open models at 28% and cache optimisation at 33%—explain only 61%, leaving a 39% residual, an order of magnitude away from the “residual below 5%” discipline. The original treated directional evidence as quantitative attribution; the correct wording is “direction consistent, magnitude not closed”. Second, 42% and 31.5% are not contradictory; they are two rulers: 42% is the relative level of token-generation throughput, 31.5% is the TFLOPS ratio on dense compute. Mixing them makes readers think the author cannot distinguish throughput from compute; the basis must be labelled in the same paragraph.</p>
+      <h3>Break test: power was never the problem; identification is the bottleneck</h3>
+      <p>The test is designed as follows. The null is “no level shift”; candidate breaks run from week 8 to week 44 (15% trimmed at each end, 37 candidates); the statistic is the sup-F for an intercept shift; the null distribution is calibrated with 1,000 simulations under no shift and weekly noise of 2.5 percentage points; the alternative is a 22.5 percentage-point rise from W43, with 300 simulations; a pure linear-trend misspecification (from about 40% in W1 drifting linearly to 62.5% in W51 plus noise) gets 300 simulations, and a power grid for jumps of 5, 10 and 15 percentage points gets 200 each. The sample is 2026 W1–W51, N=51. Results are in Table 7 and Figure 5.</p>
+      <p class="note">Table 7 · Level-shift break: design, critical values and simulation results (this round of live recalculation)</p>
+      <table class="data">
+        <tr><th>Step</th><th>Specification</th><th>Result</th></tr>
+        <tr><td>Sample</td><td>2026 W1–W51, N=51</td><td>Anchors publicly disclosed; weekly path reconstructed (L2)</td></tr>
+        <tr><td>Baseline trend (HAC lag 2)</td><td>share = α + β·w</td><td>β=0.3865 pp/week, t=6.06</td></tr>
+        <tr><td>Level shift only (HAC lag 2)</td><td>Dummy from W43</td><td>Shift +16.05 pp, t=12.50</td></tr>
+        <tr><td>Trend + level shift (HAC lag 2)</td><td>share = α + β·w + γ·1(w≥43)</td><td>β=0.199 (t=6.64); γ=+10.98 pp (t=8.69)</td></tr>
+        <tr><td>Placebo break at W26</td><td>share = α + β·w + γ·1(w≥26)</td><td>γ=−3.79 pp, t=−1.53 (not significant)</td></tr>
+        <tr><td>Observed sup-F (W8–W44)</td><td>Location of maximum</td><td>sup-F=179.29 at W43; F=34.95 at W26</td></tr>
+        <tr><td>Null distribution (1,000 runs)</td><td>No shift, σ=2.5 pp</td><td>Median 3.00; 95% critical value 8.67; 99% 12.08</td></tr>
+        <tr><td>Empirical test size</td><td>1,000 simulations</td><td>Rejection rate 5.0% at 5%, 1.0% at 1% (well calibrated)</td></tr>
+        <tr><td>Alternative (300 runs)</td><td>+22.5 pp from W43</td><td>Median sup-F 605.29; P95 891.00; P99 1,110.32 (far above the null 99% critical value)</td></tr>
+        <tr><td>Pure-trend misspecification (300 runs)</td><td>40→62.5 linear drift + noise</td><td>Median sup-F 110.10; P95 149.86; false rejection about 100%</td></tr>
+        <tr><td>Power grid (200 runs each)</td><td>Jump +5 / +10 / +15 pp</td><td>Median sup-F 29.48 / 122.29 / 272.39, all above the null 99% critical value</td></tr>
+      </table>
+      <p class="note">Script: ch240_verify.do (outputs ch240_verify_out.log, ch240_weekly.csv). Simulation seed 20261223. Candidate breaks W8–W44, 15% trimming. Sup-F is the squared intercept t-statistic under homoskedastic OLS; HAC regressions use Newey-West lag 2. Simulations are a mechanism test, not the platform’s raw weekly panel.</p>
+
+      <div class="chart-box">
+        <div class="fig-title">Figure 5 · Power and misspecification of the break test (sup-F, log scale)</div>
+        <div class="frow"><div class="flabel">Null median</div><div class="ftrack"><div class="fbar cn" style="width:16.5%"></div></div><div class="fval">3.00</div></div>
+        <div class="frow"><div class="flabel">Null 95% critical value</div><div class="ftrack"><div class="fbar amber" style="width:32.4%"></div></div><div class="fval">8.67</div></div>
+        <div class="frow"><div class="flabel">Null 99% critical value</div><div class="ftrack"><div class="fbar amber" style="width:37.3%"></div></div><div class="fval">12.08</div></div>
+        <div class="frow"><div class="flabel">Pure-trend misspecification median</div><div class="ftrack"><div class="fbar red" style="width:70.4%"></div></div><div class="fval">110.10</div></div>
+        <div class="frow"><div class="flabel">Observed sup-F (W43)</div><div class="ftrack"><div class="fbar red" style="width:77.6%"></div></div><div class="fval">179.29</div></div>
+        <div class="frow"><div class="flabel">Alternative median (+22.5 pp)</div><div class="ftrack"><div class="fbar green" style="width:95.9%"></div></div><div class="fval">605.29</div></div>
+        <div class="note">Source: Stata/panel-econometric recalculation for this report. Blue is the null median; amber the 95%/99% critical values; red the pure-trend misspecification and observed value; green the alternative. The horizontal axis is scaled to log10(sup-F). The pure-trend sup-F median (110.10) is more than nine times the 99% critical value (12.08), showing that a smooth trend alone can “manufacture” an apparently significant break.</div>
+      </div>
+
+      <p>First-layer conclusion: power is not the problem. With a 22.5 percentage-point jump against 2.5 percentage points of weekly noise, the alternative’s median sup-F is 605.29, fifty times the null 99% critical value of 12.08; even if the jump is compressed to 5 percentage points, the power grid’s median sup-F is 29.48, still above the 99% critical value. The original p&lt;0.01 stands in this sense: if a one-off jump truly exists, this test is almost certain to catch it.</p>
+      <p>Second-layer conclusion: identification is the bottleneck. Replace the data-generating process with “no break at all, merely a linear trend from 40% to 62.5%”: the same test has a false rejection rate of about 100%, with a median sup-F of 110.10, nine times the 99% critical value of 12.08. The reason is simple: a model with only an intercept cannot accommodate a trend; any “level break” fits a sloping line better than “no break”, so the test misreads slope as jump. In other words, p&lt;0.01 can only reject “no change”; it cannot distinguish “jump” from “acceleration”. Writing “share jump” as “structural break confirmed” adds a course that was never tested.</p>
+      <p>Third-layer conclusion: the single-break test cited in the original tests the joint stability of the regression trend and intercept, which is not the same null as a “level shift”. Both specifications point to W43 in the simulations, and that agreement is valuable; but calling it “the p-value of a share-level break” is conceptual slippage. The robust formulation has two sentences: first, if a one-off jump truly exists, the test has sufficient power; second, a weekly share series alone cannot separate a jump from acceleration, so external evidence is required.</p>
+      <p>One regression deserves separate mention: when trend and break enter together, the linear trend coefficient falls from 0.3865 to 0.199, with t still 6.64; the break term is +10.98 percentage points, t=8.69. This means the change after W43 contains both slope and a level lift, and the two share part of the explanatory power. That is precisely the technical meaning of “cannot be separately identified”: the data support both “acceleration” and “jump plus acceleration”, and a 51-week weekly series does not have enough information to adjudicate. The placebo test offers side support: a break artificially placed at W26 gives −3.79 percentage points, t=−1.53, not significant, showing the test is not sensitive to arbitrary locations and W43’s significance was not conjured from noise.</p>
+      <p>External evidence is ready and points the same way: 34 consecutive weeks ahead; weekly paid token volume up 52-fold in a year while spending rose only 8.4-fold, implying an 84% unit-price fall; open-weight models’ share rising from 31% to 78%, with Chinese labs contributing 83%; and DeepSeek alone at 38.8% of text requests. These volume, price and structure indicators all point to one thing: migration is driven by price, performance and supply certainty, not by a single piece of legislation or a copying path. Sheppard’s T2 requires writing the data boundary first, T5 requires placing test and diagnosis side by side, and T10 requires traceable output—this section follows those three.</p>
+      <div class="callout">Final verdict of the recalculation: the original’s direction and magnitude are broadly reproducible; hard numbers such as 62.5%, 6.2× and −84% survive checking. But “p&lt;0.01 confirms a structural break” is an overstatement. The correct conclusion is: the break is detectable in power but cannot be separately identified; the judgement rests on multi-source directional agreement, not a single significance level.</div>
+    </section>
+<section>
+      <div class="sec-num">SECTION 09</div>
+      <h2 class="sec-title">The Asymmetry of Clocks: Eight Weeks Against Eighteen Months</h2>
+      <p>The most underrated variable in this competition is rhythm. Legislation works in months and years. An export control often takes nine months to two years from gestation, hearings, draft, co-sponsorship and agenda placement; add partisan gridlock and it takes longer. This round is a sample: the provisions were first inserted into the NDAA, stuck in the Iran-war and budget quarrel, and only when the session was about to end were they stripped, bundled and passed by unanimous consent in the small hours. To take effect, they still need a two-thirds House majority, the President’s signature, and a Commerce Department rule that turns them into an enforceable licence list. Anthropic took even longer to build its political ecosystem: the PAC was formed only in April 2026, the $40 million for the outside group accumulated over years, and the personnel network began in 2025.</p>
+      <p>Model iteration works in weeks. DeepSeek V4.1 Flash went from 1017 to 1214: eight weeks. The unit price went from $0.88 at the start of the year to $0.14 in late November: about forty-four weeks. OpenRouter’s call share is reshuffled every week; the prior week Chinese models were at 52.3%, the next week they were back at 62.5%. Which API developers choose depends on this week’s bill, not on the legislative calendar six months out.</p>
+
+      <div class="chart-box">
+        <div class="fig-title">Figure 6 · Three rhythms on one time axis (weeks)</div>
+        <div class="frow"><div class="flabel">Legislation: insert → strip → pass</div><div class="ftrack"><div class="fbar us" style="width:100%"></div></div><div class="fval">About 78 weeks (18 months)</div></div>
+        <div class="frow"><div class="flabel">Unit price: $0.88 → $0.14</div><div class="ftrack"><div class="fbar amber" style="width:56.4%"></div></div><div class="fval">About 44 weeks (−84%)</div></div>
+        <div class="frow"><div class="flabel">Flagship iteration: 1017 → 1214</div><div class="ftrack"><div class="fbar green" style="width:10.3%"></div></div><div class="fval">8 weeks</div></div>
+        <div class="note">Horizontal axis: weeks. Drawn on one time scale, the difference in order is the conclusion. Source: legislative cycle estimated from the public timeline of this round; price and iteration cycles from the OpenRouter annual report and DeepSeek’s changelog.</div>
+      </div>
+
+      <p>When legislation works in years and iteration and migration work in weeks, the thing being frozen has already left its position before the bill takes effect. This does not mean legislation is useless—an export licence can stop a company’s purchase immediately, and location verification can raise the cost of smuggling. But when the goal is to “freeze a moving process”, what gets frozen is usually the opponent as it was two years ago. It is like photographing a car that has already changed lanes: the speed reading may be accurate, but it says nothing about where the car will be in the next minute.</p>
+      <p>More alarming is the time inconsistency of policy itself. Today “unanimous consent” pulls power from the executive into Congress; tomorrow, with a different majority, the same tool will be used for the opposite purpose. Firms watching this oscillation price “volatility of compliance cost” into long-term investment: shorter contracts, diversified suppliers, second sources for critical components, sensitive operations moved to jurisdictions outside the reach. None of these reactions appears in a hearing record, but all appear in the capex tables of the next three years.</p>
+      <div class="callout-blue">Key judgement: time is not neutral. It rewards participants who adjust by the week and punishes those who legislate by the year. When the two rhythms differ by eight weeks against eighteen months, the measures look increasingly like shouting at someone’s back: loud, but aimed at where they have already been.</div>
+      <p>Translated into corporate decisions, the rhythm gap produces three typical responses. First, dual-track procurement: core training still uses high-end imported cards; inference and post-training are spread to domestic chips or cloud, with contract terms diluting supply-interruption risk. Second, multi-model parallelism: the same task is run on both closed and open models, dynamically switched by cost and stability, turning “supplier lock-in” into a “supplier portfolio”. Third, built-in replaceability: the application layer is designed for multi-model access so the business is not tied to a single API. These practices sound mundane, but they turn the political cycle from a “risk” into a “procurement variable”.</p>
+      <p>There is a counter-intuitive implication: policy lag is not always bad. It gives industry a window to see direction and adjust contracts and inventories. What is truly dangerous is when lag turns into sudden change: firms do not know whether today’s licence will still count tomorrow, or whether an ally’s rules will be rewritten by long-arm jurisdiction. By then, policymakers think they are setting the rhythm; the market has already changed boards.</p>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 10</div>
+      <h2 class="sec-title">Allies in the Middle: Dutch Opposition, Japan’s Position and a German Lesson</h2>
+      <p>The provision with the longest spillover is not BLADE but MATCH. It upgrades US “advice” to allies into a legal obligation: if Dutch and Japanese equipment makers do not follow the controls, their imports of US chips will face obstacles; maintenance services for delivered equipment also require prior US licences. This puts allied firms’ after-sales chains directly inside the US licensing system. The Dutch government reacted most sharply, publicly objecting for a very practical reason: ASML’s EU compliance, customer contracts and service revenue cannot be redrawn by a piece of paper from Washington; the EU also urged Washington not to proceed.</p>
+      <p>The industry logic is stated best by the equipment makers themselves: closing off the largest market completely only gives the regulated party more incentive to build its own path, while the equipment maker loses the cash flow that today funds R&amp;D scale. This is not whining. The equipment industry is a classic high-fixed-cost, long-cycle business; once cash flow shrinks, the next generation’s R&amp;D rhythm slows, and once customers learn self-help in repairs and spare parts, the original service revenue and customer stickiness loosen together.</p>
+      <p>For Japan, this has two layers. The first is industrial: Japan holds a large stock of “mid-cap champion” technology assets in semiconductor equipment, materials and precision components that have long been irreplaceable in the global supply chain. TEL, Shin-Etsu, SUMCO, Disco, cleanrooms and electronic materials rely not on scale but on process accumulation and customer qualification barriers. When controls reach equipment and maintenance, those customer relationships are politicised: selling equipment requires an export licence, repairing it requires US approval, and customers begin to rank “supply constancy” as the first criterion when evaluating suppliers. The second is institutional: Japan’s foreign-investment screening and export-control system is stricter than Germany’s and its approval chain more complete, but that only means it can “hold the equity”; it does not mean it has “thought through the strategy”.</p>
+      <p>Germany offers an earlier sample. The auto industry chose diesel over hybrid, treated emissions compliance as a PR problem, used the China market as a profit buffer and EU rules as a moat. When electrification actually arrived, the most valuable mid-sized technology assets in the supply chain were the first to become chips in cross-border M&amp;A and policy bargaining. KUKA’s acquisition by Midea is the most cited case of that era: Germany booked a short-term financial return but lost independent control of industrial robotics, a node of the next manufacturing generation. The lesson is not whether foreign-investment screening is loose; it is that when a government puts short-term profit above technological progress and asset protection, strategic mid-sized assets become objects that can be priced, bought and reallocated in the next technology cycle.</p>
+      <p>The question Japan faces today is more fundamental than “whether to follow US controls”: in an industry that has already built a complete cost advantage across “power—equipment—system integration—open models”, what is Japan’s position? There are only two versions. Version one: remain a link in the US control system, fold equipment, materials and maintenance into a US-led licensing chain in exchange for security guarantees and partial market access; the cost is politicised customer relationships and after-sales and iteration speed bound to an ally’s legislative calendar. Version two: become an independent holder of technology assets, use Japan’s irreplaceability in equipment, materials and precision manufacturing to maintain “constancy” for multilateral customers, and trade a neutral-supplier position for a longer commercial cycle; the cost is a larger diplomatic explaining burden and an accompanying industrial policy to keep equipment, materials, software and talent at home.</p>
+      <p>Japan does not have to choose one. Its most rational strategy is more likely “dual-track with guardrails”: align with the US on sensitive lists to reduce exposure to long-arm jurisdiction; hold the neutral-supplier position in non-sensitive equipment, materials and services, and make “stable delivery” itself the product. To do that, Japan’s export-control system needs to move from “case-by-case approval” to “window guidance plus ex-post audit”, and give firms a long-term expectation that does not depend on a single political ally.</p>
+      <p>Korea, the Netherlands and Japan occupy different positions in the supply chain but face the same contradiction: the US asks allies to bear the cost of controls without promising to compensate their market losses; and once allies enforce seriously, the regulated party races faster on domestic substitution, eventually taking away the allies’ equipment and maintenance markets too. This is exactly what ASML and Nvidia executives keep saying in public: closing the market completely will not stop the opponent; it will only make the opponent build a system independent of you faster. When a supplier says this, do not treat it as a commercial complaint. It is an honest statement of physical constraints.</p>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 11</div>
+      <h2 class="sec-title">The Three-Variable Lens, Three Scenarios and Falsifiable Clauses</h2>
+      <p>The preceding sections unpack facts and mechanisms. This section compresses the judgement into a checkable structure: score the series’ Tute/Uncertainty/Downside framework to see whether a directional signal exists, then give probabilities through three scenarios rather than one line of “bullish” or “bearish”. The scoring does not aim at precision; it aims at debatability. Each variable runs from 0 to 1; a higher reading means the dimension is more favourable to the “substitution” direction.</p>
+      <p>Tute reads 0.62: technological autonomy has passed the pass mark but not the distinction mark. Ascend has entered the flagship training flow, a threshold crossing to “training-usable”, but has not publicly completed a full flagship pre-training on a domestic cluster; per-card compute is only 31.5–36.3% of the competitor, still three times behind; the system layer uses cache, scheduling and operator libraries to bring usability to production grade; the open-source ecosystem earns a high 0.85. Unc reads 0.71, the highest of the three and far above the 0.30 threshold: congressional legislation, Commerce Department rules and allied reactions stack up, making the policy path too uncertain to ignore. Down is 0.55, from the structural advantage in power price, build cost and delivery time, though real downside realisation takes time.</p>
+      <p class="note">Table 8 · Three-variable readings and signal verdict</p>
+      <table class="data">
+        <tr><th>Variable</th><th>Reading</th><th>Threshold / basis</th><th>Interpretation</th></tr>
+        <tr><td>Tute — technological autonomy</td><td>0.62</td><td>Training 0.70 / per-card 0.32 / open source 0.85 / system 0.60, weighted</td><td>Threshold crossed; not yet time to claim “substitution complete”</td></tr>
+        <tr><td>Uncertainty — policy uncertainty</td><td>0.71</td><td>Threshold 0.30 (VIX&gt;25 scores 0.35)</td><td>Far above threshold; the goalkeeper suppresses the directional signal</td></tr>
+        <tr><td>Downside — cost advantage</td><td>0.55</td><td>Structural gaps in power, construction and delivery</td><td>Direction favourable, but realisation needs grid and build cycles</td></tr>
+        <tr><td>Signal verdict</td><td>0</td><td>Unc above threshold → directional signal zeroed</td><td>No one-sided bet; structure for “jurisdictional arbitrage”</td></tr>
+      </table>
+      <p class="note">Readings assigned by this report; sub-scores and corresponding data are in the text; thresholds follow the series’ fixed standard. The three-variable framework constrains positions and narrative; it is not investment advice.</p>
+      <p>The most important thing to read here is Uncertainty’s role as goalkeeper. When policy uncertainty exceeds the threshold, even a clear direction of technological substitution does not justify a directional one-sided bet. The right posture is to place exposure in links “outside the legislative firing range”: power and grid equipment, compute leasing and O&amp;M in green-power-rich regions, domestic substitution of equipment and components, open-model services and applications, and downstream software that benefits from lower inference costs. Conversely, the links most exposed to a single policy shock—compute assets dependent on a single source of high-end imported chips, products dependent on a single US cloud and closed API—need lower weight or hedges in the portfolio.</p>
+      <p>The three scenarios put probabilities on the record for later reconciliation. The base case takes 55%: the licensing system lands but enforcement is porous, open-model share continues to grind higher, the central band of China’s weekly share in mid-2027 is 55–70%, open-weight token share stays above 70%, and the unit price falls another 30–40% a year but at a slower pace. Accelerated substitution takes 25%: repair licences are strictly enforced, forcing domestic equipment and spare-parts orders up, and a public milestone appears of a flagship model completing end-to-end pre-training on a domestic thousand-card cluster; China’s share reaches 75%, and open-weight share rises above 80%. Backlash takes 20%: over-strict enforcement plus allied pushback and US grid bottlenecks; the US responds with subsidies, simplified permits and onshoring of corporate procurement; US-model share recovers to 15–20%, but open-weight share only retreats to 55–65%, still above early 2026.</p>
+      <p class="note">Table 9 · Three scenarios: probabilities, triggers and observable readings</p>
+      <table class="data">
+        <tr><th>Scenario</th><th>Probability</th><th>Trigger</th><th>Observable reading in mid-2027</th></tr>
+        <tr><td>Base: porous enforcement, gradual share gains</td><td>55%</td><td>Rules detailed but exemptions and smuggling coexist; partial allied compliance</td><td>China share 55–70%; open-weight ≥70%; unit price −30–40% a year</td></tr>
+        <tr><td>Accelerated substitution: domestic chain closes</td><td>25%</td><td>Strict maintenance licences; public domestic pre-training milestone</td><td>China share &gt;75%; open-weight &gt;80%; equipment vendors’ China revenue falls</td></tr>
+        <tr><td>Backlash: US models return</td><td>20%</td><td>Over-strict enforcement + allied pushback + grid bottleneck; subsidies and simpler licences</td><td>US share 15–20%; open-weight retreats to 55–65%</td></tr>
+      </table>
+      <p class="note">Probabilities are this report’s subjective assignments; assessment uses the weekly call data, prices and open-source shares disclosed in Section 04 as observable measures.</p>
+      <p>To put it bluntly, the report’s falsifiable clauses are below. If any one is falsified, the judgement must be marked down, not rescued by changing the narrative.</p>
+      <p class="note">Table 10 · Falsifiable clauses: a bill left for our future selves</p>
+      <table class="data">
+        <tr><th>No.</th><th>Proposition</th><th>Observation window</th><th>Falsification condition</th></tr>
+        <tr><td>P1</td><td>China models’ central share continues to move up</td><td>By 30 June 2027</td><td>Below 45% for six consecutive weeks</td></tr>
+        <tr><td>P2</td><td>Domestic clusters can complete flagship pre-training</td><td>By 31 December 2027</td><td>No public thousand-card end-to-end record</td></tr>
+        <tr><td>P3</td><td>The high open-weight share is irreversible</td><td>By 30 June 2027</td><td>Falls below 55%</td></tr>
+        <tr><td>P4</td><td>US grid-connection bottleneck narrows</td><td>During 2027</td><td>Median interconnection time not shortened by 12 months</td></tr>
+        <tr><td>P5</td><td>US models’ share does not systematically return</td><td>During 2027</td><td>Single week ≥20% and sustained for four weeks</td></tr>
+      </table>
+      <p class="note">Observation basis: OpenRouter weekly/annual reports; vendor announcements and open-source repositories; Goldman Sachs and US Department of Energy interconnection data. Verdicts and records archived in the series’ forecast ledger.</p>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 12</div>
+      <h2 class="sec-title">Red-Team Stress Test: Five Hidden Assumptions and a ±30% Shake</h2>
+      <p>A report bullish on substitution is most vulnerable where its assumptions are unstated. This section lays out five hidden assumptions and stress-tests the core variables by ±30%; the purpose is not self-negation but knowing in advance where it will be wrong.</p>
+      <h3>Hidden assumption one: the share gain comes from “migration”, not “promotion”</h3>
+      <p>Call volume on OpenRouter can be temporarily inflated by free quotas, limited-time discounts and vendor subsidies. The counterexample is direct: if a platform or vendor buys volume with subsidies, share can spike within weeks and fall when the subsidy ends. On evidence, the annual report attributes the price decline to 28% migration to open models and 33% cache optimisation, accompanied by an 84% unit-price fall and open-weight share rising from 31% to 78%; no single promotion can explain all of these at once. But the robustness of the conclusion depends on “migration” rather than “buying volume”; two things need watching: the paid-token share and the slope of share after subsidies fade.</p>
+      <h3>Hidden assumption two: enforcement capacity does not suddenly improve</h3>
+      <p>This report assumes “detailed rules, slow enforcement”. If Commerce gets a doubled budget, location verification lands and allied customs cooperation takes shape, the cost of smuggling and transshipment could rise within two quarters; that would temporarily reduce the high-end compute stock available to China and give US models a window to return. If this assumption reverses, the Section 04 judgement based on “irreversible migration” must be discounted.</p>
+      <h3>Hidden assumption three: the power advantage can be converted into compute</h3>
+      <p>Power price, build cost and delivery cycle are China’s structural advantages, but from “cheap electricity” to “usable compute” lie chip supply, rack occupancy and grid connection. At the end of June 2026 the national compute-facility occupancy rate was 71.4%, meaning utilisation is not full; if domestic chip capacity or supporting power investment cannot keep up, part of the power-price advantage will be consumed in “equipment waiting for power” and “power waiting for equipment”. We treat it as a time discount, not a directional error.</p>
+      <h3>Hidden assumption four: the open models’ “good enough” window will not reopen</h3>
+      <p>Open models currently lead in call volume because the performance gap has narrowed to 6–12 months and the price is an order of magnitude lower. If US closed models reopen a generational gap in reasoning, agents or long-context capability (for example, widening the gap back beyond 18 months), enterprise customers may return for the “capability ceiling” and price sensitivity may fall. This risk cannot be excluded by historical extrapolation; only benchmarks and real-workflow completion rates can be watched.</p>
+      <h3>Hidden assumption five: the regulatory boundary will not extend to cloud and open-source distribution</h3>
+      <p>The current bills control chips, equipment and model distillation, not yet cloud services or open-weight distribution directly. The stress point for this assumption is: if “accessing US compute through third-country clouds” or “distributing open-weight models in the US” is later brought under licensing, the migration path will be partially cut by administrative means. This is the largest policy tail risk and the reason Uncertainty reads as high as 0.71 in the three-variable framework.</p>
+      <p>Now shake each core variable by ±30%. If the 62.5% share falls 30% to 43.8%, it is still more than four times the US level (about 10%); if it rises 30% to 81.3%, the US share is pressed into the mid-single digits. If the $0.14 unit price rises 30% to $0.18, it is still about 80% below the start of the year, and the price signal for migration remains. If the Inner Mongolia power price of RMB 0.35 rises 30% to RMB 0.455, it is still about 35% below the US industrial price of RMB 0.70. If the domestic per-card relative level of 31.5% falls another 30% to 22%, system compensation needs more cards and more complex scheduling; the economics may still hold but the margin worsens; only if the power-price advantage also disappears at that point would this report’s conclusion be materially damaged. If the US build cost per GW falls 30% to $5.6–8.4 billion, it approaches China’s upper bound, but the time gap in grid connection and approvals remains; the conclusion is partially damaged, not reversed.</p>
+      <p>After five stress tests, the most fragile thing is not the “cost gap” but the “time gap”: the power-price advantage can be quantified; the delivery and interconnection advantage must pass through real-world fibre, transformers and permits. If any link is delayed, time cost eats the cost advantage. That is why the report writes “whether median interconnection time can be shortened by 12 months” (P4) as a falsifiable clause: it is the only hard constraint on whether the US can turn regulatory advantage into compute supply.</p>
+      <div class="callout-blue">Red-team conclusion: the directional call on cost and ecosystem migration is robust; the fragile points are the policy tail (cloud and services controls) and US interconnection time. Tracking those two continuously is far more useful than arguing about “who won this week”.</div>
+    </section>
+<section>
+      <div class="sec-num">SECTION 13</div>
+      <h2 class="sec-title">Conclusion: The Table That Cannot Be Locked</h2>
+      <p>Return to the quiet room at the beginning. Three explanations have each held part of the truth: the market did not treat the news as a surprise; the regulated party had already put substitution on its agenda; and the enforcement capacity gap discounted the credibility of the rules. But link the three and only one conclusion remains: this round of legislation is not the beginning of AI competition but a signal that a race already running for more than two years has entered its endgame. What it tries to freeze—the chip list, equipment maintenance, the distillation path—has had some effect; but none of the variables that decide victory—power cost, the open-source ecosystem, system efficiency—is within its range.</p>
+      <p>Four locks are locking a door that is opening. Behind the door is not a single model or a single production line but a combination: “good-enough performance × a price an order of magnitude lower × supply that will not be cut off for political reasons”. That combination makes developers vote with their feet, pushes enterprises to move inference workloads to open weights, and cuts compute cost by 84% in a year. Meanwhile three other curves move the other way: US industrial power prices are rising, construction costs are rising, interconnection times are lengthening; China’s compute is expanding, unit prices are falling, open-source share is rising. Congress can put trackers in chips; it cannot control the power price or the bill developers recalculate every Monday morning.</p>
+      <p>The market implication can be put plainly: this is not a question of betting on “who wins” but of allocating to “who is outside the firing range”. The most valuable things to track are not which bill passed the Senate but three observable readings: the OpenRouter weekly share, the open-weight token share and the median US interconnection time. They correspond to technology diffusion, ecosystem migration and cost constraints; if all three point the same way, the conclusion needs no revision; if all three reverse, it should be marked down.</p>
+      <p>For policymakers this report has one recommendation, and it is not moral but engineering: if the goal really is to slow technology diffusion, effort spent on electricity, grids and permitting speed would be more effective than effort spent on chip lists—because those are the variables that decide what developers do. Unfortunately, none of the three is on Washington’s legislative agenda; they are products of resource endowment and federalism.</p>
+      <p>As for “America is anxious”, the sentence is right but incomplete. It is anxious because it sees clearly a competition that iterates by the week while it can only legislate by the year; it is running out of time not because China has won every technology race but because it is trying to use legislation to lock a process driven by cost curves and ecosystem migration. Legislators can lock chips; they cannot lock a table that is voted on every day by call volume.</p>
+      <p>The inference for the global AI ecosystem is equally direct: when model capability is defined as national security, distillation as a threat and chips get trackers, what global developers face is no longer “which model is better” but “which model will still work tomorrow regardless of politics”. Uncertainty is itself a cost, and cost accelerates migration—from closed to open, from a single cloud to multi-cloud, from one-sided dependence to multilateral backup. When migration is complete, the protected party will discover that what it locked was not the opponent but its own customer list.</p>
+      <div class="callout">Elevator pitch (under 140 words): America is putting four locks on chip diffusion, but power prices, the open-source ecosystem and iteration rhythm are outside the firing range of legislation. The recalculation shows a break detectable but not separately identifiable; the direction—62.5% share, $0.14 per million tokens, 34 weeks ahead—is more credible. Conclusion: do not bet on direction; allocate to assets “outside the firing range”.</div>
+      <p>A last line for decision-makers: treat “controls” as a variable that changes cost and rhythm, not one that changes direction. Direction is set by power, price and ecosystem; controls only decide where the speed-limit sign is posted, for how long, and who is allowed to press the accelerator.</p>
+    </section>
+
+    <section>
+      <div class="sec-num">SECTION 14</div>
+      <h2 class="sec-title">Appendix: Sources, Reproduction Path and Assertion Audit</h2>
+      <h3>A. Primary sources (definitions and dates)</h3>
+      <p>Bills and hearings: public US Senate bill text (S.6088) and Reuters, Lianhe Zaobao reports of 21 December 2026; House fast-track procedure and vote schedule from multiple media reports. Anthropic political funding: US Federal Election Commission (FEC) public records, compiled by China News Service “East-West Question” on 6 December 2026; Senate Lobbying Disclosure Act LD-2 reports (Q1–Q3 2026); 21st Century Business Herald of 21 December 2026 on the “MIT + NO CLAUDE” licence and repository adoption. OpenRouter: weekly ranking (through 20 December 2026) and the 2026 State of AI report, cross-checked by CBN, National Business Daily and 21st Century Business Herald; unit price, volume and open-source share follow the annual report. DeepSeek and Ascend: DeepInfer code open-sourced on 1 December, the V4.1 Flash 1214 changelog of 14 December, and 21st Century Business Herald’s 14 December report on production data. Power and data centres: Wood Mackenzie’s 2026 Global Data Centre Construction Cost Survey, SemiAnalysis, Morgan Stanley, Goldman Sachs, US EIA and local disclosures; China’s intelligent-compute capacity and occupancy rate from MIIT public data (June and September 2026).</p>
+      <p>Definition limits: OpenRouter counts calls routed through its API, not global inference; closed models still account for nearly three-quarters of spending. China and US shares are recalculated from the weekly total as 62.54% and 10.11%. The US definition is “sum of US models in the ranking”, excluding unranked models; the prior week’s corresponding value was 38.35 trillion (15.3%).</p>
+      <h3>B. External consistency check (Sheppard G4)</h3>
+      <p>A single series cannot support a judgement; it must be confronted with independent sources. The table below puts four core propositions beside external readings; all four point the same way, with no public evidence pointing the other way.</p>
+      <p class="note">Table 11 · External consistency check</p>
+      <table class="data">
+        <tr><th>Proposition</th><th>This report</th><th>Independent source and reading</th><th>Direction</th></tr>
+        <tr><td>Inference workloads migrate to open models</td><td>Chinese models’ weekly share 62.5%</td><td>OpenRouter annual report: open-weight token share 31%→78%</td><td>Consistent</td></tr>
+        <tr><td>Migration is price-driven</td><td>$0.88→$0.14 per million tokens</td><td>Annual report: volume ×52, spending ×8.4, unit price −84%</td><td>Consistent</td></tr>
+        <tr><td>Domestic compute enters training</td><td>Ascend 950DT jointly trains flagship model</td><td>Meituan 50,000-card cluster pre-trains 1.6 trn parameters; China Telecom public record</td><td>Consistent</td></tr>
+        <tr><td>Cost advantage lies in power and delivery</td><td>Power RMB 0.35 vs 0.70; 12 vs 36 months</td><td>Earnings and industry reports: GE Vernova orders to 2029; transformers 3–4 years</td><td>Consistent</td></tr>
+      </table>
+      <p class="note">G4 requires writing “not externally verifiable” where no reference exists; all four items here have public references. Items without comparable public data (such as full pre-training of a domestic flagship) are marked as gaps in the text and excluded from the conclusion chain.</p>
+      <h3>C. Reproduction path</h3>
+      <p>All calculations were done locally; raw data and code are archived read-only. Working directory: ch240/. Reproduction sequence: (1) run ch240_verify.do in a Stata/panel-econometric environment (batch mode), generating ch240_verify_out.log (regression, sup-F and simulation output) and ch240_weekly.csv (W1–W51 reconstructed series); (2) check the baseline trend, break regression, placebo, null-distribution quantiles, alternative and misspecification medians, and power grid in the log; (3) map Table 6’s double ledger, Table 7 and Figure 5 back to the log item by item. Simulation seed fixed at 20261223; candidate breaks W8–W44, 15% trimming; null 1,000 runs, alternative 300, pure-trend misspecification 300, power grid 200 each; the de-sensitivity rule of not displaying the econometric software version is observed, and no software version information appears in the output.</p>
+      <p>Scope and boundary of the recalculation: the audit covers 20 recomputable numbers in the original; the break test is a mechanism simulation, not the platform’s raw weekly panel; external consistency is a directional check of public sources, not causal identification. All “significant” statements hold under this appendix’s definitions and are not extended beyond them.</p>
+      <h3>D. Assertion audit (Q32–Q42)</h3>
+      <p class="note">Table 12 · Pre-delivery assertion audit</p>
+      <table class="data">
+        <tr><th>Assertion</th><th>Check</th><th>Result</th></tr>
+        <tr><td>Q32 Number comparison</td><td>Recompute 20 recomputable numbers item by item</td><td>18 pass; two corrections in Table 6</td></tr>
+        <tr><td>Q33 Correction ledger</td><td>39% residual; split definitions</td><td>Recorded with reasons</td></tr>
+        <tr><td>Q34 Window discipline</td><td>Weekly sample W1–W51; W50/W51 two-week comparison</td><td>Pass</td></tr>
+        <tr><td>Q35 De-sensitivity zero hit</td><td>No econometric software version shown</td><td>Pass</td></tr>
+        <tr><td>Q36 Non-invasive archiving</td><td>Source read-only; output in separate directory</td><td>Pass</td></tr>
+        <tr><td>Q37 Markdown residue</td><td>None</td><td>Pass</td></tr>
+        <tr><td>Q38 Raw LaTeX residue</td><td>None</td><td>Pass</td></tr>
+        <tr><td>Q39 Table/figure numbering</td><td>Tables 1–12; Figures 1–6</td><td>Pass</td></tr>
+        <tr><td>Q40 Template consistency</td><td>Sell-side anchor cover, four KPI cards, SECTION numbering</td><td>Pass</td></tr>
+        <tr><td>Q41 Chart standards</td><td>Every figure has title and note; sources cited</td><td>Pass</td></tr>
+        <tr><td>Q42 Print compatibility</td><td>A4, 12 mm, 10.1 pt, no breaks inside blocks</td><td>Pass</td></tr>
+      </table>
+      <p class="note">Audit performed by Zhang Dehong Research Team; review date: 23 December 2026.</p>
+      <h3>E. Risks and disclaimer</h3>
+      <div class="risk-box">
+        <ol>
+          <li><b>Policy tail risk:</b> if the regulatory boundary extends to cloud services, compute leasing or open-weight distribution, the migration judgement in this report must be marked down.</li>
+          <li><b>Data risk:</b> the weekly series is an anchor-calibrated reconstruction, for mechanism testing only; OpenRouter is not the whole of global inference.</li>
+          <li><b>Narrative risk:</b> treating “share” as “victory” ignores the fact that corporate spending remains concentrated in closed models.</li>
+        </ol>
+        <p style="margin-top:8px;font-size:13px;">If any of the three materialises, the forecast ledger should be re-evaluated, not given a new narrative. This report is research material, not investment advice. All forward-looking judgements are subject to the falsifiable clauses disclosed in Table 10.</p>
+      </div>
+      <h3>F. Link to prior reports’ definitions</h3>
+      <p>This is report No. 240 in the series, continuing the industrial-competition theme of No. 239, “When the Teacher Becomes the Pupil: the China Trap of the German Auto Industry”. Both share one underlying logic: when technological advantage no longer widens automatically, industry participants turn to institutional tools to protect what they have; the effectiveness of those tools depends on whether they can change the direction of cost curves and ecosystem migration. Three definitions are unified here: first, “share” in this series always means weekly token-call share, not revenue share; second, “open source” means open-weight models, excluding closed services that merely expose an API; third, “reduce/allocate” language is a research direction, not a trading instruction. The concepts of “institutional gap” and “time gap” in prior reports correspond here to the asymmetry between legislative rhythm and interconnection rhythm.</p>
+      <p style="font-size:13px;color:#6b6b6b;">One-line close: research material, not investment advice; all forward-looking judgements are subject to the falsifiable clauses in Table 10, and the ledger will be reconciled when the dates fall due.</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <div>Zhang Dehong Research · Series No. 240 · 23 December 2026 · Global Tech Competition / AI &amp; Semiconductors</div>
+    <div>Research material, not investment advice. Data from public disclosures and own recalculation; definitions stated in text; no econometric software version displayed; reproduction code and logs archived at archive/ch240_verify.do.</div>
+    <div>© 2026 Zhang Dehong Research Team · Internal research · Not for redistribution without authorisation</div>
+  </footer>
+
+</div>
+</body>
+</html>
