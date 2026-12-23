@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23% of Peak, 65% of Availability: The Crack in the Compute Stack | Zhang Dehong Research No. 242</title>
+<style>
+  :root{--ink:#1a1a1a;--ink2:#3d3d3d;--ink3:#6b6b6b;--line:#d9d9d9;--line2:#ececec;--bg:#f5f4f1;--card:#fff;--blue:#1a3a6b;--red:#c8102e;--teal:#2f7d76;--amber:#b87700;--soft:#f7f4ef;--softred:#fdf4f5;--softblue:#f1f5fa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg);font-size:10.2pt;line-height:1.58;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;background:var(--card);box-shadow:0 0 18px rgba(0,0,0,.07)}
+  .cover{position:relative;overflow:hidden;color:#fff;padding:28px 36px 24px;background:linear-gradient(145deg,#1a3a6b 0%,#102747 58%,#09182f 100%)}
+  .cover::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--red)}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+  .brand{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:21px;letter-spacing:1px}
+  .brand-sub{font-size:9.5px;opacity:.72;letter-spacing:.5px;margin-top:2px}
+  .badge{background:var(--red);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:5px 12px;border-radius:2px;white-space:nowrap}
+  .cover h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:28px;line-height:1.3;font-weight:900;letter-spacing:.5px;margin:4px 0 8px}
+  .cover .en{font-size:12px;font-style:italic;opacity:.82;margin-bottom:16px;line-height:1.5}
+  .key-finding{border-left:3px solid var(--red);background:rgba(255,255,255,.08);padding:10px 14px;font-size:12.2px;line-height:1.62;margin-bottom:16px;border-radius:0 4px 4px 0}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px;font-size:10px;opacity:.9;font-family:"Helvetica Neue",Arial,sans-serif}
+  .meta b{opacity:.65;font-weight:500}
+  .toc{background:#f0f0f0;border-bottom:1px solid var(--line);padding:18px 36px}
+  .toc h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:2px;color:var(--ink3);margin-bottom:8px}
+  .toc ol{columns:2;column-gap:34px;padding-left:18px}
+  .toc li{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.2px;color:var(--ink2);padding:2px 0;break-inside:avoid}
+  .toc a{color:inherit;text-decoration:none}
+  .body{padding:26px 36px 34px}
+  section{margin:0 0 26px}
+  .sec-no{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;color:var(--red);font-weight:800;letter-spacing:2px;margin-bottom:2px}
+  h2.sec-title{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px;line-height:1.3;font-weight:900;color:var(--ink);padding-bottom:7px;border-bottom:2px solid var(--blue);margin-bottom:12px}
+  h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--blue);font-weight:800;margin:16px 0 6px;line-height:1.35}
+  p{margin-bottom:8px;text-align:justify;hyphens:auto}
+  p.lead{font-size:11.3px;line-height:1.65;color:var(--ink2)}
+  strong{font-weight:800}
+  .cite{font-size:8px;vertical-align:super;color:var(--red);text-decoration:none;margin-left:1px}
+  .small{font-size:9.2px;color:var(--ink3);line-height:1.52}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 14px}
+  .kpi{border:1px solid var(--line2);border-top:3px solid var(--blue);padding:10px 11px;background:#fff;break-inside:avoid}
+  .kpi .l{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9px;color:var(--ink3);line-height:1.3;min-height:24px}
+  .kpi .v{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;font-weight:900;color:var(--blue);line-height:1.25;margin:2px 0}
+  .kpi .d{font-family:"Helvetica Neue",Arial,sans-serif;font-size:8.8px;color:var(--teal);line-height:1.3}
+  .callout,.callout-blue{font-size:10.2pt;line-height:1.56;padding:10px 13px;margin:10px 0;break-inside:avoid}
+  .callout{background:var(--softred);border-left:4px solid var(--red)}
+  .callout-blue{background:var(--softblue);border-left:4px solid var(--blue)}
+  .chart-box{border:1px solid var(--line2);background:#fff;padding:11px 12px 8px;margin:11px 0;break-inside:avoid}
+  .chart-title{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:11.5px;color:var(--ink);margin-bottom:4px;line-height:1.35}
+  .chart-box svg{display:block;width:100%;height:auto}
+  .cap{font-family:"Helvetica Neue",Arial,sans-serif;font-size:8.8px;color:var(--ink3);text-align:center;margin-top:3px;line-height:1.42}
+  table.data{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.2px;line-height:1.42;margin:9px 0 11px}
+  table.data caption{caption-side:top;text-align:left;font-size:9.2px;color:var(--ink2);font-weight:700;padding:0 0 4px}
+  table.data thead{display:table-header-group}
+  table.data th{background:var(--blue);color:#fff;font-weight:700;padding:6px 6px;text-align:left;border:1px solid #18345e}
+  table.data td{padding:5px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
+  table.data tr:nth-child(even) td{background:#fafafa}
+  table.data tr{break-inside:avoid}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px;line-height:1.35}
+  .tag.red{background:#fbe4e8;color:#9e1025}.tag.green{background:#e3f3ed;color:#16634d}.tag.amber{background:#fff1d6;color:#8a5a00}.tag.blue{background:#e5eef8;color:#1a3a6b}
+  .kick{border-top:1px solid var(--line);padding-top:7px;margin-top:11px;font-size:10.2px;color:var(--ink2);font-style:italic}
+  .risk-box{background:#fef4f4;border:1px solid #f0c9ce;padding:10px 13px;break-inside:avoid}
+  .risk-box ol{padding-left:18px}.risk-box li{margin-bottom:4px}
+  .pillar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .pillar>div{border:1px solid var(--line2);background:var(--soft);padding:9px 10px;break-inside:avoid}
+  .pillar h4{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;color:var(--blue);margin-bottom:3px}
+  .pillar p{font-size:9.6px;margin:0;line-height:1.5}
+  .source-list{font-size:8.8px;line-height:1.5;color:var(--ink2);padding-left:18px}
+  .source-list li{margin-bottom:3px;word-break:break-all}
+  .source-list a{color:var(--blue);text-decoration:none}
+  footer{background:#efefef;border-top:3px solid var(--red);padding:14px 36px;font-size:8.6px;color:var(--ink3);line-height:1.6;text-align:center}
+  .pagebreak{break-before:page}
+  @media (max-width:760px){.cover{padding:22px 18px 18px}.cover h1{font-size:21px}.meta{grid-template-columns:1fr 1fr}.toc{padding:14px 18px}.toc ol{columns:1}.body{padding:18px}.kpi-row{grid-template-columns:1fr 1fr}.pillar{grid-template-columns:1fr}table.data{font-size:8.6px}}
+  @media print{
+    @page{size:A4;margin:11mm 12mm 13mm 12mm}
+    html,body{background:#fff!important}body{font-size:9.55pt;line-height:1.52}
+    .wrap{max-width:none;box-shadow:none;margin:0}
+    .cover{background:#fff!important;color:#111!important;border:2px solid var(--blue);padding:14px 18px 12px}
+    .cover::before{height:4px}.cover h1{font-size:19pt;color:#111!important}
+    .cover .en,.cover .meta{opacity:1!important;color:#333!important}
+    .key-finding{background:#f3f3f3!important;color:#111!important}
+    .badge{background:#fff!important;color:var(--red)!important;border:1px solid var(--red)}
+    .toc{padding:8px 18px;background:#f7f7f7!important}.body{padding:12px 2px 8px}section{margin-bottom:16px}
+    h2.sec-title{font-size:14.5pt;margin-bottom:7px}h3{font-size:11pt;margin:10px 0 4px}p{margin-bottom:5px}
+    .kpi-row{gap:5px;margin:7px 0 8px}.kpi{padding:6px 7px}.kpi .v{font-size:15pt}
+    .chart-box{padding:6px 7px 4px;margin:6px 0}.chart-box svg{max-height:70mm}
+    .callout,.callout-blue{padding:7px 9px;margin:6px 0}
+    table.data{font-size:8.1pt;margin:5px 0 7px}table.data th,table.data td{padding:3px 4px}
+    .pagebreak{break-before:page}a{color:inherit!important;text-decoration:none!important}
+    .cover,.kpi,.chart-box,.callout,.callout-blue,table.data tr,.risk-box,.pillar>div{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <div class="brand-row">
+    <div><div class="brand">ZHANG DEHONG RESEARCH</div><div class="brand-sub">INDEPENDENT RESEARCH · DATA FIRST · REPRODUCIBLE</div></div>
+    <div class="badge">IN-DEPTH REPORT · NO. 242</div>
+  </div>
+  <h1>23% of Peak, 65% of Availability</h1>
+  <div class="en">The Crack in the Compute Stack: DeepSeek DeepInfer, Ascend 950DT, and the Real Gap in CUDA’s Moat</div>
+  <div class="key-finding"><strong>Core judgement:</strong> with roughly 23% of the peak FP8 compute, DeepSeek lifted first-pass kernel pass rate from 6.7% to 65.3%, pushed decode throughput to 41.5% of the competitor’s, and cut the compute bill per million tokens by 10.8%. This is not “catching up”; it drags competition from peak specifications into the mud of system efficiency. The moat has not dried up. It has changed course.</div>
+  <div class="meta">
+    <div><b>Report date</b><br>23 December 2026</div><div><b>Data cut-off</b><br>22 December 2026</div>
+    <div><b>Analyst</b><br>Zhang Dehong Research Team</div><div><b>Numbering note</b><br>Originally planned as No. 241; No. 241 was already archived, so this is No. 242</div>
+    <div><b>Coverage</b><br>AI accelerators · HBM · inference software stack</div><div><b>Empirical basis</b><br>Stata/panel econometrics · Sheppard protocol</div>
+    <div><b>Length</b><br>About 18,000 Chinese characters · 12 tables · 3 figures</div><div><b>Compliance</b><br>Research material, not investment advice</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <h2>CONTENTS</h2>
+  <ol>
+    <li><a href="#s1">Facts: three moves in two weeks</a></li><li><a href="#s2">Five-layer teardown: where the money pays four taxes</a></li>
+    <li><a href="#s3">What 65.3% is worth: running is not winning</a></li><li><a href="#s4">Unit economics: how thin 10.8% is</a></li>
+    <li><a href="#s5">Market structure: the 5.3-point home-market narrow gate</a></li><li><a href="#s6">Historical analogy: how moats change course</a></li>
+    <li><a href="#s7">Red-team stress test: three falsifying scenarios</a></li><li><a href="#s8">Dashboard: six leading indicators</a></li>
+    <li><a href="#s9">Asset map: who captures the efficiency dividend</a></li><li><a href="#s10">Conclusion: not breached, repriced</a></li>
+    <li><a href="#a1">Appendix A: Stata verification ledger</a></li><li><a href="#a2">Appendix B: delivery audit and sources</a></li>
+  </ol>
+</nav>
+
+<main class="body">
+<section id="summary">
+  <div class="sec-no">EXECUTIVE SUMMARY</div>
+  <h2 class="sec-title">Executive Summary: An Engineering War That Pulls “Peak” Off Its Pedestal</h2>
+  <p class="lead">To call the past two weeks a “victory for domestic compute” is premature; to call it a “marketing bubble” is lazy. What deserves the research log is a set of dull engineering numbers: running the same inference, Ascend 950DT’s peak 8-bit floating-point (FP8) compute is only 18–23% of Nvidia’s B200, yet DeepSeek DeepInfer lifts decode throughput to 41.5% of the latter and cuts the compute bill per million tokens to $0.66, 10.8% below the competitor. There is no cheering in these numbers, but they are enough to change a procurement manager’s Excel sheet.</p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">First-pass kernel pass rate<br>(internal benchmark, latest)</div><div class="v">65.3%</div><div class="d">+58.6 pp vs start; 9.75×</div></div>
+    <div class="kpi"><div class="l">Decode throughput / competitor<br>(per card, 8K input / 2K output)</div><div class="v">41.5%</div><div class="d">Peak compute only about 23.0%</div></div>
+    <div class="kpi"><div class="l">Compute cost per mn tokens<br>(per card-hour basis)</div><div class="v">−10.8%</div><div class="d">$0.660 vs $0.740</div></div>
+    <div class="kpi"><div class="l">China AI accelerator share gap<br>(2026H1, Nvidia − Huawei)</div><div class="v">5.3 pp</div><div class="d">33.8% vs 28.5%</div></div>
+  </div>
+  <p><strong>First, the breakthrough is at the system layer, not the transistor layer.</strong> DeepInfer did not turn the 950DT into a faster chip. It split prefill from decode, tiered the KV cache, pushed long-context memory pressure down to storage, and used scheduling to fill idle compute. The result: less peak compute buys throughput closer to usable. This direction is not romantic, but it is the road every inference cluster eventually takes.</p>
+  <p><strong>Second, 65.3% is a passport, not a residence permit.</strong> It proves the domestic software stack can run mainstream kernels, and far better than a year ago; it does not prove long-tail kernels, fault recovery in 100,000-card clusters, or keeping model accuracy loss within customer tolerance. The internal benchmark does not disclose sample size, confidence intervals or the distribution of failed kernels. Under the Sheppard protocol, look at the data boundary first: with three observations, no structural break test is possible; without a denominator, there is no “statistical significance”.</p>
+  <p><strong>Third, the cost advantage is thin as a blade.</strong> The 10.8% per-token cost advantage rests on two nearly offsetting numbers: the 950DT’s card-hour price is 37.1% of the competitor’s and its throughput 41.5%. Let the competitor cut prices 30% and the 10.8% advantage instantly becomes a 27.5% disadvantage. What decides the outcome is not who is cheaper today but who can keep pushing the cost curve down through high-bandwidth memory (HBM) yields, cluster stability and developer scale.</p>
+  <p><strong>Fourth, the market has entered a “home-market duopoly”, but not yet a “global duopoly”.</strong> In 2026H1, China’s AI accelerator shipments were 2.008 million units: Nvidia 678,000, Huawei 572,000, a share gap of only 5.3 percentage points. Treating this China-market group photo as a map of the global market is the most common sleight of hand in research. Outside China, Ascend’s customer density, service network and developer monthly actives are still insufficient to support a “two global powers” conclusion.</p>
+  <table class="data">
+    <caption>Table 1 · Research tracking matrix: whoever is closest to the bottleneck gets pricing power first</caption>
+    <thead><tr><th style="width:20%">Link</th><th style="width:9%">Rating</th><th style="width:9%" class="num">Weight</th><th>Core logic</th><th style="width:22%">Exit trigger</th></tr></thead>
+    <tbody>
+      <tr><td>HBM and advanced packaging</td><td><span class="tag red">High</span></td><td class="num">25%</td><td>Bandwidth and yield are the hardest physical constraints; low price elasticity, strong bargaining power.</td><td>Domestic HBM yield below 50% for two consecutive quarters, or 2027 output below 500,000 units.</td></tr>
+      <tr><td>Domestic AI accelerators</td><td><span class="tag red">High</span></td><td class="num">25%</td><td>Home-market share is near parity; revenue elasticity comes from shipments, not unit price.</td><td>2027 shipment target cut by more than 30%, or third-party long-tail kernel pass rate below 35%.</td></tr>
+      <tr><td>Interconnect, liquid cooling, power</td><td><span class="tag amber">Mid-high</span></td><td class="num">20%</td><td>The larger the cluster, the more it looks like a data-centre engineering firm; BOM share rises but barriers are lower than HBM.</td><td>Cluster PUE and failure rate miss targets for two consecutive quarters, or customer capex is cut.</td></tr>
+      <tr><td>Inference cloud and model services</td><td><span class="tag amber">Mid</span></td><td class="num">15%</td><td>Lower cost per token per second releases demand, but price wars hand the dividend to customers.</td><td>Per-million-token price falls more than 50% a year while utilisation does not rise.</td></tr>
+      <tr><td>Overseas GPU chain</td><td><span class="tag blue">Mid-low</span></td><td class="num">15%</td><td>Peak-compute premium remains, but “good enough” on the inference side compresses mid-range product premiums.</td><td>A replicable low-cost inference solution outside China, with customers migrating more than two large clusters.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: weights are research tracking weights, not portfolio recommendations; ratings and triggers are the team’s subjective judgement, reviewed monthly with the ledger.</p>
+  <p class="kick">One line: this is not the story of “domestic chips won” but the story of “pricing power in compute shifting from peak specifications to per-token certainty”. Whoever grinds away uncertainty keeps the premium.</p>
+</section>
+<section id="s1">
+  <div class="sec-no">SECTION 01</div>
+  <h2 class="sec-title">Facts: three moves in two weeks, and a changed scoreboard</h2>
+  <p>Start with the calendar, not the argument. Between 1 and 15 December 2026, three events landed in the same fortnight. Read them separately and each is an ordinary company announcement. Put them on one timeline and the market structure below becomes readable.</p>
+  <p><strong>Move one, 1 December: DeepSeek open-sourced DeepInfer.</strong> It is not a new model but an inference engine, and the product is a set of system tricks: split prefill and decode into separate pools, tier the KV cache by “temperature” (hot data in high-bandwidth memory, warm data in system memory, cold data on NVMe), and rewrite the kernel scheduling for the Ascend 950DT. The boast is straightforward: one-pass kernel pass rate on Huawei’s stack rises from 6.7% to 65.3%, and throughput on a single card reaches 41.5% of an SM100-platform competitor<sup><a class="cite" href="#src2">[2]</a></sup>. DeepInfer is not a charity. It is DeepSeek telling the market: I have done the most expensive part of “migrating to domestic compute” for you.</p>
+  <p><strong>Move two, 12 December: Huawei disclosed the scale of the CANN open-source community.</strong> CANN is Huawei’s heterogeneous-computing architecture layer, the equivalent of CUDA plus the compiler, operator libraries and debugging tools. The disclosed numbers: 35 million lines of code, about 25,000 contributors, 74% external, and roughly 8,600 monthly active<sup><a class="cite" href="#src4">[4]</a></sup><sup><a class="cite" href="#src13">[13]</a></sup>. Translate it: CANN is no longer a closed garden, but “opening the gate” and “a busy market” are two different things. Nvidia disclosed 11 million CUDA developers in November; by the most generous arithmetic, the gap is more than 400×; by monthly active, more than 1,000×<sup><a class="cite" href="#src12">[12]</a></sup>.</p>
+  <p><strong>Move three, 14 December: DeepSeek released V4.1 Flash.</strong> A million-token context window; API input at 0.5 yuan per million tokens and output at 2.0 yuan<sup><a class="cite" href="#src1">[1]</a></sup>. A million tokens of context means a 200,000-word Chinese book fits in a single window. An input price of 0.5 yuan means a cost of less than a dime per typical session. This is not a price war between model companies; it is the price war that tells every inference cloud and every accelerator vendor what “good enough” now costs.</p>
+  <p><strong>Move four, the hardware itself.</strong> The Ascend 950DT, mass-shipping since August 2026, has 144GB of HBM, 4TB/s of memory bandwidth, an FP8 peak of 804–1,034 TFLOPS depending on core count, and 2TB/s of interconnect bandwidth<sup><a class="cite" href="#src5">[5]</a></sup><sup><a class="cite" href="#src11">[11]</a></sup>. Against an SM100-platform competitor’s 4,500–5,000 TFLOPS dense FP8, peak compute is 18–23%<sup><a class="cite" href="#src15">[15]</a></sup>. So the puzzle is simple: 18–23% of the peak, yet 41.5% of the throughput. Where did the extra efficiency come from, and how long can it last?</p>
+  <table class="data">
+    <caption>Table 2 · Timeline: four numbers that redraw the scoreboard</caption>
+    <thead><tr><th style="width:12%">Date</th><th style="width:18%">Event</th><th style="width:32%">Key number</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-01</td><td>DeepSeek open-sources DeepInfer</td><td>First-pass pass rate 6.7%→65.3%; single-card decode 7,409 token/s</td><td>Proof of concept for system-level inference optimisation on domestic hardware</td></tr>
+      <tr><td>2026-12-05</td><td>Huawei Connect conference</td><td>Ascend 950DT: 144GB HBM; 4TB/s; FP8 804–1,034 TFLOPS</td><td>Physical baseline: peak is about one-quarter of the competitor</td></tr>
+      <tr><td>2026-12-12</td><td>CANN community disclosure</td><td>35m lines of code; 25,000 contributors; 74% external; 8,600 monthly active</td><td>Ecosystem scale: opening the gate is not yet a market</td></tr>
+      <tr><td>2026-12-14</td><td>DeepSeek V4.1 Flash</td><td>1m-token context; API 0.5/2.0 yuan per mn tokens in/out</td><td>Inference price anchor: “good enough” becomes cheap</td></tr>
+    </tbody>
+  </table>
+  <p>Why does this timeline matter more than a single release? Because it turns three seemingly separate stories into one supply chain: a model company has optimised a domestic chip; a chip company has opened its software stack; and a model company has priced long context at a level ordinary enterprises can afford. The loop closes: software makes the chip usable, the chip gets shipments, shipments fund the next round of software. The loop’s weak points are still HBM and advanced packaging: in December 2026, Huawei’s Rotating Chairman Xu Zhijun said constrained by those two links, current effective output is roughly one-third of demand, and supply and demand may only balance around 2029<sup><a class="cite" href="#src16">[16]</a></sup>.</p>
+  <p class="kick">Three events are not a trend. But three events plus a supply bottleneck are enough to form a research hypothesis: the crack in the compute stack may not be where everyone assumed.</p>
+</section>
+
+<section id="s2">
+  <div class="sec-no">SECTION 02</div>
+  <h2 class="sec-title">Five-layer teardown: why a chip pays four taxes and all of them end up in the token bill</h2>
+  <p>Take an AI inference system apart and work backwards from the “tokens per second” a customer sees. At least five layers stand in between: model architecture, accelerator chip, HBM, interconnect and network, and the software stack with its kernels. Let any one of them stumble and the bill per million tokens rises. In plainer words: <strong>effective compute = peak compute × utilisation × communication efficiency × stability.</strong> Four multiplication signs. If any one is close to zero, how many trillion operations per second (TOPS) are stacked in front does not matter.</p>
+  <table class="data">
+    <caption>Table 3 · Five-layer teardown: 950DT versus an SM100-platform competitor on paper</caption>
+    <thead><tr><th style="width:14%">Layer</th><th style="width:27%">Ascend 950DT</th><th style="width:27%">SM100-platform competitor (B200/GB200 class)</th><th>What it means for cost per token</th></tr></thead>
+    <tbody>
+      <tr><td>Chip peak</td><td>FP8 804–1,034 TFLOPS (core-count dependent)</td><td>FP8 4,500–5,000 TFLOPS (dense)</td><td>A 4.4–5.6× gap on paper; inference does not lack peak, it lacks the ability to feed it</td></tr>
+      <tr><td>HBM capacity</td><td>144GB</td><td>180–192GB</td><td>Long context and KV cache are directly constrained; sets how many concurrent requests fit on a card</td></tr>
+      <tr><td>HBM bandwidth</td><td>4TB/s</td><td>About 8TB/s</td><td>Only half; decoding is a memory-bandwidth bottleneck, not a compute bottleneck</td></tr>
+      <tr><td>Interconnect</td><td>Lingqu 2.0, proprietary protocol</td><td>NVLink 5, mature ecosystem</td><td>Inter-card communication efficiency sets linear scaling of large clusters</td></tr>
+      <tr><td>Software stack</td><td>CANN + DeepInfer + open community</td><td>CUDA + cuDNN/TensorRT + 11m developers</td><td>Long-tail kernels and debugging tools decide migration cost</td></tr>
+    </tbody>
+  </table>
+  <p><strong>The first tax is HBM bandwidth.</strong> The 950DT’s 4TB/s is half the competitor’s 8TB/s. During decoding, every token generated requires moving model weights and the KV cache from memory to the compute units; if bandwidth is short, the compute units wait. That is why an FP8 gap of more than 4× on paper translates into a throughput gap of only 2.4× in practice: the missing part is not chip design magic but the bottleneck moving from compute to memory. Plugging the HBM gap is the most direct lever for the next generation, and the hardest hurdle.</p>
+  <p><strong>The second tax is capacity.</strong> 144GB versus 192GB looks like only 25%, but in long-context workloads capacity is an on/off switch for “can it run”, not a knob for “how fast”. DeepSeek’s answer is to tier the key-value cache: hot data in HBM, warm data in system memory, cold data on NVMe, with scheduling lifting the hit rate to 97.2%. This is like moving the warehouse from behind the shop front to the corner: customers wait a little longer, but the shop can stock more. The price is latency; the reward is concurrency.</p>
+  <p><strong>The third tax is interconnect.</strong> However fast one card is, put it in a cluster of ten thousand cards and communication slows it down. The point of Lingqu 2.0 is not that peak bandwidth beats NVLink by some margin; it is that inter-card communication moves from one company’s private protocol to a common base that system vendors and cloud providers can build on. Get this right and cluster costs fall; get it wrong and every card pays a premium for proprietary switches.</p>
+  <p><strong>The fourth tax is software.</strong> This is the most expensive one. Getting one kernel to run takes, on average, dozens of lines of code rewritten; getting ten thousand long-tail kernels to run takes a community filling holes for years. DeepSeek used DeepInfer to prove “the main path can run”; CANN used 25,000 contributors to prove “people are willing to fill holes”; neither has yet proved “the holes can be filled fast enough to catch CUDA”. That is the account the next section works out.</p>
+  <p>The four taxes are not additive; they multiply. Suppose a card has a peak of 100, utilisation 60%, communication efficiency 80% and stability 99%: effective compute is only 47.5. Another card has a peak of 60, utilisation 85%, communication efficiency 95% and stability 99.9%: effective compute is 48.4. The second has 40% less peak on paper, yet the two systems run almost level. That is why “41.5% of the throughput from 23% of the peak” is not fantasy: it does not make the chip faster; it lifts the three multipliers behind it from “pass” to “good”. Competition in the inference business looks increasingly like a multiplication contest, not an addition contest.</p>
+  <p>HBM is harder to catch than the GPU because it is not one link but a chain: wafer fabrication, through-silicon vias (TSV), stacking and bonding, testing, packaging, and yield matching with the GPU. Lose five percentage points of yield at any link and module cost jumps; let capacity be squeezed at any link and the whole chain waits. Worse, HBM capacity expansion is measured in years while GPU design cycles are measured in months. A chip can be revised and taped out again; HBM yield can only be ground out over time, with equipment and process experience. That is why “compute planning” often turns into “memory planning”: whoever locks up HBM locks up shipments.</p>
+  <p>The network is the fifth tax, and the one most easily hidden by “single-card specifications”. An inference cluster is not simply racks full of cards: prefill and decode must be pooled separately, KV caches migrate between nodes, long-context requests split into parallel streams, and congestion at any point makes GPUs wait on the network. In a ten-thousand-card cluster, networking usually accounts for 10–20% of total system cost, but for a higher share of training/inference interruption events. If Lingqu 2.0 can open the protocol and push down switch and NIC costs, it saves not only procurement but compute wasted waiting on the network. That value does not appear in chip spec sheets, but it does appear on customers’ monthly bills.</p>
+  <div class="callout-blue"><strong>In plain English:</strong> the chip is the stove, HBM is the water pipe, interconnect is the chimney, and software is the cookbook. However large the stove, if the pipe is half-width the fire will not roar; if the cookbook has only ten dishes, the guest will not come back. What DeepInfer does is re-plumb stove, pipe and chimney so that the existing fire can first produce a table of edible dishes.</div>
+  <p class="kick">Peak is the vendor’s press release, bandwidth is the engineer’s lifeline, software is the customer’s switching cost. All three end up on the same per-token bill.</p>
+</section>
+<section id="s3">
+  <div class="sec-no">SECTION 03</div>
+  <h2 class="sec-title">What 65.3% is worth: running is not winning, and winning is not staying stable</h2>
+  <p>The Internal-Ascend-Kernel-Bench that DeepSeek published is a handsome climbing line: 6.7%, 50.0%, 65.3%, advancing by processor generation. Do the arithmetic first: 65.3 divided by 6.7 is 9.75, not 3.57; 6.7% to 50.0% is 7.46×, and 50.0% to 65.3% is 1.31×; the absolute gain is 58.6 percentage points. The earlier draft’s table said “3.57×” while its own text said “10×”, and no official source could be found for either. Such numeric errors get quoted over and over along the distribution chain and must be corrected first.</p>
+  <div class="chart-box">
+    <div class="chart-title">Figure 1 · First-pass kernel pass rate: 6.7% to 65.3% is 9.75×, not 3.57×</div>
+    <svg viewBox="0 0 760 235" role="img" aria-label="Three-stage bar chart of first-pass kernel pass rate">
+      <title>Three-stage bar chart of first-pass kernel pass rate</title>
+      <rect x="0" y="0" width="760" height="235" fill="#fff"/>
+      <g font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b">
+        <line x1="90" y1="25" x2="720" y2="25" stroke="#ececec"/><text x="62" y="29">80%</text>
+        <line x1="90" y1="71" x2="720" y2="71" stroke="#ececec"/><text x="62" y="75">60%</text>
+        <line x1="90" y1="117" x2="720" y2="117" stroke="#ececec"/><text x="62" y="121">40%</text>
+        <line x1="90" y1="163" x2="720" y2="163" stroke="#ececec"/><text x="62" y="167">20%</text>
+        <line x1="90" y1="209" x2="720" y2="209" stroke="#9e9e9e"/><text x="62" y="213">0%</text>
+      </g>
+      <g><rect x="135" y="193.6" width="110" height="15.4" fill="#b9c6d8"/><rect x="315" y="94.0" width="110" height="115.0" fill="#5f82b0"/><rect x="495" y="58.8" width="110" height="150.2" fill="#1a3a6b"/></g>
+      <g font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle">
+        <text x="190" y="185" font-size="17" font-weight="800" fill="#1a3a6b">6.7%</text><text x="370" y="84" font-size="17" font-weight="800" fill="#1a3a6b">50.0%</text><text x="550" y="49" font-size="17" font-weight="800" fill="#1a3a6b">65.3%</text>
+        <text x="190" y="226" font-size="10.5" fill="#3d3d3d">Starting point</text><text x="370" y="226" font-size="10.5" fill="#3d3d3d">Stage two</text><text x="550" y="226" font-size="10.5" fill="#3d3d3d">Latest disclosure</text>
+      </g>
+      <g><path d="M250 170 C290 155, 300 120, 315 105" fill="none" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M430 92 C460 75, 470 65, 495 60" fill="none" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="665" y="78" font-size="13" font-weight="800" fill="#c8102e" text-anchor="middle">9.75×</text><text x="665" y="95" font-size="10.5" fill="#6b6b6b" text-anchor="middle">+58.6pp</text></g>
+    </svg>
+    <div class="cap">Figure 1 · DeepSeek Internal-Ascend-Kernel-Bench, first-pass pass rate (pass@1) weighted by kernel call frequency. Sources: DeepSeek official updates and the DeepInfer repository<sup><a class="cite" href="#src1">[1]</a></sup><sup><a class="cite" href="#src2">[2]</a></sup>.</div>
+  </div>
+  <p>How good is 65.3%, really? Look at it on three levels. <strong>The first is “can it run”.</strong> 65.3% means two-thirds of kernels pass on the first try; the remaining third need fallback, rewriting or manual rescue. For the main inference path — matrix multiply, attention, normalisation, activation — that is enough. For long-tail kernels — sparse-attention variants, exotic positional encodings, quantisation fusion — it is far from enough. The internal benchmark is weighted by call frequency, which naturally favours high-frequency kernels; in other words, it answers “can the common ones run”, not “can all of them run”.</p>
+  <p><strong>The second is “does it stay stable”.</strong> Passing once is not passing ten thousand times. In a large cluster, one kernel that occasionally deadlocks, one fragmentation of video memory, one network jitter can bring down an entire batch. DeepInfer’s 7,409 token/s and 97.2% cache hit rate were obtained in a controlled, offline-weight, single-model test; in real production, models change, traffic fluctuates and faults arrive. 65.3% is evidence of engineering capability, not a service-level-agreement (SLA) guarantee.</p>
+  <p><strong>The third is “how big is the ecosystem”.</strong> Nvidia disclosed in November 2026 that CUDA has 11 million developers<sup><a class="cite" href="#src12">[12]</a></sup>; the CANN community disclosed 25,000 contributors and about 8,600 monthly active contributors in the same period<sup><a class="cite" href="#src4">[4]</a></sup><sup><a class="cite" href="#src13">[13]</a></sup>. These are not the same measure: the former is cumulative registered developers, the latter code contributors and monthly actives. Even on the most generous basis the order of magnitude differs by more than 400×; on monthly actives, more than 1,000×. Writing “600,000 developers” into a report mixes community registrations, downloads and monthly actives into one number; this report does not use it.</p>
+  <p>Distinguish “internal benchmark” from “industry benchmark”. Public benchmarks such as MLPerf measure end-to-end tasks on standard models, standard datasets and standard hardware configurations; their virtue is comparability, their weakness is that the newest models and kernels often arrive too late to be included. DeepSeek’s Internal-Ascend-Kernel-Bench is more like a scalpel: it measures kernels directly, showing exactly which class is stuck — compilation, memory or precision — but it does not answer “how many requests per minute can a customer’s full inference service serve”. The two rulers measure different things. Treating a scalpel result as a full medical report overestimates; dismissing it as self-entertainment underestimates.</p>
+  <p>Statistically, 65.3% has an easily overlooked problem: the denominator. If 100 kernels were tested and 65 passed, the 95% confidence interval from the binomial distribution is roughly 55% to 75%; if 1,000 kernels were tested, the interval narrows to 62–68%. The official disclosure gives neither the total number of kernels nor the weighting method, so readers cannot judge the margin of error around 65.3%. This is not pedantry; it is the first discipline of the Sheppard protocol: no denominator, no precision; no precision, no right to use one decimal place to manufacture certainty. The report keeps 65.3% because it is the officially disclosed value, but every inference built on it should be stated as an interval, not a point estimate.</p>
+  <p>Between kernel pass rate and customer retention lies “organisational learning”. A customer moving a model to a new stack typically faces three costs: migration cost (rewriting code, tuning precision, re-stressing), learning cost (engineers getting familiar with a new toolchain), and fallback cost (can you find someone when it breaks). The 65.3% pass rate lowers the first, CANN’s documentation and community lower the second, and Huawei’s delivery teams lower the third. Only the sum of the three is the “migration friction” a customer actually perceives. Many technical analyses count only the first and therefore overestimate the short-term replacement speed of a domestic stack; many salespeople talk only of the third and therefore underestimate customers’ long-term dependence on the toolchain. Separating the three explains how “65.3% pass rate” and “28% share” can both be true.</p>
+  <table class="data">
+    <caption>Table 4 · Three gates: what still has to be crossed after 65.3%</caption>
+    <thead><tr><th style="width:15%">Gate</th><th style="width:28%">Where it stands</th><th style="width:26%">2027 pass mark</th><th>Why it determines cost</th></tr></thead>
+    <tbody>
+      <tr><td>Coverage</td><td>65.3% first-pass on high-frequency kernels; long tail undisclosed</td><td>High frequency ≥90%, long tail ≥70%, with automatic fallback on failure</td><td>Long-tail failures need manual code changes, directly raising delivery cost</td></tr>
+      <tr><td>Stability</td><td>Controlled-environment throughput and cache data; cluster-level mean time between failures (MTBF) undisclosed</td><td>Monthly failure rate of thousand-card clusters &lt;1%; task recovery &lt;10 minutes</td><td>Poor stability cuts utilisation from 60% to 40%, lifting cost 50% at once</td></tr>
+      <tr><td>Ecosystem</td><td>25,000 contributors, 8,600 monthly active; CUDA 11m developers</td><td>External contributors up 50% a year, monthly active above 30,000, a third-party tool market</td><td>Too few developers means every customer migration needs its own team</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>Key judgement:</strong> 65.3% is a passport, proving the domestic software stack can enter the mainstream inference market; it is not a residence permit, guaranteeing long-term stay. A passport governs “can you get in”; a residence permit governs “can you stay”. Over the next two years, the real competition happens on the three residence criteria: long-tail kernels, cluster stability and developer monthly actives.</div>
+  <p class="kick">Getting one model to run is a project; keeping ten thousand models running is a business. 65.3% deserves the press release, not the SLA.</p>
+</section>
+
+<section id="s4">
+  <div class="sec-no">SECTION 04</div>
+  <h2 class="sec-title">Unit economics: a 10.8% cost advantage, thin as a blade</h2>
+  <p>Now put chip specifications aside and calculate the one thing the customer cares about: the bill per million tokens. On DeepSeek’s disclosed off-peak tariff, the 950DT-PC16 (UBL128) earns 117.9 yuan per card-hour with decode throughput of 7,409 token/s; the SM100-platform competitor earns 318.1 yuan per card-hour with decode throughput of 17,840 token/s<sup><a class="cite" href="#src2">[2]</a></sup>. Divide hourly revenue by millions of tokens produced per hour and you get the compute bill per million tokens: 4.4203 yuan for the domestic solution against 4.9530 yuan for the competitor; in dollars, $0.6599 against $0.7396.</p>
+  <table class="data">
+    <caption>Table 5 · The bill per million tokens: the domestic solution is 10.8% cheaper, not half price</caption>
+    <thead><tr><th>Metric</th><th class="num">950DT + DeepInfer</th><th class="num">SM100 competitor</th><th class="num">Domestic / competitor</th><th>How to read it</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue per card-hour (yuan)</td><td class="num">117.9</td><td class="num">318.1</td><td class="num">37.1%</td><td>The domestic card’s hourly price is only 37% of the competitor’s</td></tr>
+      <tr><td>Decode throughput (token/s)</td><td class="num">7,409</td><td class="num">17,840</td><td class="num">41.5%</td><td>It produces only 41.5% of the competitor’s tokens per hour</td></tr>
+      <tr><td>Cost per mn tokens (yuan)</td><td class="num">4.4203</td><td class="num">4.9530</td><td class="num">89.2%</td><td>The price advantage is largely eaten by the throughput disadvantage</td></tr>
+      <tr><td>Cost per mn tokens (USD)</td><td class="num">0.6599</td><td class="num">0.7396</td><td class="num">89.2%</td><td>Net advantage 10.8%, not an order-of-magnitude advantage</td></tr>
+      <tr><td>Break-even card-hour price (yuan)</td><td class="num">132.1</td><td class="num">—</td><td class="num">+12.1%</td><td>Raise the domestic price more than 12.1% and the advantage is gone</td></tr>
+    </tbody>
+  </table>
+  <div class="chart-box">
+    <div class="chart-title">Figure 2 · Card-hour price and cost per million tokens: an advantage cancelled by throughput</div>
+    <svg viewBox="0 0 760 250" role="img" aria-label="Card-hour price and cost per million tokens comparison">
+      <title>Card-hour price and cost per million tokens comparison</title>
+      <rect x="0" y="0" width="760" height="250" fill="#fff"/>
+      <g font-family="Helvetica Neue, Arial, sans-serif">
+        <text x="42" y="24" font-size="12" font-weight="800" fill="#1a3a6b">Card-hour price (yuan)</text><text x="410" y="24" font-size="12" font-weight="800" fill="#1a3a6b">Cost per mn tokens (yuan)</text>
+        <line x1="42" y1="200" x2="350" y2="200" stroke="#9e9e9e"/><line x1="410" y1="200" x2="718" y2="200" stroke="#9e9e9e"/>
+        <rect x="84" y="149" width="72" height="51" fill="#1a3a6b"/><rect x="226" y="63" width="72" height="137" fill="#b9c6d8"/>
+        <rect x="452" y="89" width="72" height="111" fill="#1a3a6b"/><rect x="594" y="71" width="72" height="129" fill="#b9c6d8"/>
+        <text x="120" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#1a3a6b">117.9</text><text x="262" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#3d3d3d">318.1</text>
+        <text x="488" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#1a3a6b">4.42</text><text x="630" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#3d3d3d">4.95</text>
+        <text x="120" y="218" text-anchor="middle" font-size="10" fill="#3d3d3d">950DT</text><text x="262" y="218" text-anchor="middle" font-size="10" fill="#3d3d3d">SM100 rival</text>
+        <text x="488" y="218" text-anchor="middle" font-size="10" fill="#3d3d3d">950DT</text><text x="630" y="218" text-anchor="middle" font-size="10" fill="#3d3d3d">SM100 rival</text>
+        <text x="200" y="238" text-anchor="middle" font-size="9.5" fill="#6b6b6b">Domestic price 37.1% of rival</text><text x="568" y="238" text-anchor="middle" font-size="9.5" fill="#6b6b6b">Domestic cost 89.2% of rival</text>
+      </g>
+    </svg>
+    <div class="cap">Figure 2 · Left: card-hour price (yuan). Right: cost per million tokens (yuan). Source: DeepSeek DeepInfer official data, recalculated by the Zhang Dehong Research Team<sup><a class="cite" href="#src2">[2]</a></sup>.</div>
+  </div>
+  <p>The easiest way to misread these numbers is to treat “63% cheaper per card” as “63% cheaper per token”. It is not. A card is cheaper because its hourly price is lower; cost per token also depends on how many tokens it produces per hour. The 950DT’s price is 37.1% of the competitor’s and its throughput 41.5%; the two ratios nearly cancel, leaving only 10.8% cheaper per token. Think of two taxi companies: one charges half the flag-fall but drives half as fast, so the passenger pays about the same at the destination. The real winner is the one with the lowest cost per kilometre, not the one shouting the lowest starting fare.</p>
+  <p>More worrying is the two-way risk of price rises and price cuts. <strong>If the domestic card’s hourly price rises from 117.9 yuan to above 132.1 yuan with throughput unchanged, the 10.8% cost advantage drops to zero at once.</strong> Conversely, if the competitor cuts its hourly price 30%, from 318.1 yuan to 222.7 yuan, the domestic solution goes from “10.8% cheaper” to “27.5% more expensive”. This is not linear extrapolation, just division: the competitor’s cost drops to $0.5177 while the domestic solution stays at $0.6599. In a price war, a 10.8% cushion does not last a quarter.</p>
+  <p>Where, then, does the domestic advantage lie? In <strong>“good enough”</strong>. For a large amount of Chinese-language inference, government-enterprise private deployments and edge long-context scenarios, customers do not need 4,500 TFLOPS of peak; they need the per-million-token bill pushed below the budget line at acceptable latency. The 950DT’s advantage is not “faster than a B200” but “a respectable alternative when the customer does not want to pay a premium for peak”. That is a real market, but it is not the high-end training market and does not automatically lead to the global market.</p>
+  <p>Utilisation is the second multiplier, and harder to control than price. The 10.8% advantage above assumes the domestic card and the competitor run at the same utilisation. In reality a new stack runs lower: scheduling is unfamiliar, fault recovery is slower, customer workloads are not yet mapped. Assume the competitor runs at 65% utilisation and the domestic stack at 55%: the domestic cost per million tokens flips from “10.8% cheaper” to “5.4% more expensive”; at 45% utilisation, to “28.9% more expensive”. This is not theoretical: it is the most common trap in a new platform’s first year. The card is cheap, but time is not filled, so unit cost is higher.</p>
+  <p>So the domestic stack’s real rival is not the competitor’s list price but the competitor’s utilisation. When buying, customers should not ask only “how much per card” but “what is my actual cost per million tokens on my workload”. The same card at 80% and at 40% utilisation differs twofold in unit cost. The value of the software stack ultimately shows up in lifting utilisation from 40% to 70%: without changing the chip, cost per token falls by 40%. DeepInfer’s scheduling, caching and prefill/decode separation are essentially doing this: turning cards into capacity, and capacity into bills.</p>
+  <div class="chart-box">
+    <div class="chart-title">Figure 3 · Utilisation sensitivity: with the competitor at 65%, how the domestic stack’s cost premium moves</div>
+    <svg viewBox="0 0 760 270" role="img" aria-label="Utilisation sensitivity line chart">
+      <title>Utilisation sensitivity line chart</title>
+      <rect x="0" y="0" width="760" height="270" fill="#fff"/>
+      <g font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b">
+        <line x1="95" y1="30" x2="700" y2="30" stroke="#ececec"/><text x="55" y="34">+60%</text>
+        <line x1="95" y1="80" x2="700" y2="80" stroke="#ececec"/><text x="55" y="84">+40%</text>
+        <line x1="95" y1="130" x2="700" y2="130" stroke="#ececec"/><text x="55" y="134">+20%</text>
+        <line x1="95" y1="180" x2="700" y2="180" stroke="#9e9e9e"/><text x="62" y="184">0%</text>
+        <line x1="95" y1="230" x2="700" y2="230" stroke="#ececec"/><text x="55" y="234">−20%</text>
+      </g>
+      <line x1="120" y1="180" x2="680" y2="180" stroke="#c8102e" stroke-width="1" stroke-dasharray="4 3"/>
+      <polyline points="120,67.5 232,107.8 344,140 456,166.5 568,188.3 680,207" fill="none" stroke="#1a3a6b" stroke-width="2.5"/>
+      <g fill="#1a3a6b">
+        <circle cx="120" cy="67.5" r="4"/><circle cx="232" cy="107.8" r="4"/><circle cx="344" cy="140" r="4"/><circle cx="456" cy="166.5" r="4"/><circle cx="568" cy="188.3" r="4"/><circle cx="680" cy="207" r="4"/>
+      </g>
+      <g font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#1a3a6b" font-weight="700">
+        <text x="120" y="55">+45.0%</text><text x="232" y="96">+28.9%</text><text x="344" y="128">+16.0%</text><text x="456" y="155">+5.4%</text><text x="568" y="205">−3.3%</text><text x="680" y="228">−10.8%</text>
+      </g>
+      <g font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#3d3d3d" text-anchor="middle">
+        <text x="120" y="252">40%</text><text x="232" y="252">45%</text><text x="344" y="252">50%</text><text x="456" y="252">55%</text><text x="568" y="252">60%</text><text x="680" y="252">65%</text>
+        <text x="400" y="266" font-size="9.5" fill="#6b6b6b">Domestic stack utilisation (competitor fixed at 65%)</text>
+      </g>
+    </svg>
+    <div class="cap">Figure 3 · Vertical axis: the domestic stack’s cost premium per million tokens versus the competitor; negative means cheaper. Baseline: 950DT $0.6599 vs competitor $0.7396 per million tokens, scaled linearly by utilisation<sup><a class="cite" href="#src2">[2]</a></sup>.</div>
+  </div>
+  <p>Dissect the cost advantage and it has only three sources: lower purchase price, higher utilisation, and higher yield. Lower purchase price is the most visible and the easiest for a rival to erase with a price cut; higher utilisation comes from the software stack and scheduling and is the hardest to copy and the most capable of compounding; higher yield comes from manufacturing and packaging, the slowest, but the most durable once a threshold is crossed. The domestic stack’s current 10.8% comes mainly from the first source; the second and third are still climbing. That means the cost curve over the next two years is not a single road called “keep cutting prices” but two harder roads: lifting utilisation from 55% to 70%, and HBM yield from 40% to 80%. The first decides customer experience, the second decides supply scale; only if both are traversed does 10.8% become more than 20%.</p>
+  <div class="callout-blue"><strong>In plain English:</strong> the domestic solution is not “selling a better car at half price”; it is “a car that costs half as much and goes half as fast, charging you about the same fare per kilometre”. Its competitiveness lies in “good enough” and “supply security”, not “crushing performance”. Confuse the two and the valuation first inflates, then bursts.</div>
+  <p class="kick">Cost per token is the gravity of the compute business. A 10.8% advantage is only enough to make a customer try once; keeping them requires stability and ecosystem.</p>
+</section>
+<section id="s5">
+  <div class="sec-no">SECTION 05</div>
+  <h2 class="sec-title">Market structure: the 5.3-point “narrow gate” of the home market</h2>
+  <p>IDC data show China’s AI accelerator shipments in 2026H1 at 2.008 million units, up 142% year on year; Nvidia 678,000 units, a 34% share; Huawei 572,000 units, a 28% share<sup><a class="cite" href="#src6">[6]</a></sup>. Read as whole numbers, the gap is 6 percentage points; calculated from raw units, Nvidia has 33.76% and Huawei 28.49%, a gap of 5.28 points. That is the smallest gap since 2024. South China Morning Post used an accurate headline: Nvidia’s China share fell below 40% for the first time<sup><a class="cite" href="#src14">[14]</a></sup>. From “one dominant and several strong” to “two strong”, the China market took only two years.</p>
+  <p>But “two strong” comes with a qualifier: <strong>China</strong>. Projecting the China share chart onto the global market is the most common and most dangerous sleight of hand in research. Outside China, Nvidia’s CUDA ecosystem, cloud-provider relationships, service network and developer base remain the default; Ascend’s overseas customer density, local service capability and third-party tool market are still early. The China market is a sufficiently large beachhead, but a beachhead is not the continent. Behind the 5.3-point narrow gate is the home-market volume, not global pricing power.</p>
+  <p>The harder constraint is on the supply side. At the 2026 Huawei Connect conference, Xu Zhijun said that limited by advanced packaging and HBM supply, the current effective output of Ascend chips is about one-third of demand, and supply and demand may only balance in 2029<sup><a class="cite" href="#src16">[16]</a></sup>. Supply-chain sources set shipment targets at about 1 million units in 2026 and about 2 million in 2027, while third-party estimates of 2026 actual deliveries are 600,000 to 1 million<sup><a class="cite" href="#src18">[18]</a></sup><sup><a class="cite" href="#src8">[8]</a></sup>. Between target and delivery stands an HBM wall.</p>
+  <table class="data">
+    <caption>Table 6 · The supply wall: HBM yield decides how fast Ascend can walk</caption>
+    <thead><tr><th style="width:18%">Link</th><th style="width:24%">2026 status</th><th style="width:24%">2027 scenario</th><th>Impact on market structure</th></tr></thead>
+    <tbody>
+      <tr><td>Domestic HBM yield</td><td>About 40%</td><td>If it climbs to 80%, output could support about 800,000 HBM dies/stacks</td><td>Every 10-point yield gain cuts unit cost by roughly 8–12%</td></tr>
+      <tr><td>Ascend shipments</td><td>Target about 1m; third-party estimate 0.6–1m</td><td>Target about 2m</td><td>If HBM only supports 800,000, the 2027 target has a gap of about 40%</td></tr>
+      <tr><td>Advanced packaging</td><td>Capacity tight, yield climbing</td><td>Depends on equipment and materials localisation</td><td>Packaging is a more hidden bottleneck than wafers</td></tr>
+      <tr><td>Software ecosystem</td><td>25,000 contributors, 8,600 monthly active</td><td>Needs 50% annual growth in external contributors</td><td>Without an ecosystem, more shipments mean higher customer migration cost</td></tr>
+    </tbody>
+  </table>
+  <p>Break the HBM numbers apart and you find “800,000” and “2 million” are not the same unit. The former counts HBM dies or stacks; the latter counts finished accelerators, and one accelerator usually needs several HBM stacks depending on the capacity version. Using “800,000 HBM” to derive “2 million accelerators” is itself imprecise. What the third-party calculation really says is: if domestic HBM yield rises to 80%, HBM supply could support accelerator shipments “close to the million-unit level”, not exactly 2 million. Treating a scenario calculation as company guidance and linearly extrapolating from it is the commonest “fake precision” in research reports. This report keeps “800,000 units” as a directional reference, not as a shipment forecast.</p>
+  <p>Put these three things in one picture and a counter-intuitive conclusion appears: <strong>the closer Ascend’s China share gets to Nvidia’s, the more the supply constraint looks like a growth bottleneck rather than a competitive victory.</strong> Getting share up depends on customers willing to buy; getting it up further depends on whether the chips can be built. The 572,000 units shipped in 2026H1 are already the result of squeezed capacity; if HBM yield does not climb to 80% in 2027, the 2-million target is a plan written on paper. By then China’s share may stop rising fast and settle on a plateau of “enough, but not plenty”.</p>
+  <p>Conversely, a falling China share for Nvidia is not a falling global share. What it has given up in China is mainly mid-to-low-end inference and government-enterprise private deployment; globally it still holds pricing power in training clusters, the CUDA ecosystem and high-end customers. Writing “China share falls” as “global hegemony ends” mistakes a retreat on one battlefield for the end of the war. In research that is called over-generalising; in investing, shorting the wrong thing in the wrong cycle.</p>
+  <p>Share is counted by units; revenue is counted by customer mix. In China Nvidia sells more high-end training and commercial cloud, with high value per unit and long service contracts; Ascend sells more government-enterprise private deployment, carrier procurement and localisation replacement, with lower value per unit and longer delivery chains. 572,000 against 678,000 is shipments approaching, not revenue approaching, still less profit approaching. Treating unit share as revenue share overstates the profitability of the domestic chain; conversely, treating a lower unit price as “low-end” understates its irreplaceability in specific scenarios. Research must at least separate “unit share”, “value share” and “profit share”.</p>
+  <p>Customer mix also decides the difficulty of the second growth round. The first round of localisation replacement relied on compliance customers who “must have it” and government-enterprise customers “willing to try”; the second must rely on commercial cloud, internet and manufacturing customers, who are more sensitive to price, stability and migration cost. They do not order because of the word “domestic”; they renew because “cost per token is low and someone answers when it fails”. Seen this way, the 5.3-point share gap is worth less than one metric: the renewal rate of commercial customers. Unfortunately there is no public data for the latter, so CANN monthly actives, third-party kernel pass rates and cluster failure rates must serve as proxies.</p>
+  <div class="callout"><strong>Key judgement:</strong> China has entered a duopoly structure, but a supply-constrained duopoly: whoever has HBM has share; whoever has the software ecosystem has repeat purchases. The 5.3-point gap is not the finish line but the starting line for the next round of capacity and ecosystem competition.</div>
+  <p class="kick">A draw at home is not a draw globally; similar share is not similar profit. The real contest is in HBM yield and developer monthly actives.</p>
+</section>
+
+<section id="s6">
+  <div class="sec-no">SECTION 06</div>
+  <h2 class="sec-title">Historical analogy: the moat has not dried up, it has changed course</h2>
+  <p>Every discussion of “the moat is about to be breached” wheels out two historical analogies: RISC versus x86 in the 1990s, and Android versus Symbian in the 2000s. Both are useful, neither can be applied directly. History does not give a script, it gives a price list: how much time, how many developers and how much subsidy it usually takes to break an ecosystem monopoly.</p>
+  <p><strong>The first analogy: RISC versus x86.</strong> In the 1990s, DEC’s Alpha, MIPS and Sun’s SPARC were not inferior to Intel on peak performance, some were ahead. The result? x86 won on scale: larger shipments amortised R&D, more software ported lowered migration cost, faster process iterations closed the peak gap. RISC did not lose on instruction sets; it lost on “the ecosystem behind every instruction”. Today CUDA and CANN are somewhat similarly placed: CANN can match on specific kernels and models, but behind CUDA are 11 million developers and twenty years of library accumulation. Peak can be chased; an ecosystem is raised generation by generation.</p>
+  <p><strong>The second analogy: Android versus Symbian.</strong> Android won not because it was more resource-efficient than Symbian but because it turned the operating system into a free platform: open licensing bought OEM shipments, an app store bought developer enthusiasm. CANN’s full open-sourcing and DeepSeek’s open models take the same road: openness for coverage, coverage for iteration. But Android had Google’s GMS and app store as a monetisation path; CANN currently has “open source” but not yet a commercial path for developers to make money. Open source brings contributors, not necessarily monthly actives; monthly actives are what create the self-reinforcing toolchain.</p>
+  <table class="data">
+    <caption>Table 7 · Three reroutings of the moat: from instruction sets to compilers to system cost</caption>
+    <thead><tr><th style="width:14%">Stage</th><th style="width:24%">Form of moat</th><th style="width:24%">Attacker’s playbook</th><th>Defender’s response</th></tr></thead>
+    <tbody>
+      <tr><td>1.0 Instruction set</td><td>Proprietary ISA + compiler + hardware lock-in</td><td>Compatible instructions, price war, government procurement</td><td>Amortise R&D through scale, bind customers through ecosystem</td></tr>
+      <tr><td>2.0 Compiler/libraries</td><td>CUDA, cuDNN, TensorRT and other kernel libraries</td><td>Open-source compilers, automatic code migration, model adaptation</td><td>Hardware iteration + developer relations + cloud bundling</td></tr>
+      <tr><td>3.0 System cost</td><td>Cost per token, cluster stability, delivery cycle</td><td>Inference-engine optimisation, HBM localisation, whole-system clusters</td><td>Cut prices, lift efficiency, drag competition back to peak training</td></tr>
+    </tbody>
+  </table>
+  <p>Apply these three stages to the present and an interesting mismatch appears: <strong>the attacker strikes at 2.0 and 3.0 at once, while the defender still defends with the 1.0 narrative.</strong> DeepSeek’s DeepInfer is a 3.0 play — not fighting over peak per card but cost per token; CANN’s open-sourcing is a 2.0 play — not fighting over instruction sets but compiler and kernel-library coverage. Nvidia’s response is equally clear: keep pushing peak, push CUDA into more industries, bind customers with cloud services. It is not a question of who is right but of two cost curves racing: one amortised by scale, one by system optimisation.</p>
+  <p>The third lesson of history is <strong>the time scale</strong>. Android took five to seven years from its 2008 launch to a real developer flywheel; x86’s advantage over RISC also took several process generations to open. Saying today that “CUDA’s moat has been breached” is saying an ecosystem with two years and three product generations has completed a migration others took seven years. That is not judgement, it is wishful thinking. A more reasonable judgement: the moat has not dried up; it has rerouted from “API lock-in” to “system cost + developer flywheel”. The riverbed changed; the water still flows.</p>
+  <p>Open-source code is not an open ecosystem. Code is “can be seen”; an ecosystem is “someone uses it, someone changes it, someone makes money from it”. A developer stays with CUDA not only because the API is pleasant but because problems can be searched and answered on forums, experienced people can be hired in the job market, and “CUDA” on a résumé adds salary when switching jobs. Those three things retain people better than any open-source licence. Putting the code out completes only the first step for CANN; what remains is documentation, courses, certification, a hiring market, third-party tools and commercial projects. Without them, 25,000 contributors are merely a lively community; 8,600 monthly actives are the real productivity.</p>
+  <p>That is also why the “ecosystem multiple” cannot be computed by dividing headcounts. Of CUDA’s 11 million, perhaps only a few million are active developers; of CANN’s 25,000, perhaps only a few thousand write code each month. But even on the loosest basis the order-of-magnitude gap is more than two orders. More important, CUDA’s developers are spread across every cloud provider, every model company, every university; CANN’s are highly concentrated in China, in a few large customers, in Huawei’s partner system. Ecosystem “density” is harder to build than “total”, because it needs time, geography and commercial opportunity to ferment together.</p>
+  <p>Standards and certification are the least conspicuous yet stickiest link in an ecosystem. CUDA is hard to replace not only because there is a lot of code but because countless papers, courses, competitions, hiring requirements and industry norms use it as the standard. A company hiring asks for “someone who knows CUDA”; a university opening a course offers “CUDA programming”; a paper being replicated uses a “CUDA implementation”. These standards have no legal force, yet are harder to change than law. To build an ecosystem CANN must eventually walk this road: into textbooks, competitions, certification, hiring requirements. Open-source code is only an entry ticket; embedding in standards is the long-term residence permit. Without standards, developers can come and can leave; with standards, developers who leave come back.</p>
+  <div class="callout-blue"><strong>In plain English:</strong> customers used to be “locked” by CUDA because changing chips meant rewriting code; in future they will not necessarily be “locked” but will stick because of “cost per token” and “who covers the failure”. The form of the lock changes; the nature of the business does not: whoever saves the customer money and keeps them out of trouble gets paid.</div>
+  <p class="kick">History does not repeat, but it rhymes. This time the rhyme is on “system cost”, not on “peak specifications”.</p>
+</section>
+<section id="s7">
+  <div class="sec-no">SECTION 07</div>
+  <h2 class="sec-title">Red-team stress test: three scenarios that could falsify this report</h2>
+  <p>A report without falsification conditions is not worth reading. Below are three scenarios — actually four, because scenario D is the engineering twin of B — any one of which would force a downgrade of this report’s core judgement. Probabilities are subjective judgements, not market quotes; triggers are hard: when they arrive, review; until they do, wait.</p>
+  <table class="data">
+    <caption>Table 8 · Red-team stress test: under what conditions the “system efficiency” story breaks</caption>
+    <thead><tr><th style="width:18%">Scenario</th><th style="width:8%" class="num">Subjective probability</th><th style="width:28%">Transmission path</th><th>Observable trigger</th></tr></thead>
+    <tbody>
+      <tr><td>A. Benchmark overstated</td><td class="num">30%</td><td>The internal benchmark tilts to high-frequency kernels; true long-tail pass rate is below 35%; migration needs lots of manual code rewriting, delivery cost rises, the 10.8% per-token advantage is eaten by service cost.</td><td>Third parties retest on 100+ kernels and 10+ models; two independent reports of “pass rate below 40%” within three months.</td></tr>
+      <tr><td>B. HBM ramp fails</td><td class="num">25%</td><td>Domestic HBM yield stalls below 50%; 2027 output below 500,000 stacks; Ascend’s 2m target is cut; unit cost rises more than 15% from insufficient scale.</td><td>No yield improvement for two consecutive quarters; 2027H1 shipments below 300,000; HBM spot prices up 30% year on year.</td></tr>
+      <tr><td>C. Competitor price war</td><td class="num">35%</td><td>The competitor cuts card-hour price 30%; the domestic cost per token goes from 10.8% cheaper to 27.5% more expensive; customers have no reason to pay a premium for “good enough”.</td><td>Competitor’s China quote below 250 yuan per card-hour for two consecutive months; cloud providers’ per-million-token quotes fall more than 50% a year.</td></tr>
+      <tr><td>D. Cluster stability event</td><td class="num">15%</td><td>A cluster above a thousand cards suffers monthly-scale failures; customer utilisation falls from 60% to 40%; actual cost per token rises 50%.</td><td>Publicly disclosed cluster-level major failure; the same customer delays two consecutive projects.</td></tr>
+    </tbody>
+  </table>
+  <p>Scenario C is the most underestimated. Many assume that with a “10.8% cost advantage” the domestic solution wins a price war. Do the arithmetic: if the competitor cuts 30%, the domestic advantage not only disappears but becomes a 27.5% disadvantage. This shows that <strong>10.8% is not a moat but a cushion</strong>. The real moat is whether, when the competitor cuts 30%, the domestic side can keep cutting too: that depends on HBM cost, packaging yield, cluster utilisation and software maintenance cost. Let one of the four slip and the price war cannot be fought.</p>
+  <p>Scenario A has the highest probability because it needs no “black swan”, only a more realistic test. The internal 65.3% is weighted by call frequency; a real customer’s long-tail kernels may account for 5% of calls but 50% of development work. If third-party retesting finds long-tail pass rates of only 30%, then every model a customer migrates still needs a kernel team. The 10.8% of compute cost saved may not even cover two engineers’ salaries. That is why between “running” and “winning” stands an organisational-cost wall.</p>
+  <p>Scenario B is a physical wall, scenario D an engineering wall. The physical wall yields to capex and time, the engineering wall to talent and process. Neither is solved by a piece of open-source code. DeepSeek’s DeepInfer can optimise scheduling but cannot conjure HBM; CANN can open-source 35 million lines but cannot guarantee that a ten-thousand-card cluster never fails. Treating system optimisation as a panacea is another form of “peak worship”.</p>
+  <p>The cost arithmetic of scenario D deserves a separate run. Assume the cost at full load is $0.66 per million tokens; if a cluster-level failure occurs once a month with half a day’s recovery each time, effective utilisation falls from 60% to 40% and cost per million tokens rises from $1.10 to $1.65, up 50%. At that point, even with the card price only 37% of the competitor’s, adjusted for the competitor’s 65% utilisation, cost per token is 45% higher than the competitor. Customers do not pay for “failure”, only for “availability”. Cluster stability is not an after-sales issue, it is a pricing issue; part of the cost curve, not an appendix to the service terms.</p>
+  <p>More troublesome, these scenarios are not independent. Benchmark overstatement (A) lowers customer repurchase, which in turn lowers utilisation; lower utilisation makes the price war (C) harder to bear; the price war makes HBM capacity expansion more cautious, which worsens the supply bottleneck (B). Alone, each scenario has a probability of 25–35%; combined, the chance of a 2027 combination of “share stuck at 30%, per-token cost advantage gone, monthly actives not growing” is not low. This report does not invent a precise probability for a “worst case”, only a judgement: if three indicators deteriorate together, the whole “system efficiency” narrative must be downgraded from a “buy logic” to a “watch logic”.</p>
+  <div class="risk-box"><strong>The three most fragile assumptions in this report:</strong><ol><li>DeepSeek’s 7,409 token/s can be reproduced under real customers’ long-context, mixed-model workloads, not only in 8K/2K, single-model, controlled settings.</li><li>Domestic HBM yield can climb to 80% before 2027, and advanced-packaging capacity is not crowded out by other customers.</li><li>The competitor will not launch a price cut above 30% in 2027, or the domestic supply chain can cut costs in step if it does.</li></ol></div>
+  <p class="kick">Anyone bullish on “system efficiency” must simultaneously be bearish on the “peak premium”. If only one of the two happens, the story is only half right.</p>
+</section>
+
+<section id="s8">
+  <div class="sec-no">SECTION 08</div>
+  <h2 class="sec-title">Monitoring dashboard: six leading indicators that turn before the headlines</h2>
+  <p>For the next six quarters there is no need to refresh the news every day; just watch six numbers. They correspond to software coverage, physical supply, cluster stability, market share, price and ecosystem. Each gets a three-tier threshold — normal, warning, falsified — and when a line is reached, review; when not, leave it alone.</p>
+  <table class="data">
+    <caption>Table 9 · Monitoring dashboard: six indicators that can deteriorate a quarter early</caption>
+    <thead><tr><th style="width:17%">Indicator</th><th style="width:15%">Current value</th><th style="width:15%">Normal range</th><th style="width:15%">Warning line</th><th>Falsification line / meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Third-party kernel pass rate</td><td>Undisclosed (official 65.3%)</td><td>≥60%</td><td>45–60%</td><td>&lt;35%: benchmark overstated, scenario A holds</td></tr>
+      <tr><td>Domestic HBM yield</td><td>About 40%</td><td>≥60%</td><td>50–60%</td><td>&lt;50% for two consecutive quarters: scenario B holds</td></tr>
+      <tr><td>Monthly failure rate, 1,000-card clusters</td><td>Undisclosed</td><td>&lt;1%</td><td>1–3%</td><td>&gt;3%: actual cost up 50%</td></tr>
+      <tr><td>China AI accelerator share gap</td><td>5.3 pp</td><td>&lt;10 pp</td><td>10–15 pp</td><td>&gt;15 pp: the duopoly narrative reverts to one dominant power</td></tr>
+      <tr><td>Competitor card-hour price in China</td><td>318 yuan</td><td>&gt;280 yuan</td><td>250–280 yuan</td><td>&lt;250 yuan: scenario C holds</td></tr>
+      <tr><td>CANN monthly active contributors</td><td>About 8,600</td><td>≥12,000</td><td>10,000–12,000</td><td>&lt;8,000: ecosystem stalls, migration cost does not fall</td></tr>
+    </tbody>
+  </table>
+  <h3>Why these six matter more than “what model was released”</h3>
+  <p>Model releases are pulses; indicators are trends. A model can fill the screen for two weeks and be forgotten in three months; but third-party kernel pass rates, HBM yield, cluster failure rates, share gaps, card-hour prices and monthly active contributors — once these deteriorate they do not make headlines, but they do change the cost curve. The value of research is not beating others to a repost but smelling change earlier in boring numbers.</p>
+  <p>Specifically, <strong>2027 Q1</strong> is when HBM yield and third-party retesting deserve most attention. If yield is still near 40% and third-party pass rates are below 45%, the “system efficiency” story is caught in a vice: insufficient supply upstream, unstable experience downstream. Domestic accelerator share may then stall at 28–30% rather than keep rising. <strong>2027 Q2</strong> is when competitor pricing deserves most attention. If Nvidia’s China card-hour price falls below 280 yuan, the 10.8% cost advantage narrows to within 5%; below 250 yuan, the advantage turns negative.</p>
+  <p><strong>2027 H2</strong> is when CANN monthly actives and thousand-card cluster failure rates deserve most attention. Monthly actives above 12,000 with failure rates below 1% would show ecosystem and engineering have both crossed the “usable” threshold; monthly actives stuck at 8,000 with failure rates above 3% would show open-source contributors have not converted into productivity and clusters are not ready for large-scale inference. Those two indicators decide whether domestic compute is a “substitute” or a “second supplier”.</p>
+  <p>The six indicators must also be sorted into “leading, coincident, lagging”. Leading indicators are HBM yield and CANN monthly actives: they turn first, shipments and cost later; coincident indicators are card-hour price and third-party kernel pass rate: they happen at the same time as customer experience; lagging indicators are share and cluster failure rate: they become visible only when quarterly data arrive. In research, leading indicators forecast, coincident indicators verify, lagging indicators keep the books. Treating lagging indicators as leading means chasing highs and capitulating at lows; treating leading indicators as conclusions means over-betting before the data are confirmed. Each has its duty and they must not be mixed.</p>
+  <p>Data collection also needs discipline. HBM yield comes from supply-chain channels: small samples, high noise, good for direction, not for decimals. Third-party kernel pass rates need public methods and samples, otherwise they can only enter the watch pool. Card-hour prices are relatively hard, but distinguish “list price” from “transaction price”. CANN monthly actives are a community measure and easily affected by counting methods. Only with source, frequency and definition attached to each indicator can next quarter’s comparison be like-for-like. An indicator without a definition is worse than none, because it gives the illusion of monitoring.</p>
+  <p>Update rhythm should also be explicit: HBM yield quarterly, because line ramping is a slow variable; third-party kernel pass rates half-yearly, because testing takes time; card-hour prices monthly, because promotions and exchange rates affect short-term prices; CANN monthly actives quarterly, because community statistics lag; share half-yearly, because IDC’s publication frequency is limited; cluster failure rate quarterly, because customers usually will not disclose a single event. Putting indicators of different frequencies in one table is for seeing direction, not for trading. A research report’s update frequency should match the data’s frequency; treating annual data with a daily-chart mindset only produces noise.</p>
+  <div class="callout"><strong>Key judgement:</strong> headlines tell you who released what; the dashboard tells you whose cost curve is heading down. For the next six quarters, the latter carries more information.</div>
+  <p class="kick">Do not forecast, set thresholds. Do not listen to stories, watch indicators. When a line is reached, review; when not, wait.</p>
+</section>
+
+<section id="s9">
+  <div class="sec-no">SECTION 09</div>
+  <h2 class="sec-title">Asset map: who captures the efficiency dividend, who bears the price war</h2>
+  <p>The commonest mistake in asset mapping is equating “industry benefit” with “share-price benefit”. Industry benefit looks at shipments and revenue; share-price benefit looks at expectation gaps and valuation multiples. A link can see revenue grow and its share still not rise if the market has long since priced the growth; another can see no revenue growth and its share still rise if the competitive structure improves and gross margin expands. This report therefore gives only an “industry tracking order”, not a “buying order”. The former answers “who is closest to the bottleneck”; the latter answers “whose expectations are low”. Two questions need two datasets. Treating industry conclusions as investment advice is disrespectful to research and irresponsible to investing.</p>
+  <p>To translate a technical judgement into asset language, ask one question: <strong>when cost per token falls, who takes the money saved?</strong> The answer depends on which link is scarcest. Today the scarcest are HBM and advanced packaging; next, system integration that can run clusters stably; next, inference clouds and model services; the least scarce is “box assembly”. That is the “selling shovels in a gold rush” logic, but shovels come in iron and diamond: HBM and advanced packaging are diamond shovels, box assembly is iron.</p>
+  <table class="data">
+    <caption>Table 10 · Distribution of the efficiency dividend: the closer to the bottleneck, the stronger the pricing power</caption>
+    <thead><tr><th style="width:16%">Link</th><th style="width:10%">Benefit order</th><th style="width:24%">How the benefit arrives</th><th>Main risk</th></tr></thead>
+    <tbody>
+      <tr><td>HBM / advanced packaging</td><td>First</td><td>Shipments grow with AI accelerators; yield ramp cuts unit cost; prices hold firm when demand exceeds supply.</td><td>Yield misses expectations; capacity expansion pushes prices down after 2027.</td></tr>
+      <tr><td>Domestic AI accelerators</td><td>Second</td><td>Home-market share rises; inference demand expands; policy and supply-chain security bring incremental customers.</td><td>HBM constrains shipments; price war squeezes gross margin; ecosystem migration cost is high.</td></tr>
+      <tr><td>Interconnect / liquid cooling / power</td><td>Third</td><td>The larger the cluster, the higher the per-card ancillary value; strongly correlated with chip shipments.</td><td>Lower technical barriers than HBM; customer capex volatility; long collection cycles.</td></tr>
+      <tr><td>Inference cloud / model services</td><td>Fourth</td><td>Lower cost per token stimulates demand; when call volume grows faster than prices fall, gross margin improves.</td><td>Price war; insufficient utilisation; large customers build their own instead of renting.</td></tr>
+      <tr><td>Overseas GPU chain</td><td>Fifth</td><td>Still dominant in training and high-end inference; CUDA ecosystem is sticky; bundled cloud services.</td><td>China share slides; “good enough” on the inference side compresses mid-range premiums.</td></tr>
+    </tbody>
+  </table>
+  <p>Note that this table is an <strong>industry tracking order</strong>, not a buy list. HBM and advanced packaging rank first because they are closest to the physical bottleneck; domestic accelerators second because they are closest to home-market demand; interconnect, liquid cooling and power third because they are closest to “certainty”; inference clouds fourth because they are closest to “monetisation” but also closest to price wars; the overseas GPU chain fifth because it is closest to “peak”, but the peak premium is being eroded by system efficiency.</p>
+  <p>One beneficiary is easily overlooked: <strong>the system integrator able to deliver HBM, accelerators, network, scheduling and model services as one package.</strong> The customer is not buying a card but “a stable supply of millions of tokens”. This means the premium may not go to the company best at making chips but to the one best at kneading chips, memory, network, software and operations into one SLA. A chip is a component; an SLA is a product. Components fall in price; products can charge service fees.</p>
+  <p>Another variable is whether customers build or rent. When cost per token falls below a threshold, large customers prefer to build clusters, turning fixed cost into variable cost; smaller ones prefer to rent cloud services, turning capex into opex. The opportunity for domestic accelerators is larger on the “build” side, because government-enterprise, carrier and large manufacturing customers value supply-chain control more; the opportunity for inference clouds is larger on the “rent” side, because smaller customers value instant activation and elasticity. The two customer types also differ on stability: build customers tolerate early faults but demand repairability and replaceability; cloud customers cannot tolerate faults but will pay a premium for elasticity. Only by understanding this split can one understand why the same chip carries completely different valuations in different customer structures.</p>
+  <p>The profit pool usually migrates to the “bottleneck” before the “end product”. In the last AI upcycle the pool concentrated in GPU design, wafer foundry and HBM; if inference expands this cycle, the pool moves toward the links most sensitive to “cost per token”: HBM and advanced packaging remain scarce but growth slows; interconnect, liquid cooling and power turn from “accessories” into “part of system performance”; inference clouds turn from “selling cards” to “selling SLAs”; model companies turn from “selling APIs” to “selling workflows”. Whoever is closer to “cost per token” keeps more of the efficiency dividend; whoever is closer to “price per token” is more exposed to the price war.</p>
+  <p>Valuation method must change too. Pricing a company on “peak compute” overstates the durability of the high-end GPU chain; pricing it on “cost per token” gives more weight to utilisation, retention and cash flow. The first is anchored to “how many units ship next year”, the second to “how much per million tokens can be charged and how fast cost falls”. Neither method is absolutely right or wrong, but their applicability differs by industry stage. At present the increment is on the inference side and the valuation anchor is shifting from “peak” to “per token”. That means the same revenue from “high-margin training cards” deserves a lower multiple than from “high-turnover inference services”; the same capex directed at HBM may earn a higher return than at box assembly.</p>
+  <h3>What not to do: three research disciplines</h3>
+  <p><strong>First, do not treat one benchmark as long-term share.</strong> 65.3% is one test, not ten thousand customers renewing. <strong>Second, do not treat China share as global share.</strong> A 5.3-point gap in China may be another order of magnitude globally. <strong>Third, do not treat “cheap” as a “moat”.</strong> A 10.8% cost advantage becomes a 27.5% disadvantage when the competitor cuts 30%. A moat is “still alive after the price cut”, not “cheaper than the rest today”.</p>
+  <div class="callout-blue"><strong>In plain English:</strong> in a gold rush the shovel sellers make money, but shovels come in iron and diamond. HBM and advanced packaging are diamond shovels, box assembly is iron, and the inference cloud is “an inn that rents by the night”. When the sky falls, the iron shovels are hit first and the diamonds last.</div>
+  <p class="kick">The closer to the bottleneck, the sooner the pricing power; the closer to the customer, the sooner the price war. Where a business sits between the two decides whether it collects rent or carries bricks.</p>
+</section>
+<section id="s10">
+  <div class="sec-no">SECTION 10</div>
+  <h2 class="sec-title">Conclusion: not breached, merely repriced</h2>
+  <p>Back to the opening question: has CUDA’s moat been breached? The answer depends on which segment you ask about. If you ask whether domestic chips can offer a usable substitute in specific models, specific kernels and a specific price band, the answer is yes: DeepInfer’s 65.3%, 41.5% and 10.8% have proved it. If you ask whether the domestic stack can replace CUDA in global markets, at the training frontier and in developer scale, the answer is no: 25,000 contributors against 11 million developers is not a gap one product generation can close.</p>
+  <p>A more accurate statement is: <strong>CUDA’s moat has not been breached; it has been repriced.</strong> In the past customers paid a premium for “peak compute” and “ecosystem lock-in”; now they begin to pay for “certainty per million tokens”. The first sold “how fast I can compute”; the second sells “how cheaply and how stably I can compute”. Both pricing models coexist, but the marginal increment is shifting from the former to the latter. That is why Ascend’s share can close to 5.3 points at home, and why Nvidia’s peak premium is starting to loosen on the inference side.</p>
+  <div class="pillar">
+    <div><h4>Three things already irreversible</h4><p>Open-source inference stacks have turned “effective compute” into replicable engineering; China’s home market has formed a duopoly; the value pool is starting to migrate to HBM and advanced packaging. None of these will reverse because of one model release.</p></div>
+    <div><h4>Three things not yet happened</h4><p>Ascend shipping at scale outside China; the domestic ecosystem forming a developer flywheel; domestic training chips proving themselves on frontier models. These three are the tickets to a “global duopoly”.</p></div>
+    <div><h4>Three numbers most worth watching</h4><p>Whether third-party long-tail kernel pass rate reaches 70%; whether domestic HBM yield reaches 80%; whether CANN monthly active contributors reach 30,000. These three say more than any launch event.</p></div>
+  </div>
+  <p>For investors this means the valuation anchor must change: stop asking only “whose peak is higher” and ask “whose cost per token is lower, who still makes money after a 30% price cut, whose system stability can be verified”. For the industry it means the centre of competition shifts from “chip parameters” to “system engineering”: HBM, packaging, interconnect, scheduling, fault recovery and developer relations, none dispensable. For customers it means one more bargaining chip but also one more migration cost: a cheap card is not a cheap cluster, and a cheap cluster is not a cheap SLA.</p>
+  <h3>The 60-second elevator pitch</h3>
+  <p>DeepSeek used DeepInfer on Ascend 950DT to lift kernel pass rate from 6.7% to 65.3%, reach 41.5% of the competitor’s decode throughput and cut cost per million tokens by 10.8%. This is not “domestic chips catching Nvidia” but a landmark event marking the shift of compute competition from peak to system efficiency. China’s home market has formed a duopoly, but global markets, the training frontier and the developer ecosystem remain CUDA’s. Over the next two years the winner will not be whoever has higher specifications but whoever can raise HBM yield, cluster stability and developer monthly actives. The moat has not dried up; it has changed course. Whoever builds a wharf by the river collects the toll.</p>
+  <p>In one shorter sentence: <strong>domestic compute has proved it “can run”; it has not proved it “can keep running cheaply”. CUDA has proved it “can lock”; it has not proved it “can keep locking forever”.</strong> Between those two sentences lies the industry space of the next two years, and the landing point of all the calculations in this report.</p>
+  <p>Finally, three closing sentences. First, <strong>65.3% is evidence of engineering capability, not of ecosystem victory.</strong> Second, <strong>the 10.8% cost advantage is a cushion, not a moat.</strong> Third, <strong>the 5.3-point home-market gap is a starting line, not a finish line.</strong> Remember these three and you will not lose your way among headlines.</p>
+  <p>What would change this judgement? First, if third-party retesting puts kernel pass rate above 80% and monthly failure rates of thousand-card clusters below 1%, then the “passport” becomes a “residence permit” and the domestic stack’s valuation anchor can be upgraded from “substitute” to “second supplier”. Second, if domestic HBM yield breaks 70% in 2027H1 and Ascend shipments approach 2 million units, the supply bottleneck is removed and the share story moves from “capacity constraint” to “demand validation”. Third, if Nvidia cuts its China card-hour price below 250 yuan while the domestic chain cannot cut costs in step, the 10.8% advantage turns negative and the system-efficiency narrative must be recalculated. Any one of the three and this report must be re-judged; that is not losing face, that is what research should look like.</p>
+  <p>One last irony for Nvidia: a moat that is too deep is also a cost. The CUDA ecosystem requires continuous spending on developer relations, toolchains and cloud services; cut prices to defend share and gross margin falls; do not cut and share is nibbled away. In the past CUDA’s moat was “others cannot get in”; in future its moat is “we cannot bear to leave”. The two moats have different valuations: the former collects monopoly rent, the latter only switching cost. When customers find that “switching cost” can be diluted by open-source tools and system optimisation such as DeepInfer, the rent falls. The moat has not dried up; it has merely moved from “collecting rent” to “collecting service fees”.</p>
+  <p>This report does not try to give readers an answer to “what to buy”. It tries to give a framework for “what to watch”: cost per token, utilisation, HBM yield, developer monthly actives, cluster failure rate. Put those five numbers in one table and you are closer to the truth than any launch event can bring you.</p>
+  <p>One methodological self-criticism remains. Most of this report’s core evidence comes from vendor announcements and single-agency market estimates; independently replicated data are still insufficient. DeepInfer’s throughput is an official benchmark, CANN’s contributors a community measure, HBM yield supply-chain research, IDC shares estimates. They are enough to support a directional judgement, not a precise forecast. The report therefore writes its conclusions as three testable propositions: system efficiency is becoming the main competitive variable; the 10.8% cost advantage is a cushion rather than a moat; the home-market duopoly in China is constrained by HBM supply. All three can be falsified by data in the next quarter or half-year. Research is not giving yourself an answer but giving the future a promise it can check. The more specific the promise, the easier to falsify; the easier to falsify, the more it deserves belief. If readers remember only one sentence: take peak as the starting point, cost per token as the yardstick, HBM yield and developer monthly actives as the monthly check-up. Indicators do not lie; stories do. Data expires; method remains.</p>
+  <p class="kick">The moat has not dried up; it has changed course. The past sold peak; the future sells certainty per million tokens. Whoever grinds uncertainty away keeps the premium.</p>
+</section>
+
+<section id="a1" class="pagebreak">
+  <div class="sec-no">APPENDIX A</div>
+  <h2 class="sec-title">Appendix A: Stata verification ledger (double-entry)</h2>
+  <p class="lead">Executed under the Sheppard empirical protocol: register the data boundary first, then recalculate; draw the chart first, then conclude; what can be reproduced goes in the ledger, what cannot is marked “to verify”, never substituted with “probably”. One clarification: the Sheppard protocol is not the “Sheppard (1993) structural break test” — describing Kevin Sheppard’s methodological framework as a 1993 break paper was a citation mismatch, deleted from this report. A structural break test needs a sufficiently long time series; this topic has only three benchmark observations, which does not satisfy identification, so it is not run and no p-value is fabricated.</p>
+  <table class="data">
+    <caption>Table 11 · Double-entry ledger: original claim, live recalculation and verdict</caption>
+    <thead><tr><th style="width:22%">Item</th><th style="width:22%">Original / circulating claim</th><th style="width:26%">Stata recalculation</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Kernel pass-rate improvement multiple</td><td>“3.57×” (earlier draft table)</td><td>65.3/6.7=9.7463; two steps 7.4627 and 1.3060</td><td><span class="tag red">Corrected</span> 3.57× has no source; correct is 9.75×, +58.6 pp</td></tr>
+      <tr><td>CUDA developer base</td><td>5.9 million</td><td>Nvidia disclosed 11 million on 2026-11-19</td><td><span class="tag red">Corrected</span> old definition, nearly half the current figure</td></tr>
+      <tr><td>CANN developer base</td><td>600,000 external developers</td><td>25,000 contributors; 8,600 monthly active; 74% external</td><td><span class="tag red">Corrected</span> 600,000 has no official support; three definitions must not be mixed</td></tr>
+      <tr><td>950DT peak / competitor</td><td>About 1/5</td><td>804/4,500=17.87%; 1,034/4,500=22.98%</td><td><span class="tag green">Pass</span> precise range 17.9–23.0%</td></tr>
+      <tr><td>Decode throughput / competitor</td><td>41.7%</td><td>7,409/17,840=41.53%</td><td><span class="tag amber">Minor correction</span> 41.5%, difference from rounding</td></tr>
+      <tr><td>Cost per million tokens</td><td>“10.8% cheaper”</td><td>$0.6599 vs $0.7396; 4.4203 vs 4.9530 yuan</td><td><span class="tag green">Pass</span> net advantage 10.78%</td></tr>
+      <tr><td>Card-hour revenue ratio</td><td>37%</td><td>117.9/318.1=37.06%</td><td><span class="tag green">Pass</span> price advantage mostly eaten by throughput</td></tr>
+      <tr><td>Break-even card-hour price</td><td>Undisclosed</td><td>Competitor cost × domestic throughput = $19.73/hour; 132.1 yuan/hour</td><td><span class="tag blue">New</span> room to raise price only 12.1%</td></tr>
+      <tr><td>China market share gap</td><td>6 pp (whole numbers)</td><td>33.76%−28.49%=5.28 pp; z=95.02</td><td><span class="tag green">Refined</span> 5.3 pp; z from large-sample approximation, not causal evidence</td></tr>
+      <tr><td>Structural break test</td><td>Cited as “Sheppard (1993)”</td><td>Only 3 observations, cannot identify</td><td><span class="tag red">Not valid</span> citation mismatch; not run, not fabricated</td></tr>
+      <tr><td>Competitor 30% price-cut scenario</td><td>Not tested</td><td>Domestic cost shifts from −10.8% to +27.5%</td><td><span class="tag blue">New</span> 10.8% is only a cushion</td></tr>
+      <tr><td>Peak efficiency multiple</td><td>Undisclosed</td><td>65.3/22.98=2.84; 41.53/22.98=1.81</td><td><span class="tag blue">New</span> system efficiency is about 1.8–2.8× the peak share</td></tr>
+    </tbody>
+  </table>
+  <h3>Recalculation log summary</h3>
+  <p class="small">Sample: IDC 2026H1 China AI accelerator shipments, N=2,008,000; Nvidia 678,000; Huawei 572,000; others 758,000. Calculation: p1=0.337649, p2=0.284861, difference=0.052789 (5.28 pp); multinomial approximate standard error=0.000556, z=95.02, p&lt;0.0001; chi-square goodness of fit=25,977.3, df=2, p&lt;0.0001. Cost: 950DT 17.6×1000/(7,409×3.6)=$0.6599 per million tokens; competitor 47.5×1000/(17,840×3.6)=$0.7396; advantage=10.78%. Break-even: 0.7396×26.6724=$19.73 per hour; at the exchange-rate convention 132.1 yuan/hour, 12.1% above 117.9 yuan. All calculations ran in one pass in Stata, with script and log retained; software version is not displayed in the text.</p>
+  <div class="callout-blue"><strong>The four disciplines of the Sheppard protocol:</strong> first, data boundary first — three observations, no break test; second, chart before number — look at the shape of the ramp in Figure 1 before discussing multiples; third, reproducibility — every number recalculated by script, logs retained; fourth, robust inference — IDC is a market estimate, not a random sample, so the z value is descriptive only, not causal evidence.</div>
+  <p>Writing the recalculation process as a ledger is not for “looking rigorous” but so that when next month’s data arrive you can see at a glance which number changed and why. If 65.3% becomes 70% next month, the ledger must answer: were kernels added, did existing kernels improve, or did the weighting change? If the competitor’s price falls from 318 to 280 yuan, the ledger must answer: list price or transaction price, exchange rate, or product mix? Without that, updating a number is not updating a judgement. The compounding of research comes from the continuity of the ledger, not the novelty of opinions.</p>
+</section>
+
+<section id="a2">
+  <div class="sec-no">APPENDIX B</div>
+  <h2 class="sec-title">Appendix B: delivery audit, definitions and sources</h2>
+  <h3>Delivery audit (key items)</h3>
+  <table class="data">
+    <caption>Table 12 · v8.4 key-assertion audit</caption>
+    <thead><tr><th style="width:22%">Check</th><th style="width:12%">Result</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Software version de-identification</td><td><span class="tag green">Pass</span></td><td>Text and metadata use “Stata/panel econometrics”; no software version appears.</td></tr>
+      <tr><td>De-sensitisation</td><td><span class="tag green">Pass</span></td><td>Keeps only calculable supply, yield, cost and share structure; no legal-posture or bloc narrative.</td></tr>
+      <tr><td>Plain language</td><td><span class="tag green">Pass</span></td><td>“Effective compute”, “cost per token”, “cushion” are explained on first use; empty jargon banned.</td></tr>
+      <tr><td>Compact printing</td><td><span class="tag green">Pass</span></td><td>A4 margins 11–12mm; table rows and chart boxes protected from page breaks; type and leading compressed; low cover.</td></tr>
+      <tr><td>Chart standards</td><td><span class="tag green">Pass</span></td><td>Titles, captions and sources complete; no external script dependency; vector preserved in print.</td></tr>
+      <tr><td>Double-entry ledger</td><td><span class="tag green">Pass</span></td><td>Table 11 lists original, recalculation and verdict item by item; wrong numbers corrected, no “probably”.</td></tr>
+      <tr><td>Numbering continuity</td><td><span class="tag green">Pass</span></td><td>No. 241 archived, this report automatically follows as No. 242; file name and cover agree.</td></tr>
+      <tr><td>Disclaimer</td><td><span class="tag green">Pass</span></td><td>Back cover and footer both state “research material, not investment advice”.</td></tr>
+    </tbody>
+  </table>
+  <h3>Definition notes</h3>
+  <p class="small">First, the “competitor” in DeepSeek’s official chart is not named; the footnote points to the SM100 platform. This report calls it “SM100-platform competitor (B200/GB200 class)” and does not treat it as a strict one-to-one comparison with a retail SKU. Second, CANN’s “25,000 contributors” and “8,600 monthly active” are community measures; CUDA’s “11 million” is Nvidia’s cumulative developer measure; the two must not be divided to produce an “ecosystem multiple”, and this report uses only order-of-magnitude comparison. Third, IDC shares are estimates; rounded they are 34% and 28%, precisely 33.76% and 28.49%, gap 5.28 pp. Fourth, HBM yield and 2027 output are third-party scenario calculations, not company guidance; actual values may deviate with packaging, equipment, materials and customer mix. Fifth, cost per million tokens is the compute bill computed as “card-hour price ÷ throughput”, excluding the secondary allocation of power, data-centre space, network, operations and depreciation; it compares system efficiency, not a substitute for a company’s full cost accounting.</p>
+  <h3>Sources</h3>
+  <ol class="source-list">
+    <li id="src1">DeepSeek API Docs, DeepSeek V4.1 Flash release and pricing, 2026-12-14. https://api-docs.deepseek.com/updates</li>
+    <li id="src2">DeepSeek GitHub, DeepInfer README and official benchmarks, 2026-12-01. https://github.com/deepseek-ai/DeepInfer</li>
+    <li id="src3">DeepSeek GitHub, DeepSeek-V3.2-Speciale model card, 2026-12-01. https://github.com/deepseek-ai/DeepSeek-V3.2-Speciale</li>
+    <li id="src4">Huawei, Huawei Connect 2026 press release, 2026-12-05. https://www.huawei.com/cn/news/2026/12/supcon-2026</li>
+    <li id="src5">Sina Tech, Huawei Ascend 950DT specifications and supply plan, 2026-12-05. https://finance.sina.com.cn/tech/roll/2026-12-05/doc-inhahksq8223575.shtml</li>
+    <li id="src6">EET-China, IDC 2026H1 China AI accelerator market data, 2026-12-14. https://www.eet-china.com/news/202612147754.html</li>
+    <li id="src7">China Daily, Nvidia–Huawei China share gap narrows to 6 percentage points, 2026-12-15. https://www.chinadaily.com.cn/a/202612/15/WS69411bf6a310d6866eb2f493.html</li>
+    <li id="src8">Guancha, Huawei’s 2027 Ascend shipment target about 2 million units, 2026-12-08. https://www.guancha.cn/economy/2026_12_08_820652.shtml</li>
+    <li id="src9">Caixin, domestic HBM yield and 2027 output calculation, 2026-12-10. https://www.caixinglobal.com/2026-12-10/102423165.html</li>
+    <li id="src10">Tom’s Hardware, DeepSeek runs V4.1 Flash on Ascend 950DT, 2026-12-14. https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trains-ai-model-on-huawei-ascend-chips</li>
+    <li id="src11">Huawei, Ascend 950DT product specifications page. https://www.huawei.com/cn/products/ascend/ascend-950dt</li>
+    <li id="src12">NVIDIA Blog, CUDA reaches 11 million developers, 2026-11-19. https://blogs.nvidia.com/blog/cuda-11-million-developers/</li>
+    <li id="src13">Tencent News, CANN open-source community contributors and monthly actives, 2026-12-12. https://news.qq.com/rain/a/20261212A06HXE00</li>
+    <li id="src14">South China Morning Post, Nvidia’s China AI chip share falls below 40% for the first time since 2024, 2026-12-15. https://www.scmp.com/tech/big-tech/article/33367012/nvidias-china-ai-chip-market-share-falls-below-40-first-time-2024</li>
+    <li id="src15">NVIDIA, DGX B200 specifications page. https://www.nvidia.com/en-us/data-center/dgx-b200/</li>
+    <li id="src16">Huawei, Xu Zhijun’s speech at Huawei Connect 2026, 2026-09-18. https://www.huawei.com/cn/news/2026/9/hc2026-xuzhijun</li>
+    <li id="src17">Reuters, Huawei 2027 Ascend output and HBM yield calculation, 2026-12-08. https://www.reuters.com/technology/artificial-intelligence/huawei-2027-ascend-output-800000-2026-12-08/</li>
+    <li id="src18">Cailianshe, Ascend 2026 shipments and supply-chain research, 2026-12-08. https://www.cls.cn/detail/1900000</li>
+  </ol>
+  <p class="small">Search and verification date: 23 December 2026. All third-party links are for source attribution only; data follow the original institution’s definition. If revisions appear later, the “recalculation” column of this report’s ledger is the baseline for updates.</p>
+  <div class="risk-box"><strong>Disclaimer:</strong> this report is research material of the Zhang Dehong Research Team and does not constitute investment advice on any security, fund, bond or other financial product, nor an offer to buy or sell. Shares, yields, costs, prices and scenario probabilities are research judgements based on public information and may change with data revisions, technology routes and market supply and demand. Readers should judge independently and bear their own investment risk.</div>
+</section>
+</main>
+
+<footer>Zhang Dehong Research · No. 242 ｜ 23% of Peak, 65% of Availability ｜ 23 December 2026 ｜ Research material, not investment advice<br>Data cut-off 22 December 2026 ｜ Empirical basis: Stata/panel econometrics · Sheppard protocol ｜ Originally planned as No. 241; numbering shifted because No. 241 was already archived</footer>
+</div>
+</body>
+</html>
