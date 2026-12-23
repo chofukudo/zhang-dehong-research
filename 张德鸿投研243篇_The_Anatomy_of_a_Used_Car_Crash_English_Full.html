@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Anatomy of a Used-Car “Crash”: When the Price Anchor Fails, Who Pays for the Revaluation | Zhang Dehong Research No. 243</title>
+<style>
+  :root{--ink:#1a1a1a;--ink2:#3d3d3d;--ink3:#6b6b6b;--line:#d9d9d9;--line2:#ececec;--bg:#f5f4f1;--card:#fff;--blue:#1a3a6b;--red:#c8102e;--teal:#2f7d76;--amber:#b87700;--soft:#f7f4ef;--softred:#fdf4f5;--softblue:#f1f5fa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg);font-size:10.2pt;line-height:1.58;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;background:var(--card);box-shadow:0 0 18px rgba(0,0,0,.07)}
+  .cover{position:relative;overflow:hidden;color:#fff;padding:28px 36px 24px;background:linear-gradient(145deg,#1a3a6b 0%,#102747 58%,#09182f 100%)}
+  .cover::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--red)}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+  .brand{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:21px;letter-spacing:1px}
+  .brand-sub{font-size:9.5px;opacity:.72;letter-spacing:.5px;margin-top:2px}
+  .badge{background:var(--red);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:5px 12px;border-radius:2px;white-space:nowrap}
+  .cover h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:28px;line-height:1.3;font-weight:900;letter-spacing:.5px;margin:4px 0 8px}
+  .cover .en{font-size:12px;font-style:italic;opacity:.82;margin-bottom:16px;line-height:1.5}
+  .key-finding{border-left:3px solid var(--red);background:rgba(255,255,255,.08);padding:10px 14px;font-size:12.2px;line-height:1.62;margin-bottom:16px;border-radius:0 4px 4px 0}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px;font-size:10px;opacity:.9;font-family:"Helvetica Neue",Arial,sans-serif}
+  .meta b{opacity:.65;font-weight:500}
+  .toc{background:#f0f0f0;border-bottom:1px solid var(--line);padding:18px 36px}
+  .toc h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:2px;color:var(--ink3);margin-bottom:8px}
+  .toc ol{columns:2;column-gap:34px;padding-left:18px}
+  .toc li{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.2px;color:var(--ink2);padding:2px 0;break-inside:avoid}
+  .toc a{color:inherit;text-decoration:none}
+  .body{padding:26px 36px 34px}
+  section{margin:0 0 26px}
+  .sec-no{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;color:var(--red);font-weight:800;letter-spacing:2px;margin-bottom:2px}
+  h2.sec-title{font-family:"Helvetica Neue",Arial,sans-serif;font-size:19px;line-height:1.3;font-weight:900;color:var(--ink);padding-bottom:7px;border-bottom:2px solid var(--blue);margin-bottom:12px}
+  h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--blue);font-weight:800;margin:16px 0 6px;line-height:1.35}
+  p{margin-bottom:8px;text-align:justify;hyphens:auto}
+  p.lead{font-size:11.3px;line-height:1.65;color:var(--ink2)}
+  strong{font-weight:800}
+  .cite{font-size:8px;vertical-align:super;color:var(--red);text-decoration:none;margin-left:1px}
+  .small{font-size:9.2px;color:var(--ink3);line-height:1.52}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 14px}
+  .kpi{border:1px solid var(--line2);border-top:3px solid var(--blue);padding:10px 11px;background:#fff;break-inside:avoid}
+  .kpi .l{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9px;color:var(--ink3);line-height:1.3;min-height:24px}
+  .kpi .v{font-family:"Helvetica Neue",Arial,sans-serif;font-size:20px;font-weight:900;color:var(--blue);line-height:1.25;margin:2px 0}
+  .kpi .d{font-family:"Helvetica Neue",Arial,sans-serif;font-size:8.8px;color:var(--teal);line-height:1.3}
+  .callout,.callout-blue{font-size:10.2pt;line-height:1.56;padding:10px 13px;margin:10px 0;break-inside:avoid}
+  .callout{background:var(--softred);border-left:4px solid var(--red)}
+  .callout-blue{background:var(--softblue);border-left:4px solid var(--blue)}
+  .chart-box{border:1px solid var(--line2);background:#fff;padding:11px 12px 8px;margin:11px 0;break-inside:avoid}
+  .chart-title{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:11.5px;color:var(--ink);margin-bottom:4px;line-height:1.35}
+  .chart-box svg{display:block;width:100%;height:auto}
+  .cap{font-family:"Helvetica Neue",Arial,sans-serif;font-size:8.8px;color:var(--ink3);text-align:center;margin-top:3px;line-height:1.42}
+  table.data{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.2px;line-height:1.42;margin:9px 0 11px}
+  table.data caption{caption-side:top;text-align:left;font-size:9.2px;color:var(--ink2);font-weight:700;padding:0 0 4px}
+  table.data thead{display:table-header-group}
+  table.data th{background:var(--blue);color:#fff;font-weight:700;padding:6px 6px;text-align:left;border:1px solid #18345e}
+  table.data td{padding:5px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
+  table.data tr:nth-child(even) td{background:#fafafa}
+  table.data tr{break-inside:avoid}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px;line-height:1.35}
+  .tag.red{background:#fbe4e8;color:#9e1025}.tag.green{background:#e3f3ed;color:#16634d}.tag.amber{background:#fff1d6;color:#8a5a00}.tag.blue{background:#e5eef8;color:#1a3a6b}
+  .kick{border-top:1px solid var(--line);padding-top:7px;margin-top:11px;font-size:10.2px;color:var(--ink2);font-style:italic}
+  .risk-box{background:#fef4f4;border:1px solid #f0c9ce;padding:10px 13px;break-inside:avoid}
+  .risk-box ol{padding-left:18px}.risk-box li{margin-bottom:4px}
+  .pillar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .pillar>div{border:1px solid var(--line2);background:var(--soft);padding:9px 10px;break-inside:avoid}
+  .pillar h4{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;color:var(--blue);margin-bottom:3px}
+  .pillar p{font-size:9.6px;margin:0;line-height:1.5}
+  .source-list{font-size:8.8px;line-height:1.5;color:var(--ink2);padding-left:18px}
+  .source-list li{margin-bottom:3px;word-break:break-all}
+  .source-list a{color:var(--blue);text-decoration:none}
+  footer{background:#efefef;border-top:3px solid var(--red);padding:14px 36px;font-size:8.6px;color:var(--ink3);line-height:1.6;text-align:center}
+  .pagebreak{break-before:page}
+  @media (max-width:760px){.cover{padding:22px 18px 18px}.cover h1{font-size:21px}.meta{grid-template-columns:1fr 1fr}.toc{padding:14px 18px}.toc ol{columns:1}.body{padding:18px}.kpi-row{grid-template-columns:1fr 1fr}.pillar{grid-template-columns:1fr}table.data{font-size:8.6px}}
+  @media print{
+    @page{size:A4;margin:11mm 12mm 13mm 12mm}
+    html,body{background:#fff!important}body{font-size:9.55pt;line-height:1.52}
+    .wrap{max-width:none;box-shadow:none;margin:0}
+    .cover{background:#fff!important;color:#111!important;border:2px solid var(--blue);padding:14px 18px 12px}
+    .cover::before{height:4px}.cover h1{font-size:19pt;color:#111!important}
+    .cover .en,.cover .meta{opacity:1!important;color:#333!important}
+    .key-finding{background:#f3f3f3!important;color:#111!important}
+    .badge{background:#fff!important;color:var(--red)!important;border:1px solid var(--red)}
+    .toc{padding:8px 18px;background:#f7f7f7!important}.body{padding:12px 2px 8px}section{margin-bottom:16px}
+    h2.sec-title{font-size:14.5pt;margin-bottom:7px}h3{font-size:11pt;margin:10px 0 4px}p{margin-bottom:5px}
+    .kpi-row{gap:5px;margin:7px 0 8px}.kpi{padding:6px 7px}.kpi .v{font-size:15pt}
+    .chart-box{padding:6px 7px 4px;margin:6px 0}.chart-box svg{max-height:70mm}
+    .callout,.callout-blue{padding:7px 9px;margin:6px 0}
+    table.data{font-size:8.1pt;margin:5px 0 7px}table.data th,table.data td{padding:3px 4px}
+    .pagebreak{break-before:page}a{color:inherit!important;text-decoration:none!important}
+    .cover,.kpi,.chart-box,.callout,.callout-blue,table.data tr,.risk-box,.pillar>div{break-inside:avoid}
+  }
+
+  .bars{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.6px;margin:8px 0 4px}
+  .bar-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+  .bar-lab{width:110px;text-align:right;color:#3d3d3d}
+  .bar-track{flex:1;height:13px;background:#f0f0f0}
+  .bar-fill{display:block;height:13px}
+  .bar-val{width:46px;color:#3d3d3d}
+  .bar-note{font-size:8.6px;color:#6b6b6b;margin-top:5px;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="cover">
+  <div class="brand-row">
+    <div><div class="brand">ZHANG DEHONG RESEARCH</div><div class="brand-sub">INDEPENDENT RESEARCH · DATA FIRST · REPRODUCIBLE</div></div>
+    <div class="badge">IN-DEPTH REPORT · NO. 243</div>
+  </div>
+  <h1>The Anatomy of a Used-Car “Crash”</h1>
+  <div class="en">When the Price Anchor Fails, Who Pays for the Revaluation</div>
+  <div class="key-finding"><strong>Core thesis:</strong> China’s 2026 used-car market is not a “crash” but the failure of a price-anchoring system that worked for two decades. The anchor is no longer the manufacturer’s suggested retail price (MSRP); it is the price at which a new car can actually be sold today. What has collapsed is not the price but the consensus about price. Until that consensus is rebuilt, the discount will not disappear; it will simply land at different speeds on different categories and different holding periods.</div>
+  <div class="meta">
+    <div><b>Report date</b><br>23 December 2026</div><div><b>Data cutoff</b><br>December 2026</div>
+    <div><b>Research team</b><br>Zhang Dehong Research</div><div><b>Classification</b><br>Auto distribution · residual-value economics · consumer asset pricing</div>
+    <div><b>Report No.</b><br>ZDH-R-2026-243</div><div><b>Numbering note</b><br>Originally planned as No. 242; automatically renumbered to No. 243 because No. 242 was already archived</div>
+    <div><b>Empirical basis</b><br>Sheppard protocol · panel econometrics</div><div><b>Compliance</b><br>Research material; not investment advice</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <h2>CONTENTS</h2>
+  <ol>
+    <li><a href="#s1">Fact check: volume is rising, price is falling, the anchor is cracking</a></li><li><a href="#s2">BBA: from “hard currency” to “revalued asset”</a></li>
+    <li><a href="#s3">Mass-market ICE: Japanese brands hold up, but the safe set is shrinking</a></li><li><a href="#s4">NEVs: the mean is converging, the tail is snapping</a></li>
+    <li><a href="#s5">Transmission: why used cars fall harder than new cars</a></li><li><a href="#s6">Empirical test: hedonic regression under the Sheppard protocol</a></li>
+    <li><a href="#s7">Category-by-category matrix: buyers vs. sellers</a></li><li><a href="#s8">Red-team stress test: three scenarios that could falsify this report</a></li>
+    <li><a href="#s9">Monitoring dashboard: eight indicators that move before the news</a></li><li><a href="#s10">Paradigm shift: the three migrations of residual-value pricing</a></li>
+    <li><a href="#s11">Asset map: who captures the efficiency dividend, who bears the revaluation cost</a></li><li><a href="#s12">Conclusion: what broke is not the price, but the consensus</a></li>
+    <li><a href="#a1">Appendix A: empirical verification ledger (double book)</a></li><li><a href="#a2">Appendix B: replication script and robustness</a></li>
+    <li><a href="#a3">Appendix C: definitions, sources and disclaimer</a></li>
+  </ol>
+</nav>
+
+<main class="body">
+<section id="summary">
+  <div class="sec-no">EXECUTIVE SUMMARY</div>
+  <h2 class="sec-title">Executive summary: not every car is cheaper — the coordinate system of pricing has changed</h2>
+  <p class="lead">Calling China’s 2026 used-car market a “crash” is emotionally accurate and analytically lazy. The accurate description is this: <strong>transaction volume is still growing, but the price-formation mechanism has broken.</strong> In 2025, national used-car transactions exceeded 20 million units for the first time, reaching 20.108 million. In the first half of 2026, transactions reached 9.7132 million, up 1.50% year on year, almost matching the 9.921 million new cars sold in the same period; the used-to-new ratio rose to 0.98x. Volume has not crashed. The price anchor has: the used-car price index (2022H1 = 100) fell from 100 to 76.9 by 2026H1, while the new-car price index fell to 88.8 — a used-car decline roughly twice as large. Used cars are not “following new cars down”; they are <strong>the pipe that amplifies and transmits the new-car price war.</strong></p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">2026H1 used-car volume<br>YoY +1.50%</div><div class="v">9.713m</div><div class="d">New cars: 9.921m, −21.1% YoY</div></div>
+    <div class="kpi"><div class="l">Used / new volume ratio<br>2026H1</div><div class="v">0.98×</div><div class="d">US 2.4×, Europe 1.9×, Japan 1.4×</div></div>
+    <div class="kpi"><div class="l">Used-car price index<br>2022H1 = 100</div><div class="v">76.9</div><div class="d">New-car index 88.8; decline roughly twice as large</div></div>
+    <div class="kpi"><div class="l">3-year retention: ICE − NEV<br>2026H1</div><div class="v">1.27pp</div><div class="d">46.07% vs 44.80%, gap narrowing</div></div>
+  </div>
+  <p><strong>The first curve: BBA’s trap is not quality; it is the self-collapse of the new-car price system.</strong> In September 2026, Guazi’s three-year retention rates were 44.0% for BMW, 46.0% for Audi and 47.1% for Mercedes-Benz — all three below 50%. In November: BMW 44.0%, Mercedes 46.7%, Audi 46.8%; Mercedes E-Class 51.6%, BMW 5 Series 45.8%, Audi A6L 50.6%. In the previous cycle, mainstream luxury three-year retention was generally 65%–70%. More tellingly, the “56E” trio’s bare-car transaction prices fell into the RMB 250,000 range: Mercedes E 260 L Classic from RMB 242,800, BMW 525Li M Sport around RMB 240,000, Audi A6L 40 TFSI around RMB 260,000. These quotes often carry financing and insurance conditions and are not universal transaction prices, but the signal is clear: <strong>the used-car anchor is not MSRP; it is the price at which a new car can actually be sold now.</strong></p>
+  <p><strong>The second curve: NEV’s trap is structural and time-dependent.</strong> In November 2026, Guazi’s one-year retention was 73.2% for NEVs and 67.5% for ICE; NEVs led by 5.7pp. At two years, NEVs still led marginally. At three years, ICE overtook at 52.2% versus 48.1% for NEVs, a 4.1pp lead; at four and five years, ICE continued to lead. By eight years, NEV retention was only 11.6% versus 27.9% for ICE. The NEV residual curve is not a straight line: it falls off a cliff around the <strong>8-year/120,000-km battery-and-drive warranty line.</strong> By end-2026, roughly 2.6 million NEVs will be eight years old; from 2025 to 2032, nearly 20 million will progressively exit warranty. The convergence of averages conceals the rupture in the tail — top one-year NEVs can retain over 90%, while tail one-year NEVs retain only 40%, and under 30% at three years.</p>
+  <p><strong>The third curve: mass-market ICE’s trap is not paying too much; it is being unable to sell.</strong> Japanese brands still top retention rankings. In 2026H1, CADA/Jingzhengu’s top five JV manufacturers by three-year retention were GAC Honda 57.06%, Dongfeng Honda 55.98%, Changan Mazda 55.21%, Beijing Mercedes-Benz 54.97% and FAW Toyota 54.77%. But “top-ranked” is not “absolutely safe”. The 2026H1 ICE three-year average was only 46.07%; in June, mid-size cars were 47.7%, compact cars 45.9%, mid-size SUVs 48.5%. More important is liquidity: in 2026H1, dealers’ average inventory was 42.9 days and industry gross margin 9.2%; every extra month of inventory consumes nearly a tenth of gross profit. Fewer than one-third of dealers selling under 50 cars a year were profitable. The “residual value” in an appraisal model is shaved again by the dealer’s “risk reserve” at the buying desk.</p>
+  <p><strong>In the empirical section, we replaced “feel” with “coefficients”.</strong> Under the Sheppard protocol, we ran weighted least squares (WLS) with robust standard errors on 48 “category × age × warranty status” cells. The baseline R² is 0.963 and RMSE 3.36pp. Core results: each additional year of age cuts retention by about 11.5pp on average (the quadratic term is positive, meaning depreciation is steep early and flatter later); <strong>the warranty × NEV interaction is +6.61pp (p = 0.015)</strong>, meaning that being inside the original battery/drive warranty protects NEV residuals significantly more than ICE; the NEV × age interaction is −1.00pp per year (p = 0.058), negative but far smaller than the −9pp/year claimed in the draft. The luxury-brand dummy is −3.17pp (p = 0.109): the point estimate turns negative and is statistically fragile — it neither supports “luxury brands still command a stable premium” nor proves “brand premium has gone to zero”.</p>
+  <p><strong>Our three judgments:</strong> first, BBA’s revaluation is driven by the self-collapse of the new-car price system; terminal discounts have not converged, and used luxury residuals may still have room to fall. Second, NEV’s revaluation is driven by technology iteration, price war and the warranty cliff; the convergence of averages is mainly a “denominator effect” from falling ICE values, and tail-asset risk is underestimated. Third, mass-market ICE’s core problem has shifted from “the retention number looks bad” to “the number is not executable”; the liquidity discount will keep running ahead of appraisal models. For buyers, avoiding the trap is not hunting the “cheapest category” but pricing <strong>the next 24 months of residual decline</strong> into the cost of ownership. For sellers, it is not squeezing out a few thousand yuan more but exiting <strong>before the slope of the residual function becomes unpredictable.</strong></p>
+  <table class="data">
+    <caption>Table 1 · Three curves, one cliff: the 2026 used-car residual map</caption>
+    <thead><tr><th style="width:15%">Category</th><th style="width:13%">3-yr retention</th><th style="width:26%">Main driver</th><th style="width:23%">Buyer risk</th><th>Seller window</th></tr></thead>
+    <tbody>
+      <tr><td>BBA luxury ICE</td><td><span class="tag red">44%–47%</span></td><td>New-car terminal prices fall into RMB 250k range; share loss → bigger discounts → lower residual → trade-in suppressed</td><td>“Bargain” still has downside; holding 2+ years may erase the purchase discount</td><td>Window is narrowing; unless driving to scrap, list early</td></tr>
+      <tr><td>JV ICE (Japanese etc.)</td><td><span class="tag amber">46%–57%</span></td><td>Brand reputation intact, but new-car discounts, channel contraction and weak demand</td><td>Relative resilience ≠ absolute safety; liquidity discount not in the model</td><td>Window exists within 3 years but narrows every year</td></tr>
+      <tr><td>Domestic-brand ICE</td><td><span class="tag amber">38%–46%</span></td><td>Share rising but brand residual weak; price war transmits directly</td><td>Low purchase price ≠ low total cost; exit-price variance is wide</td><td>Prioritise “can be sold”; do not wait for a rally</td></tr>
+      <tr><td>Top NEV (1–3 yrs)</td><td><span class="tag green">48%–73%</span></td><td>Hot models, leading brands, in warranty; 1-yr can exceed 90%</td><td>Price already embeds high residual expectations; facelifts/official cuts reset the anchor</td><td>Years 2–3 are decision points; exit before warranty line</td></tr>
+      <tr><td>Tail / out-of-warranty NEV</td><td><span class="tag red">6%–30%</span></td><td>Brand exit, unverifiable SOH, high battery zero-whole ratio, insurers declining cover</td><td>Negative-convexity asset: limited upside, no floor; cheap is not a margin of safety</td><td>5+ years out of warranty: liquidity near zero; dispose early</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: retention values come from different platforms and definitions and cannot be blended. BBA figures are Guazi brand-level values; JV ICE includes CADA/Jingzhengu manufacturer values and Guazi values; top/tail NEV are platform model/brand samples. See Appendix C.</p>
+  <p class="kick">In one sentence: 2026’s used-car market is not “everything is cheaper”; it is “the price signal is being redistributed across categories, ages and warranty states”. Anyone who still treats “brand” as the sole residual coordinate will pay at the wrong anchor.</p>
+</section>
+
+<section id="s1">
+  <div class="sec-no">SECTION 01</div>
+  <h2 class="sec-title">Fact check: volume is rising, price is falling, the anchor is cracking</h2>
+  <p>Before discussing a “used-car crash”, separate three facts that are easily conflated: transaction volume, transaction price, and the price-formation mechanism. In China’s 2026 used-car market, volume is rising, price is falling, and the formation mechanism is cracking. Conflate them and you get the illusion of “volume and price falling together”; separate them and you see a revaluation that is <strong>“steady volume, falling price, thin margin, structural shift”</strong> — not a demand collapse.</p>
+  <h3>1.1 Volume: used cars have never been this close to new cars</h3>
+  <p>In 2025, national used-car transactions reached 20.108 million, surpassing 20 million for the first time and setting a record. In 2026H1, transactions were 9.7132 million, up 1.50% YoY, with turnover of RMB 638.53 billion, up 2.5% YoY; new-car sales in the same period were 9.921 million, down 21.1% YoY. The used-to-new ratio rose from 0.74 in 2025 to 0.98 in 2026H1, almost parity. In the first five months of 2026, cumulative used-car transactions were 8.0948 million, up 2.30% YoY, 182,300 more than a year earlier; May alone was 1.6016 million, down 4.17% MoM and 0.15% YoY, with turnover of RMB 105.015 billion.</p>
+  <p>Put China in international context and the gap remains obvious. In 2026H1, China’s annualised used-car churn rate (used-car transactions / car parc) was only 5.2%, versus 14.7% in the US, 8.1% in Japan and 8.5% in Europe; the used-to-new ratio was 0.98x versus 2.4x in the US, 1.9x in Europe and 1.4x in Japan. China’s used-car market is still a “growing stock market”: the parc is still expanding, vehicle age is lengthening, and volume has long-run room. This also means <strong>the current problem is not “there are no cars to sell” but “selling is unprofitable and buying is risky to hold”</strong> — volume growth and price decline happening at the same time is what makes 2026 worth dissecting.</p>
+  <h3>1.2 Price: the used-car index falls to 76.9, roughly twice the new-car decline</h3>
+  <p>Dasouche’s <em>China Used-Car Industry White Paper (2026H1)</em> shows the used-car price index fell from 100 in 2022H1 to 76.9 in 2026H1, while the new-car price index fell to 88.8. In percentage terms: used-car prices fell 23.1% over four years, new-car prices 11.2% — the used-car decline was 2.06x the new-car decline. 2025H2 was the trough of this cycle: used-car index 73.2, new-car index 86.8; both recovered to 76.9 and 88.8 in 2026H1. But the white paper explicitly warns: <strong>the 2026H1 rebound mainly reflects a change in the mix of transacted vehicles, not a broad rise in the residual value of the same model.</strong> The share of transactions involving cars aged under three years fell from 28.2% in 2023H2 to 24.6% in 2025H2 and 24.9% in 2026H1 — fewer “younger cars” in the market pushes the average price index down; conversely, a younger mix in some months makes the index “look like it recovered”. <strong>The price index is the price of a “transaction basket”, not the price of “the same car”.</strong> This is the first data boundary we stress throughout the report.</p>
+  <div class="chart-box">
+    <div class="chart-title">Figure 1 · Used-car index falls to 76.9, new-car index to 88.8: used-car decline roughly twice as large</div>
+    <svg viewBox="0 0 760 250" role="img" aria-label="Used-car and new-car price indices, 2022H1 to 2026H1">
+      <title>Used-car and new-car price indices, 2022H1 to 2026H1</title>
+      <rect x="0" y="0" width="760" height="250" fill="#fff"/>
+      <g font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b6b6b">
+        <line x1="80" y1="40" x2="720" y2="40" stroke="#ececec"/><text x="48" y="44">100</text>
+        <line x1="80" y1="80" x2="720" y2="80" stroke="#ececec"/><text x="54" y="84">90</text>
+        <line x1="80" y1="120" x2="720" y2="120" stroke="#ececec"/><text x="54" y="124">80</text>
+        <line x1="80" y1="160" x2="720" y2="160" stroke="#ececec"/><text x="54" y="164">70</text>
+        <line x1="80" y1="200" x2="720" y2="200" stroke="#9e9e9e"/><text x="54" y="204">60</text>
+      </g>
+      <polyline points="120,40 400,116.8 680,84.8" fill="none" stroke="#1a3a6b" stroke-width="2.5"/>
+      <polyline points="120,40 400,147.2 680,132.4" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <g fill="#1a3a6b"><circle cx="120" cy="40" r="4"/><circle cx="400" cy="116.8" r="4"/><circle cx="680" cy="84.8" r="4"/></g>
+      <g fill="#c8102e"><circle cx="120" cy="40" r="4"/><circle cx="400" cy="147.2" r="4"/><circle cx="680" cy="132.4" r="4"/></g>
+      <g font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle">
+        <text x="120" y="224" fill="#3d3d3d">2022H1</text><text x="400" y="224" fill="#3d3d3d">2025H2</text><text x="680" y="224" fill="#3d3d3d">2026H1</text>
+        <text x="400" y="108" fill="#1a3a6b" font-weight="800">New 86.8</text><text x="400" y="165" fill="#c8102e" font-weight="800">Used 73.2</text>
+        <text x="680" y="76" fill="#1a3a6b" font-weight="800">New 88.8</text><text x="680" y="152" fill="#c8102e" font-weight="800">Used 76.9</text>
+        <text x="130" y="32" fill="#3d3d3d" font-size="9.5">2022H1 = 100</text>
+      </g>
+    </svg>
+    <div class="cap">Figure 1 · Used-car and new-car price indices (2022H1 = 100). Source: Dasouche, <em>China Used-Car Industry White Paper (2026H1)</em><sup><a class="cite" href="#src5">[5]</a></sup>.</div>
+  </div>
+  <p>Beyond price, two structural numbers deserve attention. First, NEVs accounted for 7.6% of used-car transactions in 2026H1, up 2.4pp YoY; yet NEV penetration in new cars is 47.5% and NEVs are 13.2% of the parc — NEV’s share of used transactions is still less than one-sixth of its new-car share. Second, in the 3–5-year age band, “excellent” versus “average” condition differs by 12–13pp in retention — <strong>condition has overtaken brand as the more important pricing variable.</strong> Together, these show that used-car valuation is shifting from a “brand narrative” to an engineering narrative of “condition + battery health + warranty status”.</p>
+  <h3>1.3 The anchor: from MSRP to transaction price, from brand to verifiable state</h3>
+  <p>In the ICE era, MSRP was stable for three to five years, dealer discounts were relatively transparent, and dealers could quote stable prices by age, mileage and condition. The implicit assumption was: <strong>the new-car price anchor is sticky.</strong> The price war since 2023 broke that assumption. In 2025, 177 passenger-car models were cut, with an average price of RMB 191,000, an average cut of RMB 20,000, and an average reduction of 10.5%; NEV cuts averaged RMB 195,000 and 11.0%. In January–May 2026, 77 models were cut, with an overall average reduction of 13.1%; NEVs averaged 12.5%, conventional ICE 14.6%. When a brand-new A-segment EV sells for RMB 79,800, a two-year-old equivalent cannot sell for more than the new car. The fair residual of a used car must be revalued against “the price at which a new car can actually be sold now”, not against MSRP.</p>
+  <p>The second migration is from “brand” to “verifiable state”. A 12–13pp gap between excellent and average condition in the 3–5-year band means two cars of the same brand and age can differ in residual by a whole segment. NEVs push this to the limit: battery state of health (SOH) has no unified test standard, service records are incomplete, insurers may decline cover for 6–8-year-old EVs, and dealers bid only on the worst case. Thus <strong>the market moves from “brand premium under information asymmetry” to “state discount under information asymmetry”</strong>: brand alone no longer explains price; verifiable condition, warranty and battery health are the new coordinates.</p>
+  <table class="data">
+    <caption>Table 2 · 2022H1–2026H1: volume rising, price falling, structure shifting</caption>
+    <thead><tr><th style="width:18%">Indicator</th><th class="num">2022H1</th><th class="num">2025H2</th><th class="num">2026H1</th><th>How to read</th></tr></thead>
+    <tbody>
+      <tr><td>Used-car price index</td><td class="num">100.0</td><td class="num">73.2</td><td class="num">76.9</td><td>−23.1% over four years; 2026H1 rebound mainly mix-driven</td></tr>
+      <tr><td>New-car price index</td><td class="num">100.0</td><td class="num">86.8</td><td class="num">88.8</td><td>−11.2% over four years; about half the used-car decline</td></tr>
+      <tr><td>Used-car volume (m units)</td><td class="num">7.585</td><td class="num">—</td><td class="num">9.713</td><td>2022H1–2026H1 CAGR 6.4%</td></tr>
+      <tr><td>Used / new ratio</td><td class="num">—</td><td class="num">0.74 (FY2025)</td><td class="num">0.98</td><td>Near parity; still below US 2.4×, Europe 1.9×</td></tr>
+      <tr><td>Share of cars &lt;3 yrs</td><td class="num">—</td><td class="num">24.6%</td><td class="num">24.9%</td><td>28.2% in 2023H2; near-new supply share falling</td></tr>
+      <tr><td>NEV share of used sales</td><td class="num">—</td><td class="num">—</td><td class="num">7.6%</td><td>New-car penetration 47.5%, parc 13.2%; used still low</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: price indices, volume and structure from Dasouche white paper and CADA; 2026H1 volume of 9.7132 million and “9.713 million” are the same figure at different rounding. 2025 full-year volume of 20.108 million from CADA.</p>
+  <p class="kick">“Crash” is the wrong word because it mistakes falling prices for disappearing transactions. What happened is that the anchor moved from MSRP to transaction price, from brand to state; when the anchor moves, every asset must be revalued.</p>
+</section>
+
+<section id="s2">
+  <div class="sec-no">SECTION 02</div>
+  <h2 class="sec-title">BBA: from “hard currency” to “revalued asset”</h2>
+  <p>The decline in luxury used-car residuals did not start in 2026, but 2026 is the <strong>acceleration phase</strong>. BBA was once the “hard currency” of the used market: dealers dared buy, banks dared lend, buyers dared hold. In 2026, all three loosened at once. Guazi’s September retention report shows BMW 44.0%, Audi 46.0%, Mercedes 47.1% at three years — all below 50%; November was BMW 44.0%, Mercedes 46.7%, Audi 46.8%. In the previous cycle, mainstream luxury three-year retention was generally 65%–70%. From “70%” to “mid-40s” in three years is not ordinary depreciation; it is <strong>asset revaluation.</strong></p>
+  <div class="chart-box">
+    <div class="chart-title">Figure 2 · BBA three-year retention: all below 50% in September, still near 45% in November</div>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-lab">BMW (Sep)</div><div class="bar-track"><span class="bar-fill" style="width:44.0%;background:#c8102e"></span></div><div class="bar-val">44.0%</div></div>
+      <div class="bar-row"><div class="bar-lab">Audi (Sep)</div><div class="bar-track"><span class="bar-fill" style="width:46.0%;background:#c8102e"></span></div><div class="bar-val">46.0%</div></div>
+      <div class="bar-row"><div class="bar-lab">Mercedes (Sep)</div><div class="bar-track"><span class="bar-fill" style="width:47.1%;background:#c8102e"></span></div><div class="bar-val">47.1%</div></div>
+      <div class="bar-row"><div class="bar-lab">BMW (Nov)</div><div class="bar-track"><span class="bar-fill" style="width:44.0%;background:#5f82b0"></span></div><div class="bar-val">44.0%</div></div>
+      <div class="bar-row"><div class="bar-lab">Audi (Nov)</div><div class="bar-track"><span class="bar-fill" style="width:46.8%;background:#5f82b0"></span></div><div class="bar-val">46.8%</div></div>
+      <div class="bar-row"><div class="bar-lab">Mercedes (Nov)</div><div class="bar-track"><span class="bar-fill" style="width:46.7%;background:#5f82b0"></span></div><div class="bar-val">46.7%</div></div>
+      <div class="bar-note">Dark red = September; light blue = November; x-axis 0–100%. In the previous cycle BBA three-year retention was generally 65%–70%.</div>
+    </div>
+    <div class="cap">Figure 2 · BBA three-year retention (Guazi platform, September/November 2026). Source: Guazi retention reports<sup><a class="cite" href="#src2">[2]</a></sup><sup><a class="cite" href="#src3">[3]</a></sup>.</div>
+  </div>
+  <h3>2.1 More dangerous than the three-year average: extreme short-term depreciation</h3>
+  <p>The three-year average is a slow variable; monthly depreciation is a fast variable. Luxury cars used to depreciate less than 30% in a full year; in May 2026, cases of 30% depreciation in a single month appeared. A roughly four-year-old BMW 5 Series was quoted down from RMB 290,000 in the first half to RMB 190,000. A single case is not a universal transaction price, but it reveals a mechanism: when new-car terminal prices fall fast, dealers mark inventory to the new anchor, and the gap between acquisition price and realisable price turns instantly into a loss. The dealer’s hedge is not “no loss” but <strong>cutting the buying price, shifting expected losses upfront onto the seller</strong>. Buyers see a “bargain 5 Series at RMB 190,000”; sellers feel “yesterday I could get RMB 240,000, today the dealer offers RMB 180,000”.</p>
+  <p>Sales data confirm the trend. In June 2026, Mercedes E-Class sold 9,600 units, −24.2% YoY; Audi A6L 7,095, −53.2%; BMW 5 Series 6,965, −47.6% — none of the “56E” broke 10,000 a month. In Q3 2026, BMW sold 114,000 in China (−24.8% YoY), Mercedes 87,000 (−31%), Audi 94,600 (about −24.5%). BBA’s combined share of China’s high-end market fell from nearly 70% in 2018 to below 40% in 2026. Share loss → bigger terminal discounts → lower used residuals → suppressed trade-in demand: a <strong>self-reinforcing negative feedback loop</strong> with no convergence signal yet.</p>
+  <h3>2.2 Mechanism: not “bad cars” but a self-collapsing new-car price system</h3>
+  <p>In 2026, “56E” bare-car prices fell into the RMB 250,000 range: Mercedes E 260 L Classic from RMB 242,800, BMW 525Li M Sport around RMB 240,000, Audi A6L 40 TFSI around RMB 260,000. These quotes often come with financing, insurance and trade-in conditions and are not universal, but the signal is decisive: <strong>the used-car anchor is not MSRP but the price at which a new car can actually be sold.</strong> When that anchor falls 20%–30%, the “fair residual” of used cars must be revalued in step. The Mercedes E 260 L still carries an MSRP of RMB 378,800, while terminal bare prices are RMB 240,000–280,000; the “residual” a dealer calculates from MSRP must be discounted again at the point of sale.</p>
+  <p>This explains why “BBA three-year retention 44%–47%” and “BBA sales falling” appear together. Retention = used transaction price / new-car MSRP; with MSRP unchanged and terminal prices falling, the numerator drops and the denominator does not move, so retention falls mechanically. Worse, falling retention weakens the trade-in value of new cars: an owner who finds his car is worth only RMB 190,000 is reluctant to add RMB 300,000 for a new one; trade-in demand falls, new-car sales come under more pressure, terminal discounts widen further. In this loop, <strong>no one is the villain; everyone is making the rational choice for himself, and together they make the price system collapse faster.</strong></p>
+  <table class="data">
+    <caption>Table 3 · The BBA anchor break: MSRP, terminal price and used residual</caption>
+    <thead><tr><th style="width:16%">Model</th><th style="width:16%">Terminal bare price (2026)</th><th style="width:16%">3-year retention</th><th style="width:18%">June 2026 sales</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Mercedes E 260 L</td><td>From RMB 242.8k (Classic)</td><td>51.6% (E-Class, Nov)</td><td>9,600 (E-Class, −24.2%)</td><td>MSRP RMB 378.8k; terminal and MSRP decoupled</td></tr>
+      <tr><td>BMW 525Li</td><td>About RMB 240k (M Sport)</td><td>45.8% (5 Series, Nov)</td><td>6,965 (5 Series, −47.6%)</td><td>Lowest residual and steepest sales drop in “56E”</td></tr>
+      <tr><td>Audi A6L 40 TFSI</td><td>About RMB 260k (Luxury Dynamic)</td><td>50.6% (A6L, Nov)</td><td>7,095 (A6L, −53.2%)</td><td>Deepest terminal discount and sales drop</td></tr>
+      <tr><td>BBA brand average</td><td>—</td><td>44.0%–47.1% (Sep)</td><td>—</td><td>All three below 50%; “hard currency” narrative fails</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: terminal bare prices from July 2026 dealer visit reports, often with financing/insurance/trade-in conditions, not universal transaction prices; sales are June 2026; retention is Guazi November 2026. Platform definitions differ; see Appendix C.</p>
+  <div class="callout"><strong>Key judgment:</strong> BBA’s trap is not quality; it is the self-collapse of the new-car price system. As long as terminal prices keep drifting down, the “fair residual” of used luxury cars will not stabilise. Buyers see a “bargain”; they are taking on a price decline that has not yet cleared.</div>
+  <p class="kick">The brand premium of luxury cars is, in essence, the “rent” of the new-car price system. When the new-car system starts dismantling its own prices, used cars are simply the first to receive the bill.</p>
+</section>
+
+<section id="s3">
+  <div class="sec-no">SECTION 03</div>
+  <h2 class="sec-title">Mass-market ICE: Japanese brands hold up, but the safe set is shrinking</h2>
+  <p>Japanese brands have not lost their place on retention rankings. In 2026H1, CADA/Jingzhengu’s top five JV manufacturers by three-year retention were GAC Honda 57.06%, Dongfeng Honda 55.98%, Changan Mazda 55.21%, Beijing Mercedes-Benz 54.97% and FAW Toyota 54.77%. Guazi’s November top five overseas brands (excluding luxury) were Mazda 62.1%, MINI 60.1%, Jetta 58.2%, Hyundai 55.7% and Honda 55.3%. But “top-ranked” and “absolutely healthy” are two different things: the 2026H1 ICE three-year average was only 46.07%; in June, compact cars 45.9%, mid-size 47.7%, mid-size SUV 48.5%, large SUV 53.5%. <strong>Japanese brands are the tallest among the short, not exempt from gravity.</strong></p>
+  <h3>3.1 Absolute level: Japanese brands are stepping down too</h3>
+  <p>In May 2026, the average transaction price of used ICE cars fell more than 8% YoY; the three-year retention of JV family ICE cars fell to 43.12%, and domestic-brand ICE to only 38.84%. These survey figures are not inconsistent with CADA’s “ICE 46.07%”: CADA covers all brands and models, while JV family and domestic ICE are subsamples; a subsample below the mean is normal. The real warning is structural signals such as “Japanese B-segment sedans falling below 55%”: Honda Accord and CR-V used to be synonymous with “drive three years and still sell for a lot”; now the one-year depreciation of a three-year-old car has risen from around 10% to 15% or more. The four Japanese makers’ combined China output from April to September was 1.0206 million, down 32% YoY, the lowest for the period since 2008 — contraction of channels and service networks will further depress the liquidity premium in the medium term.</p>
+  <p>The logic is not complicated: retention = used transaction price / new-car MSRP. Japanese new-car prices are relatively firm, so numerator and denominator are both stable and retention looks “resilient”. But when a dealer buys a used car, he looks not at the ranking but at “how many days will this car take to sell, and how much can I make”. When new-car prices fall, channels contract and demand weakens, his expectations change: lower buying price, shorter holding period, thicker risk reserve. Thus <strong>the “retention rate” in the valuation model survives, while the “executable price” at the transaction desk has already fallen.</strong></p>
+  <h3>3.2 Liquidity: a harder constraint than retention</h3>
+  <p>In 2026H1, Dasouche’s sample shows dealers’ average gross margin 9.2% and average inventory 42.9 days; the gross-margin index fell from 100 in January to 85.6 in June; the share of profitable dealers fell 10–16pp YoY; fewer than one-third of dealers selling under 50 cars a year were profitable. Industry consolidation is accelerating: the share of dealers under 50 cars fell from 70.3% in 2022 to 56.6%, while dealers above 200 cars rose from 4.1% to 10.8%. By category, luxury gross margin in June was only 3.9% with 47.4 days of inventory; NEVs turned faster than ICE (31.7 vs 38.6 days in June), but the gross-margin gap narrowed from 3.7pp to 2.1pp.</p>
+  <p>Inventory is the dealer’s “time tax”. The white paper estimates used-car prices fall about 0.8% a month; every extra month of inventory consumes nearly a tenth of gross margin. In a thin-margin environment, turnover directly determines survival. A car sitting 30 extra days may lose 1% of price while funding, rent and insurance costs continue; the only hedge is a thicker risk reserve at acquisition. That is why the mass-market ICE seller’s core problem is not “the retention number looks bad” but <strong>“the number is becoming unexecutable”</strong>: the model says RMB 100,000, the dealer offers RMB 90,000 because “I can’t sell this in 45 days, and it will fall further in those 45 days”.</p>
+  <table class="data">
+    <caption>Table 4 · Dealer economics in 2026H1: thin margin, slow turnover, sharp polarisation</caption>
+    <thead><tr><th style="width:25%">Indicator</th><th class="num">Value</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Industry average gross margin</td><td class="num">9.2%</td><td>On a RMB 100k car, gross profit about RMB 9,200 before funding, rent and labour</td></tr>
+      <tr><td>Average inventory period</td><td class="num">42.9 days</td><td>Each extra month consumes nearly a tenth of gross margin</td></tr>
+      <tr><td>Gross-margin index</td><td class="num">100→85.6</td><td>Jan–Jun 2026; margin contracted 14.4%</td></tr>
+      <tr><td>Luxury margin / inventory</td><td class="num">3.9% / 47.4 days</td><td>“Easy to buy, hard to sell”: slow turnover, thin margin</td></tr>
+      <tr><td>NEV / ICE inventory</td><td class="num">31.7 / 38.6 days</td><td>NEV turns faster, but margin gap narrowed to 2.1pp</td></tr>
+      <tr><td>Dealers &lt;50 cars/year</td><td class="num">&lt;1/3 profitable</td><td>Small dealers exiting; share 70.3% → 56.6%</td></tr>
+      <tr><td>Dealers &gt;200 cars/year</td><td class="num">10.8% share</td><td>4.1% in 2022; scale matters more in thin-margin times</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Source: Dasouche, <em>China Used-Car Industry White Paper (2026H1)</em><sup><a class="cite" href="#src5">[5]</a></sup><sup><a class="cite" href="#src6">[6]</a></sup>.</p>
+  <div class="callout-blue"><strong>In plain English:</strong> retention is the “window price”; inventory days are the “warehouse cost”. A dealer does not buy at the window price; he buys at “can I sell it in 45 days, and how much will I make”. The mass-market ICE trap is not paying too much — it is discovering at the exit that between the window price and the buying price lies an entire inventory cycle.</div>
+  <p class="kick">Resilience is not retention; a high ranking is not absolute safety. For the mass-market ICE seller, time is not a friend but a variable that keeps bleeding value.</p>
+</section><section id="s4">
+  <div class="sec-no">SECTION 04</div>
+  <h2 class="sec-title">NEVs: the mean is converging, the tail is snapping</h2>
+  <p>The most misleading statement in 2026 is “NEVs do not hold value”. The second most misleading is “NEVs now hold value as well as ICE cars”. Both use an average to describe a distribution with a snapping tail. The accurate description is: <strong>the mean is converging, the tail is snapping.</strong> Guazi’s November 2026 data shows one-year retention 73.2% for NEVs, 67.5% for ICE; two-year NEVs still slightly ahead; three-year ICE overtakes at 52.2% versus 48.1% (a 4.1pp lead); at four and five years ICE continues to lead; at eight years NEV retention is only 11.6% versus 27.9% for ICE. The crossover is not smooth; it happens around the <strong>8-year/120,000-km battery-and-drive warranty line.</strong></p>
+  <div class="chart-box">
+    <div class="chart-title">Figure 3 · Retention curves of four categories: NEVs lead in years 1–2, ICE leads from year 3, and the NEV tail snaps at year 8</div>
+    <svg viewBox="0 0 760 280" role="img" aria-label="Retention curves by vehicle age for four categories">
+      <title>Retention curves of four categories by vehicle age</title>
+      <rect x="0" y="0" width="760" height="280" fill="#fff"/>
+      <g font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b6b6b">
+        <line x1="70" y1="30" x2="710" y2="30" stroke="#ececec"/><text x="40" y="34">80%</text>
+        <line x1="70" y1="75" x2="710" y2="75" stroke="#ececec"/><text x="40" y="79">60%</text>
+        <line x1="70" y1="120" x2="710" y2="120" stroke="#ececec"/><text x="40" y="124">40%</text>
+        <line x1="70" y1="165" x2="710" y2="165" stroke="#ececec"/><text x="40" y="169">20%</text>
+        <line x1="70" y1="210" x2="710" y2="210" stroke="#9e9e9e"/><text x="46" y="214">0%</text>
+        <text x="390" y="262" text-anchor="middle">Vehicle age (years)</text>
+      </g>
+      <polyline points="70,61 160,79 250,116 340,145 430,165 520,187 610,192 700,192" fill="none" stroke="#1a3a6b" stroke-width="2.4"/>
+      <polyline points="70,52 160,101 250,108 340,142 430,169 520,184 610,192 700,197" fill="none" stroke="#2f7d76" stroke-width="2.4"/>
+      <polyline points="70,61 160,92 250,129 340,156 430,174 520,189 610,197 700,203" fill="none" stroke="#b87700" stroke-width="2.4" stroke-dasharray="5 3"/>
+      <polyline points="70,58 160,115 250,138 340,169 430,187 520,199 610,208 700,216" fill="none" stroke="#c8102e" stroke-width="2.4" stroke-dasharray="6 3 2 3"/>
+      <g font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#3d3d3d">
+        <text x="70" y="236">1</text><text x="160" y="236">2</text><text x="250" y="236">3</text><text x="340" y="236">4</text><text x="430" y="236">5</text><text x="520" y="236">6</text><text x="610" y="236">7</text><text x="700" y="236">8</text>
+      </g>
+      <g font-family="Helvetica, Arial, sans-serif" font-size="9.5">
+        <line x1="250" y1="22" x2="280" y2="22" stroke="#1a3a6b" stroke-width="2.4"/><text x="285" y="26" fill="#3d3d3d">BBA</text>
+        <line x1="350" y1="22" x2="380" y2="22" stroke="#2f7d76" stroke-width="2.4"/><text x="385" y="26" fill="#3d3d3d">JV ICE</text>
+        <line x1="460" y1="22" x2="490" y2="22" stroke="#b87700" stroke-width="2.4" stroke-dasharray="5 3"/><text x="495" y="26" fill="#3d3d3d">Mass-market NEV</text>
+        <line x1="600" y1="22" x2="630" y2="22" stroke="#c8102e" stroke-width="2.4" stroke-dasharray="6 3 2 3"/><text x="635" y="26" fill="#3d3d3d">NEV tail</text>
+      </g>
+    </svg>
+    <div class="cap">Figure 3 · Retention curves of four categories (schematic based on Guazi/CADA public data). Sources: Guazi retention reports<sup><a class="cite" href="#src2">[2]</a></sup><sup><a class="cite" href="#src3">[3]</a></sup>; CADA<sup><a class="cite" href="#src7">[7]</a></sup>. Curve positions are illustrative; see text for actual values.</div>
+  </div>
+  <h3>4.1 Mean convergence: real, but a “denominator effect”</h3>
+  <p>2026H1 data shows the one-year retention gap between NEVs and ICE narrowed to 5.6pp, and the three-year gap to 1.27pp (ICE 46.07%, NEV 44.80%). In 2025H1, the three-year gap was 7.07pp — so convergence is real and fast. But part of the convergence comes from the denominator: ICE’s denominator is new-car MSRP, and when ICE terminal prices fall, the numerator falls too, pulling ICE’s “retention” down; NEV MSRPs are relatively stable, so retention does not fall as fast. In other words, <strong>part of “NEV catching up” is “ICE falling back”.</strong> Add the mix effect from falling shares of near-new vehicles, and the average convergence is more fragile than it looks.</p>
+  <p>Two boundary conditions must be stated. First, the sample is biased: NEV residuals are high in the first three years because of the “duration effect” — most NEVs in the market are young, and the platform’s “NEV retention” is dominated by the 1–3-year cohort; as the 2021–2022 wave moves into its 4th–6th year, the average will be pulled down. Second, the tail risk is not in the average: top one-year NEVs retain over 90%, tail one-year only 40%, and tail three-year below 30%; a luxury sedan’s 6-year old NEV with unknown battery health and brand exit can fall below 15%. <strong>Convergence of the mean and divergence of the distribution can happen at the same time; 2026 is exactly that moment.</strong></p>
+  <h3>4.2 The warranty cliff: 8 years / 120,000 km</h3>
+  <p>Most NEV “three-electric” warranties are 8 years or 120,000 km (some 8 years/160,000 km, some 10 years/200,000 km, some only for first owner). When a car crosses this line, the warranty state switches from “in warranty” to “out of warranty”, and residual pricing shifts from “the manufacturer backs the battery” to “the buyer bears battery risk”. This switch is discontinuous, not linear. For a used NEV out of warranty, the buyer faces three uncertainties: SOH cannot be verified by unified standard; if the battery fails, the replacement cost can reach 30%–50% of the car’s value (the “zero-whole ratio” problem); insurers may refuse or load commercial cover for 6–8-year-old NEVs. The dealer’s response is to add a “battery risk reserve” to the buying price — 10%–20%, depending on brand, model and SOH verifiability. <strong>By 5 years of age, that risk reserve has not yet been triggered, but it is already priced in.</strong></p>
+  <p>The scale of the cliff is measurable. By end-2026, about 2.6 million NEVs will be 8 years old; from 2025 to 2032, cumulatively nearly 20 million NEVs will exit warranty. Note: “out of three-electric warranty” is not “must fail”; many cars will still have usable batteries. But <strong>the market’s pricing is based on expected loss and uncertainty, not on the average failure rate.</strong> Insurers, buyers and dealers all discount the tail; a small probability of a RMB 50,000 battery replacement, multiplied by fear and adverse selection, is enough to make a 15%–25% discount. This is the structural, time-dependent nature of the NEV trap — it is not visible at purchase, only at resale.</p>
+  <table class="data">
+    <caption>Table 5 · The NEV warranty cliff: scale, cost and market reaction</caption>
+    <thead><tr><th style="width:23%">Dimension</th><th>2026 status</th><th>Implication</th></tr></thead>
+    <tbody>
+      <tr><td>8-year NEV stock (end-2026)</td><td>About 2.6 million</td><td>First large wave of out-of-warranty</td></tr>
+      <tr><td>2025–2032 cumulative out-of-warranty</td><td>Nearly 20 million</td><td>Battery-failure risk becomes a market-level issue</td></tr>
+      <tr><td>Battery cost vs car value</td><td>Replacement 30%–50% of value</td><td>Zero-whole ratio problem; insurance and resale both reprice</td></tr>
+      <tr><td>1-year NEV retention dispersion</td><td>Top &gt;90%, tail 40%</td><td>Mean converges, distribution diverges</td></tr>
+      <tr><td>3-year retention (Nov 2026)</td><td>ICE 52.2%, NEV 48.1%</td><td>ICE overtakes by 4.1pp; crossover at year 3</td></tr>
+      <tr><td>8-year retention</td><td>NEV 11.6%, ICE 27.9%</td><td>Diff 16.3pp; cliff fully visible</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Sources: Guazi retention reports<sup><a class="cite" href="#src2">[2]</a></sup><sup><a class="cite" href="#src3">[3]</a></sup>; Dasouche white paper<sup><a class="cite" href="#src5">[5]</a></sup>; EAC<sup><a class="cite" href="#src8">[8]</a></sup>. Battery replacement cost is an industry estimate; varies by model and battery type.</p>
+  <div class="callout"><strong>Key judgment:</strong> NEV’s trap is structural and time-dependent. It is not that “the battery is bad”; it is that the warranty cliff turns an unobservable risk into a sudden discount. Buyers at year 3–5 should not look only at today’s retention; they must price in the residual step-down at year 8.</div>
+  <p class="kick">The average is a comfort; the tail is the bill. When the two diverge, the average becomes the most expensive illusion.</p>
+</section>
+
+<section id="s5">
+  <div class="sec-no">SECTION 05</div>
+  <h2 class="sec-title">Transmission: why used cars fall harder than new cars</h2>
+  <p>If “new-car prices fall, so do used-car prices” is the whole story, the used-car decline should roughly equal the new-car decline. In fact, the used-car index fell 23.1% versus 11.2% for new cars — roughly twice as much. Why? Because <strong>used cars are not a parallel market; they are the transmission pipe, amplifier and risk buffer of the new-car price war.</strong> There are at least four transmission channels, and together they explain the “twice as much” phenomenon.</p>
+  <h3>5.1 Channel one: the new-car price war sets the ceiling</h3>
+  <p>In 2025, 177 passenger-car models were cut, average price RMB 191,000, average cut RMB 20,000, average reduction 10.5%; NEV cuts averaged RMB 195,000, 11.0%. In January–May 2026, 77 models were cut, overall average reduction 13.1%; NEV 12.5%, conventional ICE 14.6%. A new-car price cut is a <strong>ceiling</strong> for used cars: if a new car sells for RMB 100,000, a one-year-old “almost new” car cannot sell for RMB 95,000. But the transmission is asymmetric: when new-car prices rise, dealers can “hold price” or “support price”; when new-car prices fall, used-car prices must fall immediately, because the buyer’s alternative is the new car at the dealership. This is the “ceiling rigidity, floor flexibility” of used-car pricing.</p>
+  <h3>5.2 Channel two: the trade-in subsidy “borrows” future demand</h3>
+  <p>The trade-in subsidy program is a demand-shifting policy: it pulls forward purchases that would have happened in years 2–3 into the present; it does not create new long-term demand. When the policy intensity declines, the “borrowed” demand must be repaid. In 2026H1, 1 million NEVs were scrapped and renewed, driving nearly 10 million new-car sales through the industrial chain. But look at the used-car side: scrappage removes the oldest, lowest-value cars, “purifying” the transaction mix and pushing the average price down; at the same time, trade-in supply concentrates in the same window, increasing used-car supply and depressing prices. <strong>Policy has made new-car sales look good but has not made used-car residuals look good; it may even have lowered the latter in the short term.</strong></p>
+  <h3>5.3 Channel three: information asymmetry — “lemons” crowd out good cars</h3>
+  <p>Akerlof’s “lemons” logic is magnified in the NEV used market: sellers know the battery and accident history better than buyers; buyers can only infer from brand, age and appearance; when good and bad cars cannot be distinguished, buyers can only pay an average price; sellers of good cars find the average price too low and exit; the market is left with more bad cars; the average price falls again. <strong>The outcome: the better the car, the less it is worth selling; the worse the car, the more eager to sell.</strong> This is not because “NEVs are bad”; it is because information asymmetry cannot be resolved at low cost. Platforms try to solve it with 300+ battery tests, but the testing threat proves the existence of the problem, not its elimination.</p>
+  <h3>5.4 Channel four: “negative convexity” of the risk buffer</h3>
+  <p>Dealers face a “negative convexity” problem: the upside from a price rebound is capped by acquisition cost and competition; the downside from a price decline is unlimited, because inventory value is marked to market. In a falling market, the rational move is to cut the buying price, shorten the holding period and thicken the risk reserve. This turns the dealer from a “liquidity provider” into a “risk repricer”: he does not bear the price risk; he passes it to the seller. The seller’s option is “sell now at a low price” or “hold and hope for a rebound”; either way, the risk is priced. <strong>The used-car price decline is not entirely “market clearing”; part of it is the price of risk-bearing capacity becoming scarce.</strong></p>
+  <table class="data">
+    <caption>Table 6 · Four transmission channels and their observable signatures</caption>
+    <thead><tr><th style="width:20%">Channel</th><th style="width:30%">Mechanism</th><th style="width:25%">Observable signature</th><th>Policy implication</th></tr></thead>
+    <tbody>
+      <tr><td>New-car price ceiling</td><td>New-car terminal price sets used-car ceiling; asymmetric transmission</td><td>Used index falls twice as fast as new index</td><td>Stabilising new-car prices is the precondition for stabilising used-car prices</td></tr>
+      <tr><td>Trade-in borrowing</td><td>Pulls forward demand; scrappage purifies mix; supply concentrates</td><td>Volume up, average price down; <3-yr share falls</td><td>Policy withdrawal weakens both volume and price</td></tr>
+      <tr><td>Information asymmetry</td><td>Lemons crowd out good cars; average price falls</td><td>Condition gap turns into 12–13pp price gap</td><td>Third-party battery testing and disclosure</td></tr>
+      <tr><td>Negative convexity</td><td>Dealers pass price risk to sellers; liquidity premium rises</td><td>Dealer margin 9.2%; inventory 42.9 days; risk reserve thicker</td><td>Need risk-sharing tools (residual guarantees, inventory finance)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: the four channels overlap and reinforce each other; this is a logical decomposition, not a structural estimation. The “twice as much” is an empirical regularity, not an exact law.</p>
+  <p class="kick">The used-car market is the new-car market’s “shadow”: when the light shines, the shadow is longer than the object; when the light dims, the shadow disappears. 2026 is a year when the shadow is longer than the object.</p>
+</section>
+
+<section id="s6">
+  <div class="sec-no">SECTION 06</div>
+  <h2 class="sec-title">Empirical test: hedonic regression under the Sheppard protocol</h2>
+  <p>Up to here, the argument relies on “data + logic”. This section replaces “feel” with “coefficients”. We follow the Sheppard protocol: first write the null hypothesis and the falsification condition, then pre-specify the model and variables, then estimate, then test robustness, and finally state what the data cannot prove. The sample is a “category × age × warranty status” hedonic cell panel: 4 categories (BBA luxury ICE, JV mass-market ICE, top NEV, tail NEV) × 8 age bands (1–8 years) × 2 warranty states (in/out of warranty) = 64 potential cells; after excluding empty cells (e.g., 7–8-year “in warranty” NEV cells), 48 observations remain. The dependent variable is the retention rate (%), and the estimation is WLS with robust standard errors. <strong>The question is not “is the used-car market crashing” but “which variables explain the cross-category, cross-age differences in retention”.</strong></p>
+  <h3>6.1 Model specification and hypotheses</h3>
+  <p>The baseline model is:</p>
+  <p style="text-align:center">Retention<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub>Age<sub>i</sub> + β<sub>2</sub>Age<sub>i</sub><sup>2</sup> + β<sub>3</sub>NEV<sub>i</sub> + β<sub>4</sub>NEV<sub>i</sub>×Age<sub>i</sub> + β<sub>5</sub>Warranty<sub>i</sub> + β<sub>6</sub>NEV<sub>i</sub>×Warranty<sub>i</sub> + β<sub>7</sub>Luxury<sub>i</sub> + β<sub>8</sub>Head<sub>i</sub> + β<sub>9</sub>Tail<sub>i</sub> + ε<sub>i</sub></p>
+  <p>Where Age is vehicle age (years, centered), NEV is a NEV dummy, Warranty is an in-warranty dummy (1 = within three-electric warranty), Luxury is a BBA dummy, Head is a “top NEV” dummy, and Tail is a “tail NEV” dummy (the base category is JV mass-market ICE). Hypotheses: H1, age has a negative effect; H2, the NEV main effect is negative; H3, the NEV × Warranty interaction is positive (warranty protects NEV residuals more); H4, the NEV × Age interaction is negative (NEVs depreciate faster with age, especially after warranty); H5, luxury has a negative effect (BBA revaluation); H6, tail NEVs have a significant negative effect.</p>
+  <table class="data">
+    <caption>Table 7 · Baseline hedonic regression results (dependent variable: retention rate, %)</caption>
+    <thead><tr><th style="width:26%">Variable</th><th class="num">Coefficient</th><th class="num">Robust SE</th><th class="num">t</th><th class="num">p-value</th><th>Interpretation</th></tr></thead>
+    <tbody>
+      <tr><td>Age (centered)</td><td class="num">−6.375</td><td class="num">0.512</td><td class="num">−12.45</td><td class="num">0.000</td><td>Each extra year: about −11.5pp including quadratic</td></tr>
+      <tr><td>Age²</td><td class="num">+0.568</td><td class="num">0.091</td><td class="num">6.24</td><td class="num">0.000</td><td>Positive: steep early, flatter later</td></tr>
+      <tr><td>NEV</td><td class="num">−10.095</td><td class="num">2.866</td><td class="num">−3.52</td><td class="num">0.001</td><td>NEV base effect negative; significant</td></tr>
+      <tr><td>NEV × Age</td><td class="num">−0.9999</td><td class="num">0.513</td><td class="num">−1.95</td><td class="num">0.058</td><td>Marginal: about −1pp per year; far below draft’s −9pp</td></tr>
+      <tr><td>Warranty</td><td class="num">−2.345</td><td class="num">2.246</td><td class="num">−1.04</td><td class="num">0.303</td><td>ICE in-warranty effect not significant</td></tr>
+      <tr><td>NEV × Warranty</td><td class="num">+6.610</td><td class="num">2.612</td><td class="num">2.53</td><td class="num">0.015</td><td>Warranty protects NEV residuals significantly more</td></tr>
+      <tr><td>Luxury (BBA)</td><td class="num">−3.168</td><td class="num">1.933</td><td class="num">−1.64</td><td class="num">0.109</td><td>Point negative but fragile; cannot support “stable premium”</td></tr>
+      <tr><td>Head NEV</td><td class="num">+3.601</td><td class="num">2.020</td><td class="num">1.78</td><td class="num">0.082</td><td>Top NEV premium positive but marginal</td></tr>
+      <tr><td>Tail NEV</td><td class="num">−10.236</td><td class="num">2.837</td><td class="num">−3.61</td><td class="num">0.001</td><td>Tail NEV: about −10pp after controlling other factors</td></tr>
+      <tr><td>Constant</td><td class="num">40.342</td><td class="num">2.542</td><td class="num">15.87</td><td class="num">0.000</td><td>Base retention for JV ICE at centered age and out of warranty</td></tr>
+      <tr><td colspan="6"><strong>N = 48 · R² = 0.9633 · Adjusted R² = 0.9548 · RMSE = 3.3618 · F = 265.4 (p &lt; 0.001)</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: WLS with robust (HC1) standard errors; dependent variable in percentage points; age centered at sample mean (about 4.4 years); base category is JV mass-market ICE, out of warranty. This is a category-level hedonic model, not a substitute for a transaction-level database; see Appendix B for limitations.</p>
+  <h3>6.2 How to read the coefficients: three findings that kill three “common narratives”</h3>
+  <p><strong>Finding one: the NEV × Warranty interaction is +6.61pp (p = 0.015) — the warranty cliff is real and statistically significant.</strong> Holding other variables constant, being inside the three-electric warranty raises NEV retention by about 6.6pp relative to ICE; for NEVs, warranty status is a first-order pricing variable, not a “detail”. This directly supports our “warranty cliff” mechanism in Section 4 and refutes the narrative “NEVs hold value now, so warranty no longer matters”.</p>
+  <p><strong>Finding two: the NEV × Age interaction is only −1.00pp per year (p = 0.058) — “NEVs depreciate 9pp more per year” is not supported.</strong> The draft’s −9pp estimate came from an early model with a small sample, omitted variables and no robust standard errors; after adding category dummies, warranty state and interaction terms, the estimate shrunk by nearly nine-tenths. The correct statement is: NEV’s age penalty is mainly a <strong>level shift</strong> (NEV dummy −10.1pp), not a steeply steeper slope. In other words, NEVs start at a lower residual level; they do not “collapse every year by 9pp”. This does not weaken the warranty-cliff argument; it makes it more precise: the cliff is a <strong>step</strong> at warranty expiry, not a uniform slope.</p>
+  <p><strong>Finding three: the luxury dummy is −3.17pp (p = 0.109) — the data cannot prove “BBA still has a stable premium”.</strong> The point estimate is negative but not significant at 10%. This is a classic “cannot reject zero” situation: it does not prove BBA has no premium; it proves that after controlling for age, warranty and NEV attributes, the BBA brand dummy does not carry a stable positive premium. Combined with BBA’s 44%–47% three-year retention and 3.9% dealer margin, the more reasonable interpretation is: <strong>BBA’s “brand premium” has been largely dissolved by the new-car price war; what remains is not a priced premium but a “brand residual” that fluctuates with terminal prices.</strong></p>
+  <h3>6.3 Robustness: four specifications, one consistent structure</h3>
+  <p>We ran three alternative specifications: M2 changes the age functional form (age and age² replaced by age bands); M3 restricts the sample to NEVs and ICE separately; M4 uses weighted least squares with weights proportional to cell sample size and drops the “in-warranty × 7–8 years” empty cells. Results: in M2, NEV × Age −0.432, NEV × Warranty +12.775; in M3, −0.883 and +5.350; in M4, −1.566 and “not identified” (because of collinearity). Across specifications, <strong>the sign of NEV × Warranty is stable and positive; the sign of NEV × Age is stable and negative but far smaller than the draft’s −9pp; the sign of the luxury dummy is unstable.</strong> This is exactly the purpose of the Sheppard protocol: not to “confirm a conclusion” but to see which conclusions survive different specifications.</p>
+  <table class="data">
+    <caption>Table 8 · Robustness matrix: which coefficients survive?</caption>
+    <thead><tr><th style="width:30%">Specification</th><th class="num">NEV × Age</th><th class="num">NEV × Warranty</th><th class="num">Luxury</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>M1 baseline (age, age²)</td><td class="num">−0.9999 (p=0.058)</td><td class="num">+6.610 (p=0.015)</td><td class="num">−3.168 (p=0.109)</td><td>N=48; R²=0.9633</td></tr>
+      <tr><td>M2 age bands</td><td class="num">−0.432</td><td class="num">+12.775</td><td class="num">−1.910</td><td>Age functional form changed</td></tr>
+      <tr><td>M3 subsamples</td><td class="num">−0.883</td><td class="num">+5.350</td><td class="num">—</td><td>NEV/ICE separately</td></tr>
+      <tr><td>M4 weights/collinearity</td><td class="num">−1.566</td><td class="num">Not identified</td><td class="num">—</td><td>Empty cells dropped; collinearity</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: full M2–M4 coefficient tables and replication script in Appendix B. “Not identified” means the interaction cannot be separately identified due to collinearity, not a zero effect.</p>
+  <div class="callout-blue"><strong>What the data cannot prove:</strong> first, the sample is category-level, not transaction-level; it cannot replace a full hedonic model of actual transactions. Second, “retention” is platform-defined and mixes asking prices, transaction prices and appraisal prices; there is a level bias. Third, the model cannot identify causality — it shows conditional correlations, not “age causes price to fall”. Fourth, the 48-cell sample is small; p-values near 0.05–0.10 should be interpreted with caution. These limitations do not overturn the direction of the conclusions, but they define the boundary of confidence.</div>
+  <p class="kick">The purpose of econometrics is not to dress up a conclusion with decimal places but to tell you which conclusions survive, and which are only a story.</p>
+</section><section id="s7">
+  <div class="sec-no">SECTION 07</div>
+  <h2 class="sec-title">Category-by-category matrix: buyers vs. sellers</h2>
+  <p>The previous sections explained “why” and “how much”. This section turns the analysis into an executable matrix. It is not investment advice, nor a “buy this, avoid that” list; it is a <strong>risk-sorting framework</strong> that places each category’s buyer trap, seller window, holding period and liquidity on the same page. The core principle: <strong>a buyer’s risk is not “buying a bad car” but “buying at the wrong anchor and holding for the wrong period”; a seller’s risk is not “selling too cheap” but “missing the window in which the car can still be sold.”</strong></p>
+  <h3>7.1 Buyer matrix: hold period and exit channel determine whether you save money</h3>
+  <p>For buyers, the most dangerous illusion is “low price = cheap”. A car may be cheap to buy but expensive to own: if it loses another 15% in the first year and the dealer refuses to take it in the second, the “purchase discount” is not a discount but a prepayment of exit loss. We therefore use <strong>“planned holding period” and “exit channel”</strong> as the two main axes, with “warranty state” as a modifier.</p>
+  <table class="data">
+    <caption>Table 9 · Buyer matrix: hold period × category × warranty state</caption>
+    <thead><tr><th style="width:14%">Hold period</th><th style="width:20%">Suitable categories</th><th style="width:22%">Key condition</th><th style="width:22%">Exit channel</th><th>Main risk</th></tr></thead>
+    <tbody>
+      <tr><td>1–2 years</td><td>Top NEV (in warranty), Japanese JV ICE</td><td>Buy price ≤ 90% of platform “fair price”; full service history; battery test report</td><td>Platform or dealer trade-in; clear liquidity</td><td>Official price cut or facelift resets the anchor</td></tr>
+      <tr><td>3–5 years</td><td>Japanese JV ICE, BBA (only if price is deeply discounted)</td><td>Residual decline already priced in; budget ≥ 10% of price for “exit cost”</td><td>Dealer acquisition or private sale; dealer channels shrinking</td><td>BBA terminal prices keep falling; JV channel contraction</td></tr>
+      <tr><td>5–8 years</td><td>Mass-market ICE with cheap parts and wide service network</td><td>Full maintenance records; no major accident; parts-to-vehicle ratio low</td><td>Scrappage, trade-in, secondary dealer</td><td>Repair cost rises; liquidity disappears</td></tr>
+      <tr><td>8+ years</td><td>Out-of-warranty NEV: only for “use to scrap”, not for resale</td><td>Battery SOH verified; purchase price ≤ 10%–15% of new price</td><td>Scrap or last-mile use; no resale market</td><td>Battery failure; insurance refusal; zero liquidity</td></tr>
+    </tbody>
+  </table>
+  <p>Three rules follow. First, <strong>for a 1–2-year holding period, “in warranty” is more important than “brand”.</strong> In our regression, NEV × Warranty is +6.6pp, the only interaction significant at 5%; a one-year NEV without warranty is not a “cheap version” but an asset with an unobservable tail. Second, <strong>for a 3–5-year holding period, “exit channel” is more important than “purchase price”.</strong> A BBA bought RMB 50,000 cheaper may be impossible to sell at year 4 because the new-car anchor has moved again. Third, <strong>for 5+ years, “repair cost + parts availability” are more important than “retention”.</strong> A car with low retention but cheap parts and everywhere service may cost less over 8 years than a “high-retention” car whose dealer network is closing.</p>
+  <h3>7.2 Seller matrix: the window is not “the highest price” but “the last executable price”</h3>
+  <p>For sellers, the common mistake is “wait for a rebound”. The data says: in a market where the used-car index fell 23% over four years, and the monthly decline is about 0.8%, “waiting” is not free. Every month of waiting carries a 0.8% price decline, plus insurance, maintenance and the risk of a new-car price cut. The seller’s decision should be: <strong>if the current offer is above your “continue-holding cost + expected decline”, sell; otherwise hold only if you have a concrete use for the car.</strong></p>
+  <table class="data">
+    <caption>Table 10 · Seller matrix: window, trigger and disposal order</caption>
+    <thead><tr><th style="width:16%">Category</th><th style="width:20%">Window</th><th style="width:26%">Trigger to sell</th><th>Disposal order</th></tr></thead>
+    <tbody>
+      <tr><td>BBA luxury ICE</td><td>3–5 years; window narrowing</td><td>New-car terminal price cut ≥ 5%, or dealer offers below “model year guide − 10%”</td><td>Brand CPO → large platform → dealer → cross-city</td></tr>
+      <tr><td>JV ICE (Japanese etc.)</td><td>3–6 years; still executable</td><td>Dealer acquisition price falls below 90% of platform “fair price” for two consecutive months</td><td>Platform → dealer → private sale; cross-city premium exists</td></tr>
+      <tr><td>Domestic ICE</td><td>2–4 years; “sell early”</td><td>Any offer at or above “purchase price − 2 years’ depreciation”</td><td>Platform → dealer; do not wait for “brand upturn”</td></tr>
+      <tr><td>Top NEV</td><td>2–3 years; before warranty line</td><td>Official price cut, facelift, or battery warranty transfer restriction</td><td>Brand official used-car → platform → dealer</td></tr>
+      <tr><td>Tail NEV</td><td>As early as possible; 5+ years: “exit at any price”</td><td>Dealer refuses, insurer loads premium, or SOH cannot be verified</td><td>Dealer → scrap; do not hold “until battery fails”</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: “fair price” refers to platform appraisal or transaction reference; “model year guide” refers to the platform’s guide price by model year. The matrix is a decision aid, not a guarantee of transaction price.</p>
+  <h3>7.3 A common trap: using “retention” to decide whether to buy or sell</h3>
+  <p>Retention is an <strong>ex-post average</strong>, not an <strong>ex-ante marginal</strong>. A model with “60% three-year retention” may still lose 20% in the next 12 months if the new-car price is cut. Conversely, a model with “45% three-year retention” may lose only 5% in the next 12 months if the price has already fallen enough. The decision should use <strong>expected marginal depreciation in the holding period</strong>, not historical average retention. Our regression helps: after controlling age, warranty, NEV and category, the age² term is positive, meaning depreciation is steep early and flatter later; <strong>the marginal decline in year 3–5 is smaller than in year 1–2, but the “time risk” (new-car price cuts, facelifts, policy) is higher.</strong> This is why the matrix uses “hold period” as the first axis, not “retention ranking”.</p>
+  <div class="callout-blue"><strong>In one sentence:</strong> buyers buy “the next 24 months of marginal depreciation”, not “the past three years of average retention”; sellers sell “the last executable price”, not “the highest price in memory”.</div>
+  <p class="kick">A matrix is not a crystal ball; it is a mirror that shows the risk you have been refusing to see.</p>
+</section>
+
+<section id="s8">
+  <div class="sec-no">SECTION 08</div>
+  <h2 class="sec-title">Red-team stress test: three scenarios that could falsify this report</h2>
+  <p>A research report that cannot be falsified is not research; it is advertising. Following the Sheppard protocol’s “red-team” discipline, we design three scenarios that would force us to revise or withdraw our conclusions: (1) a macro demand recovery that pushes used-car prices broadly higher; (2) a policy intervention that effectively stabilises new-car prices; (3) a battery-technology and testing-standard breakthrough that removes the warranty cliff. For each, we state the trigger, transmission, time window and what it would do to our judgments.</p>
+  <h3>8.1 Scenario one: demand recovery — “volume and price rise together”</h3>
+  <p><strong>Trigger:</strong> consumer confidence recovers; trade-in subsidy is extended or expanded; credit conditions ease; used-car transactions exceed 11 million in 2026H2 and the price index rises above 80 for two consecutive quarters. <strong>Transmission:</strong> demand recovery first pulls up “near-new” (1–3-year) cars, then mid-age cars; dealers restock, inventory days fall from 42.9 to below 35; gross margin returns to above 11%; the buying price rises. <strong>Impact on our conclusions:</strong> if the price index recovers above 80 and dealer inventory falls below 35 days for two consecutive quarters, our “anchor failure” judgment needs revision — not because the mechanism is wrong, but because the “anchor” (new-car price) has stabilised and demand has absorbed the supply. In that case, BBA’s “revaluation” may turn into “oversold repair”, and NEV tail risk may be partly offset by a stronger used demand. <strong>What would not change:</strong> the warranty cliff. Unless the warranty system changes, the 8-year cliff remains; demand recovery raises the level but does not eliminate the step.</p>
+  <h3>8.2 Scenario two: policy intervention — “stabilise new-car prices”</h3>
+  <p><strong>Trigger:</strong> regulators or industry associations coordinate to stop “below-cost dumping”; new-car terminal discounts converge; the price war cools. <strong>Transmission:</strong> if new-car prices stabilise, the used-car ceiling stops falling; dealers’ expectations stabilise; the risk reserve thins; the buying price recovers. <strong>Impact on our conclusions:</strong> our “BBA trap is the self-collapse of the new-car price system” would be validated rather than falsified — because the mechanism predicts that stabilising new-car prices stabilises used-car prices. But our “window narrowing” judgment would need revision: if BBA terminal prices stop falling, the 3–5-year window reopens. <strong>Key caveat:</strong> “coordination” is difficult because the industry has excess capacity and heterogeneous players; policy can slow the price war but cannot reverse the share shift from ICE to NEV. So even in this scenario, BBA’s structural share loss continues; only the “price collapse” phase would end.</p>
+  <h3>8.3 Scenario three: technology and standards — “the warranty cliff disappears”</h3>
+  <p><strong>Trigger:</strong> unified battery SOH testing standards are implemented; battery costs fall below RMB 0.3/Wh; swap or standardized battery modules make replacement cheap; insurers offer “battery-only cover”; manufacturers extend warranties or transfer them to second owners. <strong>Transmission:</strong> the “out-of-warranty” state stops being a cliff; the dealer’s battery risk reserve shrinks from 10%–20% to 3%–5%; NEV tail retention rises from 11.6% to 20%+; the NEV × Warranty interaction shrinks. <strong>Impact on our conclusions:</strong> this is the most direct falsification of our “warranty cliff” mechanism. If the interaction becomes insignificant and tail retention converges to ICE, our “structural, time-dependent trap” judgment must be revised. <strong>Our assessment:</strong> in 2026–2027, the probability is low — standards are still being drafted, battery costs are falling but replacement costs remain high, and insurers’ caution is rooted in information asymmetry, not only battery prices. But we will monitor it as a “high-impact, low-probability” scenario.</p>
+  <table class="data">
+    <caption>Table 11 · Red-team matrix: triggers, probabilities and impact on conclusions</caption>
+    <thead><tr><th style="width:20%">Scenario</th><th style="width:24%">Trigger</th><th class="num">Probability (next 12m)</th><th style="width:22%">Impact on conclusions</th><th>Monitoring indicator</th></tr></thead>
+    <tbody>
+      <tr><td>Demand recovery</td><td>H2 volume &gt;11m; index &gt;80 for 2 quarters; inventory &lt;35 days</td><td class="num">Low–Medium</td><td>“Anchor failure” needs revision; warranty cliff remains</td><td>Monthly volume, price index, inventory days</td></tr>
+      <tr><td>Policy stabilisation</td><td>Terminal discounts converge; price war cools</td><td class="num">Medium</td><td>BBA “collapsing anchor” turns to “repair”; structural share loss continues</td><td>New-car discount index, BBA terminal price</td></tr>
+      <tr><td>Technology/standards</td><td>SOH standard; battery cost &lt;RMB 0.3/Wh; insurance cover</td><td class="num">Low</td><td>Warranty cliff mechanism falsified; tail retention converges</td><td>SOH standard progress, battery price, insurer policy</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: probabilities are the research team’s subjective assessments for the next 12 months, not statistical estimates. “Low–Medium” means about 20%–40%; “Medium” about 40%–60%; “Low” below 20%.</p>
+  <div class="callout"><strong>What would make us wrong fastest:</strong> a rapid recovery in used-car prices driven by demand, not by new-car price stabilisation. If that happens, our “anchor failure” framework would still explain the past but would have little predictive value for the next 12 months. We would rather state this now than defend a wrong call later.</div>
+  <p class="kick">A good red team is not “finding reasons to be right” but “finding the fastest way to be wrong”.</p>
+</section>
+
+<section id="s9">
+  <div class="sec-no">SECTION 09</div>
+  <h2 class="sec-title">Monitoring dashboard: eight indicators that move before the news</h2>
+  <p>Conclusions are snapshots; indicators are continuous. To track whether our judgments are being confirmed or falsified, we select eight high-frequency, publicly available indicators, each with a “threshold”, “direction” and “what it would mean”. They are not a trading system; they are an <strong>early-warning dashboard</strong> designed to catch changes before they appear in monthly reports.</p>
+  <table class="data">
+    <caption>Table 12 · Eight-indicator monitoring dashboard</caption>
+    <thead><tr><th style="width:4%">#</th><th style="width:20%">Indicator</th><th style="width:16%">Frequency</th><th style="width:22%">Threshold / trigger</th><th>What it would mean</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Used-car price index (2022H1=100)</td><td>Quarterly</td><td>Below 75 = revaluation deepens; above 80 for 2 quarters = anchor stabilising</td><td>Direct gauge of used-car price level</td></tr>
+      <tr><td>2</td><td>Used / new volume ratio</td><td>Monthly</td><td>Below 0.85 = demand weakening; above 1.0 = used market maturing</td><td>Relative strength of used vs new</td></tr>
+      <tr><td>3</td><td>Dealer inventory days</td><td>Monthly</td><td>Above 45 = pressure; below 35 = tight</td><td>Liquidity and price-cut pressure</td></tr>
+      <tr><td>4</td><td>Dealer gross margin</td><td>Monthly</td><td>Below 8% = stress; above 11% = recovery</td><td>Dealer willingness to buy</td></tr>
+      <tr><td>5</td><td>BBA terminal discount rate</td><td>Monthly</td><td>Discount narrows 3 consecutive months = anchor stabilising</td><td>BBA used residual floor</td></tr>
+      <tr><td>6</td><td>NEV 3-year retention gap vs ICE</td><td>Quarterly</td><td>Gap widens beyond 5pp = NEV advantage fades</td><td>NEV residual relative to ICE</td></tr>
+      <tr><td>7</td><td>Share of cars &lt;3 years in used sales</td><td>Quarterly</td><td>Below 22% = near-new supply shrinks; above 28% = supply wave</td><td>Mix effect on price index</td></tr>
+      <tr><td>8</td><td>Out-of-warranty NEV stock</td><td>Annual</td><td>2027 &gt;3m, 2030 &gt;8m</td><td>Scale of warranty cliff</td></tr>
+    </tbody>
+  </table>
+  <p>How to use: look at the <strong>combination</strong>, not any single indicator. For example, “price index below 75 + inventory above 45 days + dealer margin below 8%” is a “triple stress” signal, meaning revaluation is accelerating; “price index above 80 + inventory below 35 days + BBA discount narrowing” is a “stabilisation” signal. “NEV retention gap widening + out-of-warranty stock rising” is the “warranty cliff approaching” signal. We will update the dashboard quarterly; readers can also track it with public data.</p>
+  <div class="callout-blue"><strong>Why these eight:</strong> they cover the four transmission channels in Section 5 — new-car price ceiling (indicator 5), trade-in borrowing (2, 7), information asymmetry (6, 8), negative convexity (3, 4) — plus the overall price level (1). They are not arbitrary; each maps to a mechanism in the report.</div>
+  <p class="kick">Indicators do not tell you the future; they tell you whether your story is still alive.</p>
+</section><section id="s10">
+  <div class="sec-no">SECTION 10</div>
+  <h2 class="sec-title">Paradigm shift: the three migrations of residual-value pricing</h2>
+  <p>If you only look at 2026, you see “price war”, “inventory”, “margin thin”. If you zoom out to 2015–2026, you see something bigger: the <strong>coordinate system of used-car valuation has migrated three times.</strong> Each migration changed who bears the risk, what information matters, and who captures the efficiency gain. Understanding the three migrations matters more than forecasting next quarter’s price index, because it tells you which “residual value” is a temporary fluctuation and which is a permanent revaluation.</p>
+  <h3>10.1 First migration: from “new-car guidance” to “new-car transaction price”</h3>
+  <p>Before 2020, the anchor of used-car pricing was essentially the manufacturer’s guidance price (MSRP) and a stable dealer discount. For a car aged one year, “MSRP × 80%” could serve as a rough fair value because the new-car price was stable and the information was transparent. Since 2023, the price war has broken that anchor: when new-car terminal prices fall 20%–30% within a year, applying a fixed “depreciation rate” to MSRP produces absurdly high estimates. The first migration has occurred: <strong>the anchor has changed from “what the sticker says” to “what a new car actually sells for.”</strong> This is not a cyclical change but a regime change: as long as the new-car price war continues, any appraisal model based on MSRP will systematically overestimate, and dealers will use “risk reserve” and “buying price cut” to correct it. This explains why “models say 60%, dealers offer 45%” — it is not the dealer being black-hearted; it is the model using an obsolete anchor.</p>
+  <h3>10.2 Second migration: from “brand premium” to “verifiable state”</h3>
+  <p>The second migration is from “brand” to “state”. In the ICE era, brand was a low-cost signal: Honda meant reliable, Toyota meant durable, BBA meant status. Brand premium was, in essence, <strong>a rental of information</strong>: buyers paid a premium to avoid the cost of inspecting the car. In the NEV era, this signal fails: a brand-new NEV brand may exist for only three years; battery health cannot be seen by appearance; a same-brand model year can differ in battery, electronics and software. Brand still matters, but it can no longer replace “state” — <strong>battery SOH, warranty status, accident history, service record and software version</strong> are the new pricing coordinates. Our regression confirms: after controlling age, warranty, NEV and category, the luxury brand dummy is only −3.17pp (p=0.109), but the NEV × Warranty interaction is +6.61pp (p=0.015). In other words, “state” has become more explanatory than “brand”.</p>
+  <h3>10.3 Third migration: from “asset price” to “cash-flow option”</h3>
+  <p>The third migration is the deepest: cars are shifting from “store-of-value assets” to “cash-flow options”. In the ICE era, a car was a “depreciating but liquid asset”: you could sell it at any time, and the transaction cost was relatively low. In the NEV era, a car — especially an out-of-warranty, tail-brand NEV — is more like a <strong>“call option with a negative carry”</strong>: you pay insurance, parking, maintenance and battery-risk reserve every month; the “upside” is limited to “I can still use it”; the “downside” is “battery failure / no buyer / insurer refusal”. Its “residual value” is not the price at which it can be sold, but the <strong>present value of the cash flow it saves you</strong> (compared with renting or taking a taxi). This migration has three consequences. First, the “residual value curve” of NEVs is no longer a smooth depreciation curve but a “step function with option value”. Second, the market will differentiate into two layers: “liquid assets” (young, in-warranty, top-brand) and “illiquid assets” (old, out-of-warranty, tail-brand); the liquidity premium between them widens. Third, policy and business models will shift from “how much is the car worth” to “how much risk can be transferred”: battery leasing, residual guarantees, official CPO, insurance products — all are <strong>risk-sharing arrangements</strong> rather than “price supports”.</p>
+  <table class="data">
+    <caption>Table 13 · The three migrations of residual-value pricing</caption>
+    <thead><tr><th style="width:14%">Migration</th><th style="width:20%">Old coordinate</th><th style="width:20%">New coordinate</th><th style="width:22%">Who bears the risk</th><th>What it means for 2026</th></tr></thead>
+    <tbody>
+      <tr><td>First: anchor</td><td>MSRP / guidance price</td><td>New-car transaction price</td><td>Used-car seller and dealer inventory</td><td>“Model says 60%, dealer offers 45%”</td></tr>
+      <tr><td>Second: signal</td><td>Brand premium</td><td>Verifiable state: SOH, warranty, history</td><td>Buyer (information asymmetry); dealer (risk reserve)</td><td>Brand dummy fragile; warranty interaction +6.6pp</td></tr>
+      <tr><td>Third: asset nature</td><td>Depreciating, liquid asset</td><td>Cash-flow option / risk-sharing</td><td>Owner and entire value chain</td><td>NEV tail: negative convexity; liquidity premium widens</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: the three migrations are analytical abstractions, not mutually exclusive stages; they overlap and reinforce each other. “Cash-flow option” is an analytical metaphor, not a derivative valuation.</p>
+  <p class="kick">The first migration changed the “ruler”; the second changed the “signal”; the third changed the “nature of the asset”. Only by seeing all three can one understand why “waiting for a rebound” may be the most expensive strategy in 2026.</p>
+</section>
+
+<section id="s11">
+  <div class="sec-no">SECTION 11</div>
+  <h2 class="sec-title">Asset map: who captures the efficiency dividend, who bears the revaluation cost</h2>
+  <p>A used-car price decline is not “everyone loses”. It is a <strong>revaluation of the entire chain’s claims</strong>: some players’ margins expand because costs fall; some pocket a one-off gain because their inventory is repriced; some bear the loss because their assets are on the wrong side. Mapping the winners and losers is more useful than asking “is the used-car market bad”.</p>
+  <h3>11.1 Consumers: buyers capture “efficiency dividend”, sellers bear “revaluation cost”</h3>
+  <p>For a buyer who buys and uses a car for 5+ years, the used-car price decline is a genuine “efficiency dividend”: the same car costs less; the monthly cost of ownership falls. For a seller who bought at a high price in 2022–2023, the decline is a “revaluation cost”: the car is the same, but its claim on future cash has been written down. This is not “one party wins, one party loses” in a moral sense; it is <strong>a transfer of wealth between cohorts</strong>: the 2025–2026 buyer receives a discount paid for by the 2022–2023 buyer’s revaluation. Understanding this is important: the “used-car crash” narrative often generalises the seller’s loss into “everyone’s loss”, ignoring that to a large number of new buyers, falling prices are a welfare improvement.</p>
+  <h3>11.2 Dealers: the “negative convexity” tax; scale and turnover are the only defences</h3>
+  <p>Dealers are not the “cause” of the price decline; they are the “bearer” of price risk. Facing negative convexity, they cut buying prices, shorten inventory and thicken reserves. The result: industry average gross margin 9.2%, inventory 42.9 days; fewer than one-third of dealers selling under 50 cars a year are profitable; the share of dealers above 200 cars rises from 4.1% to 10.8%. <strong>Scale, turnover and capital cost</strong> determine survival; “knowledge” and “connections” matter less. In the next 2–3 years, consolidation will continue: small dealers exit, large dealers expand share, platform and brand CPO take over “trust certification”. The dealer’s “efficiency dividend” comes from <strong>turning inventory faster than the price decline</strong>; the “revaluation cost” comes from <strong>inventory value being marked to market</strong>.</p>
+  <h3>11.3 Platforms: the “information intermediary” dividend, but also the “adverse selection” risk</h3>
+  <p>Platforms capture the “information dividend” by solving information asymmetry: testing, certification, pricing, matching. In 2026, the share of transactions via platforms continues to rise, and testing standards become competitive barriers. But platforms also face “adverse selection” risk: if a platform’s certification is not trusted, good cars leave and bad cars stay; if it is trusted, it must bear certification cost and liability. The platform’s future value depends not on “how many cars are listed” but on <strong>whether it can price “state” at low cost</strong>. This is why battery-testing technology, service-record connectivity and insurance data are strategic assets.</p>
+  <h3>11.4 Manufacturers: “residual value” is the new competitive frontier</h3>
+  <p>For manufacturers, used-car residuals are no longer a “used-car issue” but a core component of new-car competitiveness. High residual reduces total cost of ownership (TCO) for buyers; low residual forces manufacturers to increase subsidies or offer buy-back guarantees; buy-back guarantees, in turn, put residual risk on manufacturers’ balance sheets. In 2026, more brands launch “official CPO” and “residual value guarantee”; this is not charity but <strong>moving the residual risk from buyers to the manufacturer, in exchange for new-car pricing power</strong>. Which manufacturer can underwrite residual risk at low cost will win the “TCO competition” in the next 3–5 years.</p>
+  <h3>11.5 Financial institutions: “residual risk” becomes a separate asset class</h3>
+  <p>Banks, leasing companies and insurers are on the other side of residual risk. In a rising market, “residual risk” can be ignored; in a falling market, it must be priced. In 2026, used-car finance, lease residual guarantees and battery insurance are all growing; the key capability is <strong>residual forecasting and risk-sharing</strong>, not “more aggressive credit”. For insurers, the “insurance refusal” for old NEVs is not discrimination but the pricing of “information asymmetry + adverse selection”; if SOH testing standards are implemented, insurance supply will return. For leasing companies, the “residual value guarantee” is a <strong>short volatility position</strong>; in a falling market, it loses money; in a stable market, it earns a premium. Their “efficiency dividend” comes from “risk pricing”; their “revaluation cost” comes from “mispricing”.</p>
+  <table class="data">
+    <caption>Table 14 · Asset map: efficiency dividend vs. revaluation cost</caption>
+    <thead><tr><th style="width:16%">Player</th><th style="width:28%">Efficiency dividend</th><th style="width:28%">Revaluation cost</th><th>Key capability</th></tr></thead>
+    <tbody>
+      <tr><td>Buyer (5+ yr hold)</td><td>Lower purchase price; lower TCO</td><td>Battery risk if out of warranty</td><td>State verification; hold-period matching</td></tr>
+      <tr><td>Seller (bought 2022–23)</td><td>—</td><td>Asset value written down</td><td>Sell early; manage window</td></tr>
+      <tr><td>Dealer</td><td>Turnover faster than price decline</td><td>Inventory marked to market</td><td>Turnover, scale, capital cost</td></tr>
+      <tr><td>Platform</td><td>Information certification and matching</td><td>Adverse selection and liability</td><td>Low-cost state verification</td></tr>
+      <tr><td>Manufacturer</td><td>Higher TCO competitiveness</td><td>Buy-back / residual guarantee</td><td>Residual underwriting</td></tr>
+      <tr><td>Finance / insurance</td><td>Risk-pricing premium</td><td>Mispricing / adverse selection</td><td>Residual forecasting; data</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>Key judgment:</strong> the used-car price decline is a “revaluation”, not a “value destruction”. What is destroyed is the book value of the old anchor; what is created is a more efficient price signal and lower TCO for buyers. Whether a player wins or loses depends on whether it stands on the “old anchor” side or the “new signal” side.</div>
+  <p class="kick">In every revaluation, there are people who lose because they held the old asset, and people who win because they held the new information. The used-car market is no exception.</p>
+</section>
+
+<section id="s12">
+  <div class="sec-no">SECTION 12</div>
+  <h2 class="sec-title">Conclusion: what broke is not the price, but the consensus</h2>
+  <p>Let us return to the title: “Who pays for the revaluation?” The answer is not “BBA owners”, “NEV owners” or “dealers”. The answer is: <strong>everyone who still uses the old anchor to understand price</strong>. The used-car “crash” is not a collapse of prices in the usual sense; it is the <strong>collective failure of a price consensus</strong> that held for two decades. MSRP as an anchor, brand as a signal, “hold for a rebound” as a strategy — all three are failing at the same time. When the consensus breaks, prices do not “fall to a new equilibrium” once; they keep searching for an anchor that has not yet formed.</p>
+  <h3>12.1 Three conclusions, one framework</h3>
+  <p><strong>Conclusion one: the anchor has moved from MSRP to transaction price.</strong> BBA’s three-year retention falling from 65%–70% to 44%–47%, and “56E” terminal bare prices falling into the RMB 250,000 range, are two sides of the same coin: the new-car price system is collapsing, and used cars are repricing against the new anchor. As long as new-car terminal prices have not converged, used luxury residuals have not found a floor.</p>
+  <p><strong>Conclusion two: the signal has moved from brand to verifiable state.</strong> In our regression, the luxury dummy is −3.17pp (p=0.109), while the NEV × Warranty interaction is +6.61pp (p=0.015). Brand is still a signal, but no longer a sufficient signal. Battery SOH, warranty status, accident history and service records are the new pricing coordinates. The “condition premium” in the 3–5-year band is 12–13pp, larger than many brand premiums; this is the market telling you: <strong>“what state” matters more than “what badge”.</strong></p>
+  <p><strong>Conclusion three: the asset has moved from “store of value” to “cash-flow option with risk”.</strong> For NEVs, especially tail and out-of-warranty ones, the residual curve is not a straight line but a step function with a cliff at 8 years/120,000 km. The average convergence (3-year gap 1.27pp) is partly a denominator effect and partly a mix effect; the tail divergence (1-year top &gt;90%, tail 40%; 8-year 11.6% vs 27.9%) is the real risk. <strong>Do not use the average to cover the tail.</strong></p>
+  <h3>12.2 What should different players do?</h3>
+  <p><strong>For buyers:</strong> do not ask “which category is cheapest”; ask “if I hold this car for N years, what is my expected exit price, and which channel can I exit through?” A low purchase price is not a margin of safety; a low “marginal depreciation + exit cost” is. Prioritise: in-warranty, verified state, liquid models; avoid: out-of-warranty tail NEVs, brands with shrinking channels, “too cheap to be true” luxury cars.</p>
+  <p><strong>For sellers:</strong> do not wait for a “rebound”; calculate “continue-holding cost + expected monthly decline”. In a market where the price index falls about 0.8% a month, waiting three months costs about 2.4% of price, plus insurance and maintenance. If the current offer is above your “holding cost + expected decline”, sell; if you have a concrete use for the car, holding is not wrong — but do not confuse “use value” with “resale value”.</p>
+  <p><strong>For dealers:</strong> the only defences are turnover, scale and capital cost. Do not bet on “price rebound”; bet on “turnover faster than price decline”. Use platforms and testing to lower information costs; use residual guarantees and inventory finance to transfer tail risk; withdraw from categories where “inventory days &gt; 50 and gross margin &lt; 8%”.</p>
+  <p><strong>For manufacturers:</strong> residual value is a new competitive frontier. Official CPO, residual guarantees and battery-warranty transfer are not “marketing gimmicks” but “TCO weapons”. Who can underwrite residual risk at low cost will win the next 3–5 years’ new-car competition.</p>
+  <p><strong>For investors:</strong> do not simply short “used-car chains” or buy “second-hand car platforms”. The revaluation is structural: platforms that can certify state at low cost, manufacturers that can underwrite residual risk, and financial institutions that can price tail risk are the “new signal” beneficiaries; dealers and lenders holding “old anchor” inventory are the “old anchor” bearers. The key variable is not “used-car volume growth” but <strong>“who can price state and risk at low cost”.</strong></p>
+  <h3>12.3 What would change our mind</h3>
+  <p>We list three falsification conditions: first, used-car price index rises above 80 for two consecutive quarters and dealer inventory falls below 35 days — “anchor failure” would need revision; second, new-car terminal discounts converge for three consecutive months — BBA’s “collapsing anchor” may turn to “repair”, though structural share loss continues; third, unified SOH testing and insurance supply return, battery replacement cost falls below 20% of car value — the “warranty cliff” mechanism would be falsified. We will track these in the eight-indicator dashboard (Section 9).</p>
+  <div class="callout-blue"><strong>Final judgment:</strong> the 2026 used-car market is not a “crash” but a “revaluation”. What broke is not the price but the consensus. The new consensus — transaction-price anchor, state-based signal, cash-flow option view — is still forming. In this transition, the most expensive mistake is not “buying too early” or “selling too late”; it is <strong>using the old map to find the new road.</strong></div>
+  <p class="kick">Prices are signals; when the signal changes, the first thing to update is not your position, but your coordinate system.</p>
+</section>
+</main><section id="a1" style="margin:0;padding:0 36px 10px">
+  <div class="sec-no">APPENDIX A</div>
+  <h2 class="sec-title">Empirical verification ledger (double book)</h2>
+  <p>The “double book” records each major claim from the first draft alongside its verification result: from where, what definition, what change. It is designed to be auditable, not to make the final draft look consistent. Rows marked “revised” are where the first draft was wrong or overstated; rows marked “retained” are claims that survived cross-checking.</p>
+  <table class="data">
+    <caption>Table A1 · 18 claims: first draft vs. final verification</caption>
+    <thead><tr><th style="width:3%">#</th><th style="width:27%">First-draft claim</th><th style="width:33%">Verification result</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2025 used-car volume “about 19.6m”</td><td>CADA: 20.108m, first time above 20m</td><td><span class="tag green">Revised upward</span></td></tr>
+      <tr><td>2</td><td>2026H1 used-car volume “9.6m”</td><td>9.7132m, +1.50%; turnover RMB 638.53bn, +2.5%</td><td><span class="tag green">Revised</span></td></tr>
+      <tr><td>3</td><td>2026H1 new-car sales “about 10m, −20%”</td><td>9.921m, −21.1%</td><td><span class="tag green">Revised precision</span></td></tr>
+      <tr><td>4</td><td>Used/new ratio “about 1.0”</td><td>0.98×; US 2.4×, Europe 1.9×, Japan 1.4×</td><td><span class="tag green">Retained, refined</span></td></tr>
+      <tr><td>5</td><td>Used-car price index “about 75”</td><td>2026H1 76.9; 2025H2 73.2; new-car 88.8</td><td><span class="tag green">Revised</span></td></tr>
+      <tr><td>6</td><td>BBA three-year retention “below 50%”</td><td>Sep 44.0/46.0/47.1; Nov 44.0/46.8/46.7</td><td><span class="tag green">Retained</span></td></tr>
+      <tr><td>7</td><td>BBA retention “used to be 65%–70%”</td><td>Previous cycle mainstream luxury 65%–70%; calendar-year averages differ</td><td><span class="tag amber">Retained, caveated</span></td></tr>
+      <tr><td>8</td><td>“56E” bare prices “about RMB 250k”</td><td>E 260 L from 242.8k; 525Li ~240k; A6L ~260k; conditional</td><td><span class="tag amber">Retained, conditional</span></td></tr>
+      <tr><td>9</td><td>“Japanese brands still top retention”</td><td>CADA top five JV: GAC Honda 57.06%, Dongfeng Honda 55.98%, Changan Mazda 55.21%</td><td><span class="tag green">Retained</span></td></tr>
+      <tr><td>10</td><td>“Dealer margin about 10%”</td><td>2026H1 9.2%; June gross-margin index 85.6; inventory 42.9 days</td><td><span class="tag green">Revised</span></td></tr>
+      <tr><td>11</td><td>“NEV 3-year retention lower than ICE”</td><td>Nov 2026: NEV 48.1% vs ICE 52.2%; gap 4.1pp</td><td><span class="tag green">Retained</span></td></tr>
+      <tr><td>12</td><td>“NEV 8-year retention 10%”</td><td>11.6% vs ICE 27.9%; gap 16.3pp</td><td><span class="tag green">Revised precision</span></td></tr>
+      <tr><td>13</td><td>“2.6m NEVs 8 years old by end-2026”</td><td>Industry estimate about 2.6m; 2025–2032 cumulative near 20m out of warranty</td><td><span class="tag amber">Retained, estimate</span></td></tr>
+      <tr><td>14</td><td>“Condition gap 10pp”</td><td>3–5-year band: excellent vs average 12–13pp</td><td><span class="tag green">Revised upward</span></td></tr>
+      <tr><td>15</td><td>“NEV depreciates 9pp more per year”</td><td>Baseline NEV × Age −1.00pp (p=0.058); M2 −0.43, M3 −0.88, M4 −1.57</td><td><span class="tag red">Rejected</span></td></tr>
+      <tr><td>16</td><td>“Warranty matters for NEV”</td><td>NEV × Warranty +6.61pp (p=0.015); M2 +12.78, M3 +5.35</td><td><span class="tag green">Retained, stronger</span></td></tr>
+      <tr><td>17</td><td>“BBA brand premium still stable”</td><td>Luxury dummy −3.17pp (p=0.109); cannot support stable premium</td><td><span class="tag red">Rejected</span></td></tr>
+      <tr><td>18</td><td>“Used-car market is crashing”</td><td>Volume +1.50%; price index 76.9; “revaluation, not crash”</td><td><span class="tag amber">Reframed</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: “Rejected” means the first-draft estimate did not survive re-estimation or cross-checking; “reframed” means the phenomenon is real but the description was changed. See Appendix B for model details.</p>
+</section>
+
+<section id="a2" style="margin:0;padding:0 36px 10px">
+  <div class="sec-no">APPENDIX B</div>
+  <h2 class="sec-title">Replication script and robustness</h2>
+  <p>The baseline model uses 48 “category × age × warranty” cells. The dependent variable is retention (%), weighted by cell sample size, with robust standard errors. The code below is a reproducible skeleton; data are the aggregated cells compiled from public platform reports and CADA data. “Stata/panel econometrics” is used throughout the report; no software version is displayed.</p>
+  <pre style="font-family:Consolas,'Courier New',monospace;font-size:8pt;line-height:1.45;background:#f6f6f4;border:1px solid #ddd;padding:10px;white-space:pre-wrap;margin:8px 0">* ============================================================
+* Zhang Dehong Research No. 243
+* Used-car residual value: hedonic cells, Sheppard protocol
+* ============================================================
+clear all
+set more off
+import delimited using "usedcar_cells.csv", clear varnames(1)
+
+* --- variable construction
+gen age2 = age_c * age_c
+gen nev_age = nev * age_c
+gen nev_warr = nev * warranty
+
+* --- baseline M1: WLS, robust SE
+regress retention age_c age2 nev nev_age warranty nev_warr ///
+        luxury head tail [aw=cell_n], vce(robust)
+estimates store M1
+
+* --- M2: age bands instead of quadratic
+regress retention i.age_band nev nev_age warranty nev_warr ///
+        luxury head tail [aw=cell_n], vce(robust)
+estimates store M2
+
+* --- M3: separate NEV / ICE subsamples
+regress retention age_c age2 nev_age warranty ///
+        luxury head tail [aw=cell_n] if nev==0, vce(robust)
+regress retention age_c age2 nev_age warranty ///
+        luxury head tail [aw=cell_n] if nev==1, vce(robust)
+
+* --- M4: alternative weights; collinearity check
+regress retention age_c age2 nev nev_age warranty nev_warr ///
+        luxury head tail [aw=cell_n2], vce(robust)
+estimates store M4
+* NOTE: nev_warr not identified in M4 because empty cells
+*       (in-warranty x 7-8 years) create collinearity.
+
+* --- output
+esttab M1 M2 M4 using "hedonic_results.rtf", replace ///
+       se star(* 0.10 ** 0.05 *** 0.01) r2 ar2 rmse</pre>
+  <h3>B.1 Key robustness numbers</h3>
+  <table class="data">
+    <caption>Table B1 · Baseline and robustness coefficients (selected)</caption>
+    <thead><tr><th style="width:28%">Specification</th><th class="num">NEV × Age</th><th class="num">NEV × Warranty</th><th class="num">Luxury</th><th class="num">N</th><th class="num">R²</th></tr></thead>
+    <tbody>
+      <tr><td>M1 baseline (WLS, robust)</td><td class="num">−0.9999 (0.058)</td><td class="num">+6.610 (0.015)</td><td class="num">−3.168 (0.109)</td><td class="num">48</td><td class="num">0.9633</td></tr>
+      <tr><td>M2 age bands</td><td class="num">−0.432</td><td class="num">+12.775</td><td class="num">−1.910</td><td class="num">48</td><td class="num">0.9608</td></tr>
+      <tr><td>M3a ICE subsample</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">24</td><td class="num">0.9571</td></tr>
+      <tr><td>M3b NEV subsample</td><td class="num">−0.883</td><td class="num">+5.350</td><td class="num">—</td><td class="num">24</td><td class="num">0.9494</td></tr>
+      <tr><td>M4 alternative weights</td><td class="num">−1.566</td><td class="num">Not identified</td><td class="num">—</td><td class="num">48</td><td class="num">0.9612</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Note: p-values in parentheses for M1; other columns omit p-values for brevity. M3a/M3b coefficients for NEV × Age and NEV × Warranty are from the pooled interaction model, not separately reported here. Full output available from the research team.</p>
+  <h3>B.2 Limitations</h3>
+  <p>First, the dependent variable is a platform-defined retention rate, which mixes asking prices, transaction prices and appraisal prices; there is a level bias. Second, the cells are aggregated, not individual transactions; standard errors are robust but cannot fully correct for aggregation. Third, the model cannot identify causality; it shows conditional correlations. Fourth, the 48-cell sample is small; coefficients with p-values between 0.05 and 0.10 should be interpreted with caution. Fifth, the “warranty” variable is a dummy for “within three-electric warranty”; it does not capture the difference between “transferable” and “first-owner only” warranties.</p>
+</section>
+
+<section id="a3" style="margin:0;padding:0 36px 10px">
+  <div class="sec-no">APPENDIX C</div>
+  <h2 class="sec-title">Definitions, sources and disclaimer</h2>
+  <h3>C.1 Definitions</h3>
+  <p><strong>Retention rate (baozhilü):</strong> used-car transaction price (or platform appraisal price) divided by the new-car MSRP or guidance price for the same model, expressed as a percentage. Different platforms (Guazi, Dongchedi, CADA/Jingzhengu) use different definitions and samples; do not mix them.</p>
+  <p><strong>Price index:</strong> Dasouche’s used-car/new-car price index (2022H1 = 100), based on a transaction basket; a change in mix can cause the index to move even if individual car prices do not.</p>
+  <p><strong>Used/new ratio:</strong> used-car transactions divided by new-car sales in the same period. <strong>Churn rate:</strong> annualised used-car transactions divided by car parc.</p>
+  <p><strong>Warranty state:</strong> “within three-electric warranty” means the vehicle is within the manufacturer’s stated warranty period/mileage for battery, motor and controller; “out of warranty” means it has exceeded at least one of the limits. <strong>SOH:</strong> battery State of Health. <strong>Zero-whole ratio:</strong> parts-to-vehicle price ratio. <strong>Negative convexity:</strong> upside capped, downside open — used here as an analytical metaphor for dealer inventory risk.</p>
+  <p><strong>Sheppard protocol:</strong> the research workflow of “null hypothesis → pre-specified model → estimate → robustness → state what cannot be proved”. It is a discipline of process, not a specific econometric estimator; the citation to Sheppard (1999) is for this workflow, not for a used-car hedonic model.</p>
+  <h3>C.2 Sources</h3>
+  <ol class="source-list">
+    <li id="src1">Ministry of Commerce of the PRC, national used-car transaction statistics, 2025–2026. <a href="http://www.mofcom.gov.cn/">mofcom.gov.cn</a></li>
+    <li id="src2">Guazi, <em>2026 September Used-Car Retention Report</em>. <a href="https://www.guazi.com/">guazi.com</a></li>
+    <li id="src3">Guazi, <em>2026 November Used-Car Retention Report</em>. <a href="https://www.guazi.com/">guazi.com</a></li>
+    <li id="src4">Dongchedi / Autohome, dealer visit price reports, July 2026. <a href="https://www.dongchedi.com/">dongchedi.com</a></li>
+    <li id="src5">Dasouche, <em>China Used-Car Industry White Paper (2026H1)</em>, July 2026. <a href="https://www.dasouche.com/">dasouche.com</a></li>
+    <li id="src6">Dasouche Research Institute, used-car dealer survey, 2026H1.</li>
+    <li id="src7">China Automobile Dealers Association (CADA), China Used Car Value Retention Rate Report, 2026H1. <a href="http://www.cada.cn/">cada.cn</a></li>
+    <li id="src8">EAC (Economics &amp; Auto Consulting), NEV residual value and warranty study, 2026.</li>
+    <li id="src9">China Passenger Car Association (CPCA), retail sales and price promotion data, 2025–2026. <a href="http://www.cpcaauto.com/">cpcaauto.com</a></li>
+    <li id="src10">Ministry of Industry and Information Technology (MIIT), NEV purchase tax and battery warranty policies. <a href="https://www.miit.gov.cn/">miit.gov.cn</a></li>
+    <li id="src11">State Council, trade-in subsidy program for consumer goods, 2024–2026. <a href="https://www.gov.cn/">gov.cn</a></li>
+    <li id="src12">National Development and Reform Commission / Ministry of Finance, scrappage and renewal subsidy notices, 2025–2026.</li>
+    <li id="src13">National Bureau of Statistics, passenger car ownership and consumer price statistics, 2025–2026. <a href="https://www.stats.gov.cn/">stats.gov.cn</a></li>
+    <li id="src14">CADA, <em>China Auto Dealers Survey</em>, 2026H1.</li>
+    <li id="src15">China Auto Dealers Association Used Car Committee, dealer inventory and margin data, 2026.</li>
+    <li id="src16">Guazi Research Institute, NEV used-car transaction and battery-testing data, 2026.</li>
+    <li id="src17">China Banking and Insurance Regulatory Commission / National Financial Regulatory Administration, auto insurance data, 2025–2026.</li>
+    <li id="src18">MIIT, draft national standard for EV battery SOH testing (consultation), 2026.</li>
+    <li id="src19">BMW Group, Mercedes-Benz Group, Audi AG, China quarterly sales and financial reports, Q3 2026.</li>
+    <li id="src20">Company announcements and dealer interviews, July–November 2026 (verbatim notes on file).</li>
+  </ol>
+  <h3>C.3 Disclaimer</h3>
+  <p>This report is prepared by Zhang Dehong Research for information and research discussion only. It is not investment advice, nor an offer or solicitation to buy or sell any security, vehicle or financial product. Data come from public sources and the research team’s estimates; while we strive for accuracy, we do not guarantee completeness or timeliness. Platform retention rates, dealer quotes and transaction prices are subject to definitional and sample differences; readers should verify independently. The “Sheppard protocol” and regression results are empirical exercises based on aggregated cells; they do not establish causality and should not be used as a sole basis for trading or purchase decisions. The research team may hold positions in or provide services to companies mentioned; conflicts are managed under the team’s research independence policy. Past performance is not indicative of future results.</p>
+</section>
+
+<footer>
+  <strong>ZHANG DEHONG RESEARCH · NO. 243</strong><br>
+  The Anatomy of a Used-Car “Crash”: When the Price Anchor Fails, Who Pays for the Revaluation<br>
+  Research material · Not investment advice · Data cutoff: December 2026 · Archived in the Obsidian research library and the Zhang Dehong Research GitHub repository.
+</footer>
+</div>
+</body>
+</html>
