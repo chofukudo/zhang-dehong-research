@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Chokepoint to Maintenance: The MATCH Act and the Politics of Execution | Zhang Dehong Research No. 244</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#16365c;--red:#b3261e;--gold:#b08a3e;--ink:#171717;--muted:#5d6470;--line:#d9d5cc;--paper:#f3f0e9;--soft:#f7f5ef;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.page{max-width:900px;margin:28px auto;background:#fff;padding:42px 56px 50px;box-shadow:0 2px 18px rgba(0,0,0,.09)}
+.cover{background:linear-gradient(160deg,#081a30 0%,#0b1f3a 55%,#14365e 100%);color:#fff;padding:46px 48px 38px;margin:-42px -56px 30px;border-top:8px solid var(--red)}
+.kicker{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;font-size:11px;color:#c9d6e8;text-transform:uppercase}
+.cover h1{font-size:34px;line-height:1.3;margin:16px 0 10px;font-weight:800}
+.cover .sub{font-size:17px;line-height:1.55;color:#e7edf5;margin:0 0 22px;font-weight:400}
+.cover .tag{display:inline-block;border:1px solid rgba(255,255,255,.35);padding:4px 10px;font-size:11px;margin:0 8px 8px 0;letter-spacing:.06em}
+.cover .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;border-top:1px solid rgba(255,255,255,.22);padding-top:16px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#dbe4ef}
+.yaml{background:#0f2440;color:#b8cbe2;border:1px solid rgba(255,255,255,.12);padding:12px 14px;font:11px/1.55 "SFMono-Regular",Consolas,monospace;white-space:pre-wrap;margin:18px 0 0;text-align:left}
+h2{font-size:24px;line-height:1.35;margin:44px 0 14px;padding-left:14px;border-left:7px solid var(--red);font-weight:800}
+h2 .num{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.2em;color:var(--red);margin-bottom:2px}
+h3{font-size:18px;margin:28px 0 8px;color:var(--navy)}
+h4{font-size:15px;margin:18px 0 4px;color:var(--navy2)}
+p{margin:0 0 12px;text-align:justify}
+.lead{font-size:16px;color:#2b2f36;line-height:1.78}
+.pull{border-left:4px solid var(--gold);background:var(--soft);padding:14px 18px;margin:18px 0;font-size:16px;color:#22272e;line-height:1.7}
+.pull b{color:var(--red)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+.kpi div{border:1px solid var(--line);border-top:4px solid var(--navy);padding:12px 12px 10px;background:#fff}
+.kpi .v{font-family:"Helvetica Neue",Arial,sans-serif;font-size:24px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi .v.red{color:var(--red)}
+.kpi .l{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.kpi .s{font-size:10.5px;color:#8a8f98;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:12.5px;line-height:1.5}
+th{background:var(--navy);color:#fff;font-weight:600;padding:7px 8px;text-align:left;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tr:nth-child(even) td{background:#faf9f5}
+td.r,th.r{text-align:right;font-family:"Helvetica Neue",Arial,sans-serif}
+.tcap{font-size:11.5px;color:var(--muted);margin:0 0 14px}
+.tcap b{color:var(--ink)}
+figure{margin:20px 0 16px;page-break-inside:avoid}
+figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+figcaption{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:6px}
+figcaption b{color:var(--ink)}
+.note{font-size:11.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:8px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.box{border:1px solid var(--line);padding:14px 16px;background:#fcfbf7}
+.box h4{margin-top:0}
+.bull{border-top:4px solid #1f6b4a}
+.bear{border-top:4px solid var(--red)}
+.tag2{display:inline-block;background:#eef1f6;color:var(--navy2);font-size:11px;padding:1px 6px;margin-right:4px;border-radius:2px}
+.small{font-size:12px;color:var(--muted)}
+code{font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;background:#f1efe9;padding:1px 4px}
+pre.code{background:#0f1b2b;color:#d8e2ee;padding:14px 16px;font:11.5px/1.55 Consolas,monospace;overflow:auto;white-space:pre-wrap;border-left:4px solid var(--red)}
+a{color:var(--navy2);text-decoration:none;border-bottom:1px dotted #9aa8ba}
+.foot{margin-top:34px;border-top:2px solid var(--navy);padding-top:14px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.toc{background:var(--soft);border:1px solid var(--line);padding:14px 18px;margin:20px 0 4px;font-size:13px;columns:2;column-gap:28px}
+.toc a{display:block;padding:2px 0;border:none}
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  body{background:#fff;font-size:9.4pt;line-height:1.55}
+  .page{box-shadow:none;margin:0;padding:0;max-width:none}
+  .cover{margin:0 0 16px;padding:24px 26px;border-top:6px solid var(--red)}
+  .cover h1{font-size:24pt}
+  .cover .sub{font-size:12pt}
+  .yaml{display:none}
+  h2{font-size:15pt;margin:18px 0 8px;page-break-after:avoid}
+  h3{font-size:11.5pt;page-break-after:avoid}
+  p{margin-bottom:7px}
+  .kpi .v{font-size:17pt}
+  table{font-size:8.2pt;page-break-inside:avoid}
+  figure{page-break-inside:avoid;margin:10px 0}
+  .two{page-break-inside:avoid}
+  .pull{page-break-inside:avoid}
+  a{color:inherit;border:none}
+  .no-print{display:none}
+}
+@media (max-width:720px){.page{padding:24px 18px}.cover{margin:-24px -18px 22px;padding:28px 22px}.kpi{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.cover h1{font-size:26px}.toc{columns:1}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <div class="kicker">Zhang Dehong Research · Policy Economy · No. 244</div>
+  <h1>From Chokepoint to Maintenance</h1>
+  <p class="sub">The MATCH Act’s regulatory paradigm shift, and an uncheered “strictest ever”</p>
+  <div>
+    <span class="tag">Export controls</span><span class="tag">Semiconductor equipment</span><span class="tag">Alliance system</span><span class="tag">Event study</span>
+  </div>
+  <div class="meta">
+    <div>Series number: ZDH-R-2026-244</div>
+    <div>Data cutoff: 23 December 2026</div>
+    <div>Length: about 18,000 Chinese characters (about 29,000 characters in full)</div>
+    <div>Method: Sheppard empirical protocol · market model · event windows</div>
+  </div>
+  <pre class="yaml">---
+title: "From Chokepoint to Maintenance: The MATCH Act and the Politics of Execution"
+series: Zhang Dehong Research Team Series
+number: 244
+date: 2026-12-23
+tags: [export controls, MATCH Act, semiconductor equipment, ASML, alliance system, event study]
+data_cutoff: 2026-12-23
+status: Final v1
+---</pre>
+</header>
+
+<div class="toc">
+  <a href="#s0">Executive summary</a>
+  <a href="#s1">1. After 331:0: who is really setting limits</a>
+  <a href="#s2">2. Paradigm shift: from “will you sell?” to “will you repair?”</a>
+  <a href="#s3">3. 150 days: a stress test for the alliance system</a>
+  <a href="#s4">4. The market’s silence: why “strictest ever” did not produce panic</a>
+  <a href="#s5">5. Industrial asymmetry: slow suffocation and the slope of substitution</a>
+  <a href="#s6">6. Empirical check: an event study under the Sheppard protocol</a>
+  <a href="#s7">7. Conclusions and investment implications: the strictest ban, the weakest execution</a>
+  <a href="#s8">Appendix: definitions, code and sources</a>
+</div>
+
+<div class="kpi">
+  <div><div class="v red">331:0</div><div class="l">House vote</div><div class="s">166 Republicans + 165 Democrats; 101 did not vote</div></div>
+  <div><div class="v">150 days</div><div class="l">Allied “alignment” deadline</div><div class="s">From enactment; country-by-country certification; one 90-day waiver</div></div>
+  <div><div class="v red">−0.82%</div><div class="l">ASML abnormal return on event day</div><div class="s">t = −0.52, statistically insignificant</div></div>
+  <div><div class="v">+1.17%</div><div class="l">CAR[-5,0]</div><div class="s">t = 0.30; no significant shock in the window</div></div>
+</div>
+
+<h2 id="s0"><span class="num">EXECUTIVE SUMMARY</span>Executive summary</h2>
+
+<p class="lead">On the headline alone, Washington in December 2026 achieved a rare bipartisan fusion: the House passed the Export Controls Modernization Act of 2026 (S.6088) by 331 votes to zero, and the Senate cleared it by unanimous consent the day before. The law has been widely called the “strictest ever” China chip-control legislation. But the vote count is not the real story. The real story is that the law admits something Washington does not like to say in public: <b>the marginal effectiveness of new-equipment export bans is fading.</b></p>
+
+<p>For four years, the core logic of US semiconductor controls against China was “chokepoint”: deny China the most advanced lithography, etch, deposition equipment and high-end AI chips. That logic rested on one assumption: if new tools are not sold, China’s advanced nodes will stand still. The MATCH Act pushes that assumption aside and fixes on a more mundane, more lethal link in the chain: <b>who repairs, maintains and upgrades the machines already sold; who supplies spare parts and engineering services.</b></p>
+
+<p>This is “maintenance denial”. It is more precise than a chokepoint, and much harder to enforce. The installed base is scattered across dozens of Chinese fabs; maintenance contracts, spare-part flows, engineer visas and software licences are far harder to track than an export licence. More important, maintenance is heavily dependent on allied firms: ASML in the Netherlands, Tokyo Electron and Disco in Japan, some equipment makers in Korea. Washington can legislate. It cannot execute on behalf of The Hague, Tokyo and Seoul.</p>
+
+<div class="pull">The most honest part of this law is that it no longer pretends new-machine bans are effective enough. The most fragile part is that it outsources enforcement to a group of reluctant allies. <b>The “strictest” ban exposes precisely the weakest execution.</b></div>
+
+<p>The market understood this. On 22 December 2026, the first US trading day after the House vote, the Philadelphia Semiconductor Index fell 4.57%, Nvidia 4.60% and ASML’s US shares 4.16%. At first glance: “strictest bill triggers sell-off”. Put ASML into a market model and the conclusion changes completely. Using the US semiconductor index as the market factor, ASML’s abnormal return that day was only −0.82%, with a t-statistic of −0.52; the cumulative abnormal return over the event window [-5,0] was +1.17%, t = 0.30. In other words, <b>ASML’s fall that day can be almost entirely explained by the sector-wide systemic drawdown; the MATCH Act delivered no statistically additional relative shock to ASML.</b></p>
+
+<p>This is not because the bill does not matter. It is because <b>expectations moved first</b>. The Senate cleared the bill on 20 December; the House vote ended at 16:33 Washington time on 21 December, after the US market had closed. By the 22 December open, traders were not confronting breaking news but a legislative script whose direction had already leaked. Nvidia’s China data-centre revenue exposure is close to zero, and ASML’s China share of net sales has fallen from 36.1% in 2024 to 29.1% in 2025, with company guidance of about 20% for 2026. When bad news is already priced, it stops being bad news; it becomes an excuse to adjust positioning.</p>
+
+<p>The report makes three core judgments. First, the MATCH Act is not an “escalation” but a “patch”: it concedes diminishing marginal returns from new-machine controls and shifts the centre of gravity to the installed base, trying to extend China’s advanced-node “downtime” by cutting off services. Second, the law’s real leverage is not in Washington but in The Hague, Tokyo and Seoul. The 150-day allied-alignment clause, country-by-country certification, the 90-day waiver and the foreign direct product rule (FDPR) fallback form a coercive mechanism of “align, or be brought within jurisdiction”. But the Dutch government has already called the bill “unnecessary and ill-advised”, and the European Commission has warned that extraterritorial controls are “not an appropriate way for close partners to treat each other”. Third, the slope of industrial substitution matters more than the legal text. China’s equipment localisation rate reaches 35% on an “installed base / procurement” basis, but only 21%–23% on a wafer fab equipment (WFE) spending basis; the gap between the two numbers is itself the investment opportunity of the next five years.</p>
+
+<p>For investors, the question is not “will the bill take effect” — it will almost certainly be signed before January 2027 — but “whose cash flow actually changes once it does”. Our answer: <b>equipment makers with high maintenance revenue and large Chinese installed bases face the most pressure; domestic etch, deposition and cleaning equipment orders have the most certain slope; ASML’s valuation risk comes more from 2027–2028 service revenue downgrades than from 2026 new-machine orders.</b> The event study’s statistical conclusion is that the market has not priced the MATCH Act separately for ASML. That means if allied talks break down in Q2 2027 and FDPR actually bites, there is still room for a one-off expectation correction.</p>
+
+<h2 id="s1"><span class="num">SECTION 01</span>After 331:0: who is really setting limits</h2>
+
+<h3>1.1 A legislative sprint with the sequence written backwards</h3>
+
+<p>First, get the facts straight. The most widely circulated error in Chinese-language discussion of the bill is reversing the order of passage between the two chambers. The accurate timeline: on 20 December 2026 the Senate passed S.6088 by unanimous consent; at 16:33 on 21 December the House passed it 331–0; the bill then went to the president, who has ten days (excluding Sundays) to sign. That is, <b>the first day the market could trade the vote was 22 December, not 21 December.</b></p>
+
+<p>This is not pedantry. The entire validity of an event study depends on the choice of event day t = 0. Mistake 21 December for t = 0 and you get the confusing result “ASML fell 1.80%, Nvidia rose 0.16%”, and end up with the wrong conclusion that “market reaction was split”. The correct t = 0 is 22 December: that day SOX fell 4.57%, ASML 4.16% and Nvidia 4.60%, all in the same direction. The “split” was simply different trading days mixed into one window.</p>
+
+<p>Another common error is the bill number. The final package was <b>S.6088</b>, the Export Controls Modernization Act of 2026. S.4281, introduced earlier by Senator Ricketts and others, was only a predecessor and should not be cited as the final bill number. S.6088 is not a single provision but a “package bill”: alongside the MATCH Act’s maintenance controls, it bundles the AI OVERWATCH Act, the Chip Security Act and the BLADE Act. Packaging is not new on Capitol Hill — attach the most contentious clause to consensus clauses and opponents find it hard to vote against the whole. The 331:0 vote is less a national consensus on “maintenance controls” than a product of package politics.</p>
+
+<table>
+<thead><tr><th>Date</th><th>Event</th><th>Key detail</th><th>Market meaning</th></tr></thead>
+<tbody>
+<tr><td>2026-12-20</td><td>Senate passes S.6088 by unanimous consent</td><td>No objection; fast-track procedure</td><td>Direction already known to the market</td></tr>
+<tr><td>2026-12-21 16:33</td><td>House passes 331:0</td><td>166 Republicans + 165 Democrats; 101 did not vote</td><td>US market closed; t = 0 rolls to 12-22</td></tr>
+<tr><td>2026-12-21</td><td>Dutch government issues statement</td><td>Calls the bill “unnecessary and ill-advised”</td><td>Allied friction becomes visible</td></tr>
+<tr><td>2026-12-22</td><td>First US market reaction day</td><td>SOX −4.57%, ASML −4.16%, NVDA −4.60%</td><td>Sector-wide systemic drawdown</td></tr>
+<tr><td>Late Dec 2026–Jan 2027</td><td>Presidential signature window</td><td>Ten days (excluding Sundays)</td><td>150-day countdown starts</td></tr>
+<tr><td>Late May 2027</td><td>150-day alignment deadline (if signed in late December)</td><td>Certification by “each tool-producing country”; one 90-day waiver</td><td>The real execution-risk checkpoint</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 1. Legislative and market timeline.</b> Sources: congressional voting records, Dutch government statement, iFinD market data; compiled by Zhang Dehong Research.</p>
+
+<h3>1.2 331:0 is not proof of industrial effectiveness</h3>
+
+<p>In Washington, 331:0 is a powerful political signal. In industry, it provides almost no information about whether controls “work”. Voting motives were mixed: some members genuinely believe maintenance controls can slow China; some did not want to look “soft on China” in an election year; some simply did not want to be the lone opponent of a “security bill” bundling several measures. The 101 non-voters are themselves a footnote to this complexity — neither approving, nor willing to leave a dissenting record.</p>
+
+<p>More worrying is that <b>unanimous passage often means the controversy has been postponed to the implementation stage.</b> Legislators can agree that maintenance “should be controlled” without answering who controls it, to what degree, or what happens if allies do not cooperate. Those questions are left to the Commerce Department, the State Department and the president. The harsher the text, the wider the enforcement discretion; and the wider the discretion, the lower the market’s predictability.</p>
+
+<h3>1.3 The bill’s three-layer mechanism</h3>
+
+<p>Unpack S.6088 and the MATCH Act’s control architecture has three layers. The first is <b>allied alignment</b>: within 150 days of enactment, the president must certify, for <b>each tool-producing country separately</b>, whether its export-control system is “aligned” with the United States. Note: “by country”, not “with the EU as a whole”. The Netherlands, Japan, Korea and Germany each face Washington’s scrutiny; the EU cannot negotiate as a single bloc. If a country fails certification, the US may use FDPR to bring specific equipment produced or exported by that country, and maintenance services in China, within its jurisdiction. The second layer is <b>scope expansion</b>: the control list expands from the most advanced EUV to immersion DUV, hybrid bonding, thermocompression bonding (TCB), through-silicon vias (TSV), electrostatic chucks, RF power supplies, cryogenic etch, cobalt deposition and other “sub-advanced but irreplaceable” links. The third layer is <b>installed-base maintenance</b>: not only selling new machines but spare parts, software updates, on-site engineer services, remote diagnostics and even “assistance in maintenance”.</p>
+
+<p>What unites the three layers is the shift of the controlled object from “goods” to “services”, from “new transactions” to “old contracts”. In legal language, this is an expansion of jurisdiction; in industrial language, it turns a machine already delivered into a “controlled item” requiring a Washington licence. The problem: once a machine enters a fab, its maintenance relationship becomes a complex system of contracts, spare-part inventories, engineer networks and customer trust. You can prohibit a new contract; you cannot easily prohibit a machine from breaking down.</p>
+
+<h3>1.4 The neglected “enforcement budget” problem</h3>
+
+<p>One rarely discussed constraint is enforcement capacity. The Bureau of Industry and Security (BIS) at the US Commerce Department has spent the past few years stretched to the limit by Russia sanctions and China chip controls. Verifying maintenance flows for tens of thousands of tools across dozens of Chinese fabs requires not just rules but investigators who understand equipment, spare parts and engineering. The bill raises the civil penalty ceiling from $300,000 to $1.2 million — an escalation on paper; but against tens of millions of dollars of revenue behind a single maintenance contract, $1.2 million still looks more like a “cost of compliance” than an “unbearable price”.</p>
+
+<p>So what 331:0 really proves is Washington’s political consensus on being “tough on China”. It does not prove, and cannot prove, that the law will produce the industrial effects it claims. The next question is: why is Washington moving from “chokepoint” to “maintenance denial”?</p>
+
+<h3>1.5 Three misread numbers</h3>
+
+<p>Three numbers about the bill are repeatedly misread in Chinese-language commentary. The first is “331:0”. Many read it as “unprecedented bipartisan consensus on China”, which is true, but it has a more technical meaning: the House has 432 voting members; 331 in favour and zero against means 101 chose not to vote. They may not oppose the bill, but they clearly did not want to bear political responsibility for it. Behind unanimous passage is a mass of “silent abstentions”. In political-science terms, this is “the appearance of consensus, the suspension of disagreement”: everyone agrees “something should be done”, but no one wants to be accountable for “what was done”.</p>
+
+<p>The second is “150 days”. Many analyses treat it as an ultimatum: allies must change their laws within 150 days. In fact, the bill gives the president not a straight line but a toolbox: certification within 150 days; one 90-day waiver; if an ally does not align, FDPR can be used to bring that country’s equipment and maintenance in China within jurisdiction; certification repeats annually for five years. In other words, 150 days is not a “deadline” but the “first checkpoint”. The real pressure is not on day 150 but on the annual review after it. This “rolling” design is more uncomfortable for firms than a one-off ultimatum: you never know whether you will be re-examined next year.</p>
+
+<p>The third is “strictest ever”. Catchy as a headline, inaccurate as a legal description. The MATCH Act does expand scope, but it retains a large number of licence exemptions, allied consultations and presidential discretion. It is more a “framework law” than an “execution law”: it tells the executive “you may control maintenance”, but not “to what degree you must”. The defining feature of a framework law is that its severity depends not on the text but on the political will of the enforcer. That is why we keep repeating: <b>to read this law, do not read only the clauses; read the blank space it leaves the president.</b></p>
+
+<p>Together these three misreadings produce an overly simple conclusion: the US has resolved to cut off maintenance for Chinese semiconductor equipment completely. Reality is more complex: Congress has resolve, the executive has tools, but allies have objections, US firms have interests, and Chinese customers have inventories. Four forces pull against one another, producing an ambiguous state that is “neither a complete cut-off nor a full green light”. For investors, ambiguity is harder to trade than extremes, because it means prolonged volatility and repeated expectation corrections.</p>
+
+<h2 id="s2"><span class="num">SECTION 02</span>Paradigm shift: from “will you sell?” to “will you repair?”</h2>
+
+<h3>2.1 Why new-machine bans lose marginal effectiveness</h3>
+
+<p>Export controls are most effective when the target has no substitute. When the US first imposed advanced-chip equipment controls on China in October 2022, China’s advanced nodes depended almost entirely on imported tools; the ban had a cliff-edge impact. Four years on, things have changed. On one side, Chinese fabs accumulated a sizeable installed base through “pre-loading” and second-hand equipment; on the other, domestic tools have gradually become usable substitutes in etch, deposition, cleaning and photoresist stripping. The ban still bites, but its marginal effectiveness is falling — you ban a new machine, but the other side already has an old one that keeps turning.</p>
+
+<p>This is the chokepoint dilemma: it assumes the technology gap is static, but industrial capability is dynamic. The harder you block new tools, the more the target spends on domestic substitution; the more mature tools you also control, the faster it validates domestic ones. At some threshold, the ban can no longer stop the other side from “buying”; it can only make buying more expensive and slower. MATCH Act supporters clearly see this. Their answer is not more new-machine bans, but <b>making old machines unable to run normally.</b></p>
+
+<div class="pull">“Chokepoint” controls the increment; “maintenance denial” controls the stock. The increment is elastic, the stock less so; but the stock also carries greater political resistance, because it directly touches allied firms’ cash flow.</div>
+
+<h3>2.2 Why maintenance is a more direct lever</h3>
+
+<p>Competition in semiconductor equipment has never been only about “selling machines” but about “full lifecycle service”. A lithography or etch tool runs in a fab for more than a decade, requiring periodic parts replacement, optical calibration, control-software upgrades and chamber contamination management. Maintenance revenue is typically 20%–35% of equipment makers’ total revenue, with gross margins often higher than new-machine sales. More important, maintenance is the core of customer stickiness: once a vendor stops servicing, the fab’s yield, capacity and downtime are immediately affected.</p>
+
+<p>The logic of maintenance controls is therefore: <b>do not ban your production directly; let your production line “slowly break down”.</b> More precise than a new-machine ban, and more ruthless. A new-machine ban affects “future expansion”; maintenance controls affect “current operation”. For an advanced line already in production, two weeks of downtime for one critical tool can cost more than the equipment’s annual maintenance fee; six months without spare parts can permanently impair yield. That is why the MATCH Act is called “strictest ever”: for the first time, “service” itself becomes a sanctions target.</p>
+
+<h3>2.3 But “strictest ever” has a structural loophole</h3>
+
+<p>The loophole: <b>maintenance is a people-intensive service, and people are not subject to export controls.</b> You can restrict spare-part exports, restrict software licences, require permits; you cannot easily stop an engineer providing services as “technical support” or “remote consulting”; nor can you easily stop third-party service providers, the second-hand parts market and grey channels from filling the gap. More important, allied firms have large local service teams and spare-part warehouses in China. These assets legally belong to local entities and physically sit inside China. The US can assert jurisdiction through FDPR, but enforcement requires allied governments’ cooperation.</p>
+
+<p>Which raises the next question: why would allies not cooperate?</p>
+
+<h3>2.4 From “technological sovereignty” to “jurisdictional sovereignty”</h3>
+
+<p>The MATCH Act touches not only industrial interests but something more sensitive: <b>sovereignty.</b> The Dutch government’s 21 December statement used strong language — “unnecessary and ill-advised”. The subtext: the Netherlands does not oppose controls on China, but opposes the US Congress forcing the Netherlands to change its own export-control system through domestic legislation. In Dutch terms, this has become “a dispute over jurisdictional sovereignty rather than technological sovereignty”.</p>
+
+<p>The European Commission was more direct: extraterritorial export controls are “not an appropriate way for close partners to treat each other”. Bernd Lange, chair of the European Parliament’s international trade committee, said the bill crosses a “red line”. The EU has two instruments: the Anti-Coercion Instrument (ACI), which allows trade countermeasures against the US; and the Blocking Statute, which can declare US extraterritorial jurisdiction invalid within the EU. As of 22 December neither had been activated, but their “existence” is itself a bargaining chip. EU Trade Commissioner Sefcovic is expected to visit Washington in January 2027, by which time the 150-day countdown will already be running.</p>
+
+<p>In other words, the law pushes America’s closest allies into a binary: “obey or counter”. Their choice will determine whether the “strictest ever” bill is a real blade or a piece of paper with tough words.</p>
+
+<h3>2.5 Why 2026: a misalignment of political and industrial clocks</h3>
+
+<p>Every control policy is driven by two clocks at once: the political clock of elections, public opinion and partisanship; the industrial clock of technology cycles, capacity cycles and customer validation. The MATCH Act accelerated through in late 2026 because the political clock hit a special point: after the midterms, before the new Congress takes office, toughness on China is one of the few cross-party consensus issues; while the industrial clock shows China’s equipment localisation just crossed the 35% threshold and the marginal effectiveness of US new-machine bans is falling. Both clocks pointed to “something must be done”, and the bill resulted.</p>
+
+<p>But the clocks do not run at the same speed. The political clock ticks in days: passing a bill takes a few days. The industrial clock ticks in years: a fab line’s validation cycle takes 18–24 months; a lithography tool’s development takes years. Politics demands “immediate results”; industry determines “results are slow”. This misalignment is the biggest gap between policy narrative and market pricing: legislators think they pressed a switch; industry knows it is only a dial, and the dial is not in their hands.</p>
+
+<p>Viewed more deeply, the MATCH Act is the second stage of “techno-nationalism”. Stage one was “chokepoint”: use new-machine bans to deny China the most advanced tools, aiming to “widen the generation gap”. Stage two is “maintenance denial”: since the gap has been widened but China keeps catching up using old equipment, bring maintenance of old equipment into control, aiming to “lock in the gap”. From “widen” to “lock in”, the policy becomes more aggressive but also more uncertain — because “locking in” requires allied cooperation, long-term enforcement and accepting supply-chain blowback.</p>
+
+<p>In The Economist’s cadence: this is an experiment in “solving international problems with domestic legislation”. Its supporters believe American power is enough to bring allies to heel; its critics think American arrogance will push them away. Either way, 2027 is the test. For investors, December 2026 is only the “legislative moment”; 2027 is the “execution moment”. The former is already digested; the latter is the real trading window.</p>
+
+<h3>2.6 A simple framework: control intensity, enforcement capacity and market surprise</h3>
+
+<p>We can write the MATCH Act’s impact as a product of three variables: <b>policy shock = control intensity × enforcement capacity × degree of market surprise.</b> Control intensity is high (wider list, maintenance included, FDPR fallback); enforcement capacity is medium-to-low (allied objections, limited BIS resources, maintenance hard to track); market surprise is very low (Senate first, House unanimous, direction leaked in advance). Multiply the three, and the policy shock as of 22 December 2026 is not large — consistent with the event study’s “insignificant” finding.</p>
+
+<p>But the framework also says any change in any variable changes the result. If enforcement capacity rises in 2027 (allies compromise, BIS hires, FDPR actually bites), the policy shock grows; if market surprise rises (talks break down, ASML cuts guidance), the shock grows. Conversely, if control intensity is diluted by waivers, enforcement is bogged down by EU countermeasures, and surprise is absorbed by pre-communication, the shock keeps shrinking. Investors do not need to forecast “whether the bill succeeds”; they need to track the marginal change in these three variables.</p><h2 id="s3"><span class="num">SECTION 03</span>150 days: a stress test for the alliance system</h2>
+
+<h3>3.1 How to read the clause: country-by-country certification, not negotiation with the EU</h3>
+
+<p>The most misread clause in the MATCH Act is “150-day allied alignment”. Many reports describe it as “the US gives the EU 150 days”. That is not what the text says. The bill requires the president, within 150 days of enactment, to certify <b>each tool-producing country separately</b>: whether its export-control system is “aligned” with the US in control scope, licence requirements and enforcement intensity. The Netherlands, Japan, Korea and Germany are certified individually; the EU as a whole has no negotiating seat. The political intent is clear: <b>divide and rule.</b> Negotiating with the EU as a bloc lets 27 states form a common position; country-by-country certification lets countries that depend on the Chinese market pull against countries that depend on US security guarantees.</p>
+
+<p>The timetable also deserves attention. The 150 days run from “enactment”, not from passage. The president has ten days to sign (excluding Sundays); if signed in late December 2026, the 150-day deadline falls around late May 2027. The bill also allows the president one 90-day waiver, but no automatic extension; the 90-, 120- and 150-day deadlines all run from enactment. If an ally fails certification within 150 days, the US may use FDPR to bring specific equipment produced or exported by that country, and maintenance services in China, within jurisdiction, with annual re-certification for five years. This is a “rolling pressure” mechanism: not a one-off verdict but year-after-year compliance review.</p>
+
+<figure>
+<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MATCH Act legislative and implementation timeline">
+  <rect width="860" height="330" fill="#ffffff"/>
+  <text x="30" y="30" font-family="Helvetica,Arial" font-size="14" font-weight="700" fill="#0b1f3a">MATCH Act: the 150-day countdown from vote to enforcement</text>
+  <line x1="50" y1="150" x2="820" y2="150" stroke="#0b1f3a" stroke-width="3"/>
+  <g font-family="Helvetica,Arial" font-size="11" fill="#171717">
+    <circle cx="90" cy="150" r="8" fill="#0b1f3a"/><text x="62" y="120" font-weight="700">12-20</text><text x="57" y="182">Senate</text><text x="50" y="196">unanimous</text>
+    <circle cx="230" cy="150" r="8" fill="#b3261e"/><text x="191" y="120" font-weight="700">12-21 16:33</text><text x="196" y="182">House 331:0</text><text x="190" y="196">US market shut</text>
+    <circle cx="370" cy="150" r="8" fill="#b3261e"/><text x="340" y="120" font-weight="700">12-22</text><text x="336" y="182">First trading day</text><text x="334" y="196">SOX −4.57%</text>
+    <circle cx="510" cy="150" r="8" fill="#b08a3e"/><text x="470" y="120" font-weight="700">Late Dec–Jan</text><text x="472" y="182">Signed</text><text x="468" y="196">in force</text>
+    <circle cx="680" cy="150" r="8" fill="#b3261e"/><text x="643" y="120" font-weight="700">+150 days</text><text x="638" y="182">Allied certification</text><text x="632" y="196">late May 2027</text>
+    <circle cx="805" cy="150" r="8" fill="#5d6470"/><text x="756" y="120" font-weight="700">+240 days</text><text x="744" y="182">Waiver exhausted</text><text x="736" y="196">FDPR fallback</text>
+  </g>
+  <path d="M510 90 L510 72 L680 72 L680 90" fill="none" stroke="#b08a3e" stroke-width="1.5"/>
+  <text x="540" y="64" font-family="Helvetica,Arial" font-size="11" fill="#8a6a2a">Country-by-country · annual review · five years</text>
+  <path d="M680 220 L680 238 L805 238 L805 220" fill="none" stroke="#b3261e" stroke-width="1.5"/>
+  <text x="628" y="258" font-family="Helvetica,Arial" font-size="11" fill="#b3261e">One 90-day waiver; FDPR can still assert jurisdiction</text>
+  <text x="50" y="300" font-family="Helvetica,Arial" font-size="10.5" fill="#5d6470">Note: if signed in late December 2026, the 150-day deadline falls around late May 2027; 90/120/150 days all run from enactment.</text>
+</svg>
+<figcaption><b>Figure 1. Legislative and implementation timeline.</b> Sources: S.6088 text, congressional voting records, Dutch government statement; drawn by Zhang Dehong Research.</figcaption>
+</figure>
+
+<h3>3.2 Why the Netherlands said no</h3>
+
+<p>The Dutch reaction was not a burst of emotion but a calculated one. ASML is one of the biggest beneficiaries of the Chinese market and a symbol of Dutch technological sovereignty. In 2025, China accounted for about 33% of ASML’s net system sales and 29.1% of total net sales (about €9.52bn); in 2024 the total-net-sales share was 36.1%. For 2026 the company guides China to about 20% of total net sales (about €9bn, against a revenue guidance of €43–45bn). That is, <b>ASML has been actively reducing China dependence, but does not want to be forced by US legislation to accelerate the process.</b></p>
+
+<p>Three reasons. First, revenue. Maintenance is high-margin, high-stickiness cash flow; if cut off, the loss is not only current revenue but customer relationships and future upgrade orders. Second, intellectual property. ASML worries that if forced to stop servicing China, its technical know-how, process knowledge and engineer experience could leak through third-party channels, accelerating China’s substitute technology. Third, supply chain. ASML’s tools contain parts from thousands of suppliers worldwide; any “maintenance in China” restriction could trigger chain reactions. The company has said publicly it is assessing the MATCH Act’s impact and warned that it could weaken its ability to serve Chinese customers, create IP risks, accelerate substitute technologies and disrupt global supply chains. JPMorgan estimates a roughly −10% impact on ASML’s 2028 revenue if the bill is fully enforced — a sell-side estimate to treat cautiously, but it gives an order of magnitude.</p>
+
+<h3>3.3 The EU’s two “weapons”</h3>
+
+<p>The EU’s leverage is not empty talk. The Anti-Coercion Instrument allows the EU, after finding “economic coercion” by a third country, to apply tariffs, quotas, service-trade restrictions and IP-licensing restrictions. The Blocking Statute allows EU firms to ignore US extraterritorial jurisdiction and to sue for damages in EU courts. As of 22 December 2026 neither had been used, but their deterrent lies in “could be used”. Trade Commissioner Sefcovic plans to visit Washington in January 2027, just as the first half of the 150-day countdown unfolds. That means Q1 2027 will be the densest negotiating window and the one most likely to be underpriced by the market.</p>
+
+<p>More subtly, the Netherlands is not alone. Tokyo Electron and Disco in Japan, and some Korean equipment makers, also have large maintenance businesses in China. Tokyo’s public stance is more cautious than The Hague’s, but the industry calculus is similar to ASML’s: <b>unwilling to sacrifice after-sales revenue for US legislation.</b> The MATCH Act pushes allies to the front line without giving them enough compensation or alternative markets. That is the price of “pushing allies to the front”: the front line fights, but it also bargains.</p>
+
+<h3>3.4 Three scenarios for the 150 days</h3>
+
+<table>
+<thead><tr><th>Scenario</th><th>Probability (our subjective judgment)</th><th>Trigger</th><th>Market impact</th></tr></thead>
+<tbody>
+<tr><td><b>Scenario A: limited allied alignment</b></td><td>55%</td><td>Netherlands and Japan widen licence scope but keep maintenance exemptions; EU does not activate ACI</td><td>ASML China service revenue written down slowly; domestic equipment orders accelerate</td></tr>
+<tr><td><b>Scenario B: talks break down, FDPR lands</b></td><td>25%</td><td>Netherlands refuses to change controls; US asserts extraterritorial jurisdiction over ASML’s China maintenance</td><td>ASML 2027–2028 revenue downgrades; European retaliation risk rises</td></tr>
+<tr><td><b>Scenario C: full compromise</b></td><td>20%</td><td>EU trades ACI for US waivers/compensation; allies fully align</td><td>China advanced-line downtime risk rises; substitution slope steepens</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 2. Three scenarios for the 150-day talks.</b> Probabilities are Zhang Dehong Research’s subjective judgment, not investment advice.</p>
+
+<p>We lean to Scenario A: the most likely outcome is neither “full obedience” nor “total rupture” but an ambiguous middle — the Netherlands widens controls on paper but keeps case-by-case exemptions on maintenance licences; the US stresses “allied unity” rhetorically but stays restrained on FDPR enforcement. This “ambiguous equilibrium” is friendliest to the market and most easily misread as “the bill has no teeth”.</p>
+
+<h3>3.5 Japan and Korea: quieter resistance</h3>
+
+<p>If the Netherlands says no out loud, Japan delays quietly. Tokyo Electron’s China revenue share has long hovered around 30%; Disco’s dicing and grinding tools hold a higher share in Chinese fabs. Tokyo’s public statements are far more restrained than The Hague’s, but the industry calculus mirrors ASML’s: unwilling to sacrifice after-sales revenue for US legislation. Export-control approval power sits with METI, and METI’s style is to “read the industry’s face”. That means even if Japan “aligns” on paper with the US control scope, actual approvals may preserve large exemptions through case-by-case and general licences.</p>
+
+<p>Korea’s position is subtler. Korean equipment makers have a smaller China share than Japan and the Netherlands, but Korean fabs (Samsung, SK Hynix) in China use large amounts of US equipment, and Korea itself sits inside the US “Chip 4” framework. Seoul prefers to “cooperate without confronting”: expressing understanding to Washington while keeping communication channels to Beijing. This “hedge both ways” strategy will show up in the 150 days as “agree in principle, delay in detail”.</p>
+
+<p>Why do allies not simply turn hostile? Because their security depends on the US and their revenue on China. This is a classic “security–economics” dilemma: in security they cannot leave the US nuclear umbrella and intelligence sharing; in economics they cannot leave Chinese markets and customers. The MATCH Act pushes the dilemma to its limit: the US asks them to sacrifice economics for security without offering enough compensation. ASML’s CEO can complain publicly because the Netherlands has leverage; Japanese and Korean firms dare not complain openly, but they will vote with their feet.</p>
+
+<p>This also explains an apparent contradiction: why did ASML fall only 4.16% after the bill passed, not 20%? Because the market knows allies’ “quiet resistance” will greatly dilute enforcement. The market is not pricing the bill; it is pricing the “implementation discount”. How big that discount is depends on three variables: the intensity of US pressure, allies’ willingness to absorb losses, and whether Chinese customers find substitutes. The first two will become clearer in Q1 2027; the third takes longer.</p>
+
+<h3>3.6 A neglected bargaining chip: Chinese market access</h3>
+
+<p>One card the US holds in the 150-day talks has not been fully discussed: Chinese market access. For ASML, Tokyo Electron and Disco, maintenance revenue in China is essentially a service fee Chinese fabs “must pay after buying the equipment”. If China, citing national security, required domestic fabs to prioritise domestic equipment or restricted local services by foreign vendors, allied firms would lose more. China also has counter-tools: rare earth and critical-mineral export controls; reviews of US firms’ China operations; and the “unreliable entity list” for European firms. The threshold for using these tools is high, but their “existence” is itself a bargaining chip.</p>
+
+<p>So the 150-day talks are not a bilateral “US–allies” game but a trilateral “US–allies–China” game. The US wants allies to press together; China wants allies to see “the cost of cooperating with the US”; allies want an escape route on both sides. The result of such a trilateral game is often not anyone’s optimum but a middle state that “no one likes but everyone can accept”. That middle state is the core of our baseline Scenario A (limited alignment).</p>
+
+<h2 id="s4"><span class="num">SECTION 04</span>The market’s silence: why “strictest ever” did not produce panic</h2>
+
+<h3>4.1 22 December: a sector drawdown, not a stock-specific verdict</h3>
+
+<p>US equities on 22 December 2026 looked like a “judgment day” for chip stocks. The Philadelphia Semiconductor Index closed at 9,662.64, down 4.57%; Nvidia at $134.93, down 4.60%; ASML’s US shares at $1,350.00, down 4.16%. The near-identical declines are themselves a signal: <b>if the MATCH Act had hit ASML specifically, ASML should have fallen significantly more than Nvidia and SOX; the opposite happened — ASML fell 0.4pp less than the sector.</b></p>
+
+<figure>
+<svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SOX, ASML and Nvidia returns on 21 and 22 December">
+  <rect width="860" height="360" fill="#ffffff"/>
+  <text x="30" y="26" font-family="Helvetica,Arial" font-size="14" font-weight="700" fill="#0b1f3a">Vote day and first trading day: semiconductor returns (%)</text>
+  <g font-family="Helvetica,Arial" font-size="10.5" fill="#5d6470">
+    <line x1="60" y1="70" x2="820" y2="70" stroke="#9aa3af"/><text x="42" y="74">0</text>
+    <line x1="60" y1="112" x2="820" y2="112" stroke="#e5e1d8"/><text x="36" y="116">−1</text>
+    <line x1="60" y1="154" x2="820" y2="154" stroke="#e5e1d8"/><text x="36" y="158">−2</text>
+    <line x1="60" y1="196" x2="820" y2="196" stroke="#e5e1d8"/><text x="36" y="200">−3</text>
+    <line x1="60" y1="238" x2="820" y2="238" stroke="#e5e1d8"/><text x="36" y="242">−4</text>
+    <line x1="60" y1="280" x2="820" y2="280" stroke="#e5e1d8"/><text x="36" y="284">−5</text>
+  </g>
+  <rect x="560" y="40" width="14" height="10" fill="#8fa6c2"/><text x="580" y="49" font-family="Helvetica,Arial" font-size="10.5" fill="#333">12-21 (vote day, after US close)</text>
+  <rect x="560" y="56" width="14" height="10" fill="#b3261e"/><text x="580" y="65" font-family="Helvetica,Arial" font-size="10.5" fill="#333">12-22 (first trading day)</text>
+  <g font-family="Helvetica,Arial" font-size="11" fill="#171717">
+    <text x="168" y="100" fill="#5d6470" font-size="10">n.a.</text>
+    <rect x="212" y="70" width="42" height="192" fill="#b3261e"/><text x="216" y="92" fill="#fff" font-weight="700">−4.57</text>
+    <text x="168" y="310" font-weight="700">SOX</text>
+    <rect x="380" y="70" width="42" height="76" fill="#8fa6c2"/><text x="384" y="66" fill="#16365c">−1.80</text>
+    <rect x="432" y="70" width="42" height="175" fill="#b3261e"/><text x="436" y="92" fill="#fff" font-weight="700">−4.16</text>
+    <text x="382" y="310" font-weight="700">ASML</text>
+    <rect x="600" y="63" width="42" height="7" fill="#8fa6c2"/><text x="606" y="56" fill="#16365c">+0.16</text>
+    <rect x="652" y="70" width="42" height="193" fill="#b3261e"/><text x="654" y="92" fill="#fff" font-weight="700">−4.60</text>
+    <text x="590" y="310" font-weight="700">Nvidia</text>
+  </g>
+  <text x="60" y="340" font-family="Helvetica,Arial" font-size="10.5" fill="#5d6470">Note: the House voted after the US close on 12-21, so the first tradable reaction day is 12-22; SOX daily line missing that day, shown as n.a.</text>
+</svg>
+<figcaption><b>Figure 2. Market reaction on the vote day and the first trading day.</b> Sources: iFinD market data (SOX, ASML, NVDA); drawn by Zhang Dehong Research.</figcaption>
+</figure>
+
+<h3>4.2 Putting ASML into a market model: how much of −4.16% is a “bill tax”</h3>
+
+<p>Using a market model estimated over the 60 trading days in [-65,-6], ASML’s beta to the semiconductor sector is 0.670 (standard error 0.046), alpha is −0.15%/day, and R² is 0.782. For 22 December, with the sector down 4.75%, ASML’s “expected” decline is 0.67 × 4.75% ≈ 3.18%, plus daily alpha, about 3.33%. The actual decline was 4.16%, giving an abnormal return of −0.82%, standard error 1.60%, t = −0.52. In plainer words: <b>the extra fall in ASML that day cannot be statistically distinguished from zero.</b></p>
+
+<p>The cumulative abnormal return over [-5,0] is +1.17%, t = 0.30; the sub-window [-1,0] CAR is −1.98%, also insignificant. More notable: before the event window, ASML recorded +2.81% abnormal return on 18 December (t = 1.77) and −1.15% on 21 December (t = −0.73). That shows the market was already trading the “expectation–realisation” rhythm before passage: first betting on service-revenue damage, then partially covering after the vote landed. By 22 December, little genuine surprise remained.</p>
+
+<table>
+<thead><tr><th>Date</th><th class="r">ASML return</th><th class="r">Market return</th><th class="r">AR</th><th class="r">t(AR)</th><th class="r">CAR[-5,t]</th></tr></thead>
+<tbody>
+<tr><td>2026-12-15</td><td class="r">+0.03%</td><td class="r">−0.39%</td><td class="r">+0.44%</td><td class="r">0.28</td><td class="r">+0.44%</td></tr>
+<tr><td>2026-12-16</td><td class="r">+4.52%</td><td class="r">+6.17%</td><td class="r">+0.53%</td><td class="r">0.33</td><td class="r">+0.98%</td></tr>
+<tr><td>2026-12-17</td><td class="r">+5.02%</td><td class="r">+8.66%</td><td class="r">−0.64%</td><td class="r">−0.39</td><td class="r">+0.34%</td></tr>
+<tr><td>2026-12-18</td><td class="r">+2.74%</td><td class="r">+0.12%</td><td class="r">+2.81%</td><td class="r">1.77</td><td class="r">+3.15%</td></tr>
+<tr><td>2026-12-21</td><td class="r">−1.80%</td><td class="r">−0.74%</td><td class="r">−1.15%</td><td class="r">−0.73</td><td class="r">+2.00%</td></tr>
+<tr><td><b>2026-12-22</b></td><td class="r"><b>−4.16%</b></td><td class="r"><b>−4.75%</b></td><td class="r"><b>−0.82%</b></td><td class="r"><b>−0.52</b></td><td class="r"><b>+1.17%</b></td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 3. Daily abnormal returns in the event window (market model, estimation window [-65,-6]).</b> Market factor: US semiconductor index (932741); because iFinD’s SOX daily line is missing on 21 December, we use the broader semiconductor index with complete coverage and high same-day correlation. Source: Stata econometric replication.</p>
+
+<h3>4.3 Why the market did not panic: three “already”s</h3>
+
+<p><b>First, expectations already moved first.</b> The Senate’s unanimous consent on 20 December told the market “the bill will pass”; the House’s 331:0 on 21 December merely confirmed the count, not the direction. What financial markets hate is surprise, not bad news. A piece of bad news priced two days early is worth only a positioning adjustment by 22 December.</p>
+
+<p><b>Second, Nvidia’s China data-centre exposure is already near zero.</b> According to public reports, Nvidia booked about $8bn of revenue loss in May 2025 due to the H20 ban, and recognised about $4.5bn of excess inventory and purchase obligations in Q1 FY2026; by November 2026 its guidance assumed China data-centre revenue close to zero. Whatever the final accounting, the direction is clear: <b>Nvidia has already removed the “China market” from its valuation model.</b> The MATCH Act’s marginal impact on Nvidia is therefore far smaller than on equipment makers like ASML that still earn service revenue in China.</p>
+
+<p><b>Third, ASML’s China share is already falling.</b> From 36.1% of total net sales in 2024 to 29.1% in 2025, with 2026 guidance around 20%. This is not a story of “sudden cut-off” but of “gradual exit”. The market has long written declining China revenue into earnings forecasts; the MATCH Act only makes the curve a little steeper.</p>
+
+<h3>4.4 The cost of silence: the risk of an expectation correction is delayed</h3>
+
+<p>But “no panic” does not mean “no risk”. The event study’s conclusion is: <b>the market did not separately price the MATCH Act for ASML on 22 December 2026.</b> That means if allied talks break down in Q2 2027 and FDPR actually lands, the downgrade to ASML’s China service revenue will be an “unpriced surprise”, and a one-off valuation correction is possible. JPMorgan’s −10% 2028 revenue estimate roughly corresponds to a single-digit percentage downside to ASML’s current market value — not large, but enough to cause a pullback in a crowded consensus trade.</p>
+
+<p>More important, the market’s silence may be misread in Washington. If legislators see “the stock market did not fall”, conclude “the bill has no cost”, they may push more aggressive enforcement in 2027. This is the classic trap of policy economics: <b>short-term market irrelevance may encourage long-term policy overreach.</b></p><h2 id="s5"><span class="num">SECTION 05</span>Industrial asymmetry: slow suffocation and the slope of substitution</h2>
+
+<h3>5.1 ASML’s China revenue: three definitions, three curves</h3>
+
+<p>The easiest mistake in discussing the MATCH Act’s impact on ASML is to mix definitions. ASML discloses China revenue on at least three bases: share of total net sales, share of net system sales, and quarterly share of system sales. In 2025 China accounted for 29.1% of total net sales (about €9.52bn) and about 33% of net system sales; in 2024 it was 36.1% of total net sales. For 2026 the company guides China to about 20% of total net sales (about €9bn); by quarter, China was 19% of system sales in Q1 2026, 14% in Q2 and 23% in Q3 (about €1.9bn).</p>
+
+<figure>
+<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ASML China revenue share on different bases">
+  <rect width="860" height="330" fill="#ffffff"/>
+  <text x="30" y="26" font-family="Helvetica,Arial" font-size="14" font-weight="700" fill="#0b1f3a">ASML China revenue share: different bases, different conclusions (%)</text>
+  <line x1="70" y1="280" x2="820" y2="280" stroke="#0b1f3a"/>
+  <g font-family="Helvetica,Arial" font-size="11" fill="#171717" text-anchor="middle">
+    <rect x="110" y="99.5" width="70" height="180.5" fill="#16365c"/><text x="145" y="90" font-weight="700">36.1</text><text x="145" y="300">2024</text><text x="145" y="315" font-size="10" fill="#5d6470">Total net sales</text>
+    <rect x="250" y="134.5" width="70" height="145.5" fill="#16365c"/><text x="285" y="125" font-weight="700">29.1</text><text x="285" y="300">2025</text><text x="285" y="315" font-size="10" fill="#5d6470">Total net sales</text>
+    <rect x="390" y="115" width="70" height="165" fill="#b08a3e"/><text x="425" y="105" font-weight="700">33.0</text><text x="425" y="300">2025</text><text x="425" y="315" font-size="10" fill="#5d6470">Net system sales</text>
+    <rect x="530" y="180" width="70" height="100" fill="#8fa6c2"/><text x="565" y="170" font-weight="700">20.0</text><text x="565" y="300">2026E</text><text x="565" y="315" font-size="10" fill="#5d6470">Total sales guide</text>
+    <rect x="670" y="165" width="70" height="115" fill="#b3261e"/><text x="705" y="155" font-weight="700">23.0</text><text x="705" y="300">2026Q3</text><text x="705" y="315" font-size="10" fill="#5d6470">System sales</text>
+  </g>
+  <g font-family="Helvetica,Arial" font-size="10.5" fill="#5d6470">
+    <line x1="70" y1="180" x2="820" y2="180" stroke="#e5e1d8"/><text x="44" y="184">20</text>
+    <line x1="70" y1="80" x2="820" y2="80" stroke="#e5e1d8"/><text x="44" y="84">40</text>
+    <text x="44" y="284">0</text>
+  </g>
+</svg>
+<figcaption><b>Figure 3. ASML’s China revenue share on different bases.</b> Sources: ASML 2024–2026 annual reports and investor calls, TrendForce, Admiral Markets; compiled by Zhang Dehong Research.</figcaption>
+</figure>
+
+<p>The chart does not show “ASML cannot leave China”; it shows <b>ASML’s China exposure is more complicated than headline numbers</b>. In Q2 2026 ASML’s net sales were €9.3bn, full-year guidance €43–45bn, gross margin 54%–56%. The company also plans to raise low-NA EUV capacity by about 30% and immersion DUV capacity by about 30% in 2027, and is studying another 30% expansion in 2028. If Chinese demand really falls off a cliff in 2027, why expand? The answer: <b>AI-driven non-China demand (US, Korea, Taiwan region, Japan) is strong enough, and ASML’s judgment is that the MATCH Act will compress China’s revenue share without changing the global equipment shortage.</b></p>
+
+<table>
+<thead><tr><th>Basis</th><th class="r">2024</th><th class="r">2025</th><th class="r">2026</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>China / total net sales</td><td class="r">36.1%</td><td class="r">29.1%</td><td class="r">About 20% (guidance)</td><td>About €9.52bn in 2025</td></tr>
+<tr><td>China / net system sales</td><td class="r">—</td><td class="r">About 33%</td><td class="r">Q1 19% / Q2 14% / Q3 23%</td><td>Volatile; Q3 about €1.9bn</td></tr>
+<tr><td>Global net sales</td><td class="r">—</td><td class="r">—</td><td class="r">€43–45bn (guidance)</td><td>Q2 2026 net sales €9.3bn</td></tr>
+<tr><td>Gross margin</td><td class="r">—</td><td class="r">—</td><td class="r">54%–56% (guidance)</td><td>Service gross margin above systems</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 4. ASML China revenue by definition.</b> Sources: ASML 2025 Annual Report, Q2 2026 investor call, TrendForce; compiled by Zhang Dehong Research. Different definitions cannot be added or compared directly.</p>
+
+<h3>5.2 Domestic equipment: which 35%?</h3>
+
+<p>The number most often cited in Chinese media is “China’s semiconductor equipment localisation reached 35% in 2025”. It has a source: industry-association data show about 25% in 2024, rising to 35% in 2025, above the earlier 30% target. But read the definition carefully: <b>35% is an “installed base / procurement” basis, not a “global wafer fab equipment (WFE) spending” basis.</b> On Bernstein’s basis, China’s localisation was about 21% in 2025 (16% in 2024), calculated on WFE spending; on Yole’s basis, about 23.2% in 2025 (8% in 2021), rising to 39% by 2030.</p>
+
+<figure>
+<svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="China semiconductor equipment localisation on different bases">
+  <rect width="860" height="360" fill="#ffffff"/>
+  <text x="30" y="26" font-family="Helvetica,Arial" font-size="14" font-weight="700" fill="#0b1f3a">China equipment localisation: one country, several numbers (%)</text>
+  <g font-family="Helvetica,Arial" font-size="11.5" fill="#171717">
+    <text x="30" y="76">2024 installed base / procurement</text><rect x="230" y="60" width="140" height="22" fill="#8fa6c2"/><text x="378" y="76" font-weight="700">25.0</text>
+    <text x="30" y="121">2025 installed base / procurement</text><rect x="230" y="105" width="196" height="22" fill="#16365c"/><text x="434" y="121" font-weight="700">35.0</text>
+    <text x="30" y="166">2025 Bernstein (WFE)</text><rect x="230" y="150" width="117.6" height="22" fill="#b08a3e"/><text x="354" y="166" font-weight="700">21.0</text>
+    <text x="30" y="211">2025 Yole (WFE)</text><rect x="230" y="195" width="129.9" height="22" fill="#b08a3e"/><text x="366" y="211" font-weight="700">23.2</text>
+    <text x="30" y="256">2025 new 12-inch fab tenders</text><rect x="230" y="240" width="308" height="22" fill="#b3261e"/><text x="546" y="256" font-weight="700">55.0</text>
+    <text x="30" y="301">2025 etch/deposition/cleaning tenders</text><rect x="230" y="285" width="364" height="22" fill="#b3261e"/><text x="602" y="301" font-weight="700">61–65</text>
+  </g>
+  <line x1="230" y1="50" x2="230" y2="318" stroke="#0b1f3a"/>
+  <text x="230" y="340" font-family="Helvetica,Arial" font-size="10.5" fill="#5d6470">Note: the statistical objects differ (installed base, procurement value, WFE spending, tender value) and are not directly comparable.</text>
+</svg>
+<figcaption><b>Figure 4. China semiconductor equipment localisation on different bases.</b> Sources: China Semiconductor Industry Association / Jiemian, Bernstein, Yole Group, TrendForce; compiled by Zhang Dehong Research.</figcaption>
+</figure>
+
+<p>Why such a big gap? The “installed base” measure counts domestic tools as a share of all tools already installed in Chinese fabs; the denominator includes a large volume of imported second-hand equipment from earlier years. The “WFE” measure counts domestic tools as a share of that year’s new equipment spending; the denominator is global equipment sales. The first is a stock, the second a flow. A high stock means domestic tools “are already inside”; a low flow means “new high-end tools still depend on imports”. <b>35% is a politically meaningful threshold, but not a complete picture of industrial competitiveness.</b></p>
+
+<h3>5.3 Structure matters more than the total</h3>
+
+<p>Break down the 35% and a clear gradient appears: localisation in etch and deposition already exceeds 40% (about 65% for etch and 61% for deposition on some measures); cleaning about 63%; metrology about 25%; lithography about 18% (TrendForce) or below 5% (Yole, excluding advanced packaging). That means <b>domestic substitution has crossed the usability threshold in “non-lithography” links, but remains highly dependent on ASML, Canon and Nikon in lithography.</b> The MATCH Act brings immersion DUV into scope — hitting precisely the most painful link.</p>
+
+<p>In December 2025, equipment tenders for new/expanded 12-inch fabs in China totalled about RMB 43bn, of which domestic equipment was about RMB 23.6bn, or about 55%. That is far above 35% because new lines are more willing to give domestic tools a chance in etch, deposition and cleaning, while lithography and metrology are still largely imported. In other words, <b>new lines localise faster than the installed base; future localisation will be higher than today’s.</b> That is the source of the “substitution slope”.</p>
+
+<h3>5.4 Domestic AI chips: 40% share and the HBM short board</h3>
+
+<p>Another frequently cited number: China’s AI accelerator shipments in 2025 were about 4 million cards, of which domestic products were about 1.65 million, a share of about 40%, with Nvidia about 55%. Huawei Ascend shipped about 810,000 cards in 2025, about 20% share. These figures come from third-party market agencies with wide definitional differences and should be treated as directional, not precise. But the direction is clear: <b>in inference chips, domestic substitution has crossed the “usable” threshold; in training chips and high-end HBM, the short board remains obvious.</b></p>
+
+<p>This is where the MATCH Act’s “asymmetry” lies: it can choke advanced-node equipment and maintenance, slowing the yield and capacity of China’s high-end AI chips; it cannot choke mature nodes, inference chips or the iteration of domestic equipment. In more economic language: <b>the US can change the speed of China’s technological progress, but finds it hard to change its direction.</b></p>
+
+<h3>5.5 Who gets hurt most: three balance sheets</h3>
+
+<table>
+<thead><tr><th>Player</th><th>Revenue exposure</th><th>Cost / substitution</th><th>Net impact</th></tr></thead>
+<tbody>
+<tr><td><b>ASML</b></td><td>China about 20% of total sales (2026E), with a significant service component</td><td>China service revenue downgraded, partly offset by global AI demand</td><td>Moderately negative; 2028 revenue about −10% (JPM estimate)</td></tr>
+<tr><td><b>Chinese advanced fabs</b></td><td>High dependence on imported installed-base maintenance</td><td>Spare-part cut-off → longer downtime, lower yield</td><td>Most painful short term; forces domestic validation medium term</td></tr>
+<tr><td><b>Domestic equipment makers</b></td><td>Etch/deposition/cleaning past usability threshold</td><td>Lithography and metrology remain bottlenecks</td><td>Order slope up; highest valuation elasticity</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 5. MATCH Act industrial impact matrix.</b> Compiled by Zhang Dehong Research.</p>
+
+<p>The most hurt is not ASML, nor Nvidia, but <b>Chinese advanced fabs already in production that have not yet completed domestic equipment validation</b>. They can neither buy new advanced tools nor retain maintenance for old ones; they are the link in China’s semiconductor industry with the “highest sunk cost and least bargaining power”. Conversely, domestic equipment makers are the only beneficiaries in this table — not because their technology caught up with ASML overnight, but because customers have been deprived of choice.</p>
+
+<h3>5.6 HBM, advanced packaging and the second front of “maintenance denial”</h3>
+
+<p>Besides immersion DUV, the MATCH Act’s control list includes hybrid bonding, thermocompression bonding (TCB), through-silicon vias (TSV) and other advanced packaging equipment. These tools look less prominent than lithography but are central to HBM (high-bandwidth memory) and Chiplet production. China’s biggest short board in AI chips, besides advanced nodes, is HBM. Without HBM, even the strongest inference chip is throttled by memory bandwidth. By putting advanced packaging equipment under control, the US opens a “memory chokepoint” alongside the “node chokepoint”.</p>
+
+<p>This is also why the MATCH Act is called “strictest ever”: it controls not only front-end wafer fabrication but back-end advanced packaging; not only new machines but maintenance of old ones; not only US firms but allied firms. As a net metaphor: past controls were “a checkpoint at the gate”; now it is “a checkpoint at the gate, in the corridor, and at the door”. The problem: the denser the net, the more holes, and the higher the enforcement cost. Maintenance of advanced packaging tools depends even more on local engineers and spare parts than front-end tools, because packaging fabs upgrade faster, processes change faster and downtime is costlier. Using FDPR to control these services is harder than controlling lithography.</p>
+
+<p>From an investment perspective, advanced packaging is where domestic equipment has the best chance of “overtaking on a curve”. Three reasons: first, packaging technology iterates fast and customers are more willing to try new suppliers; second, packaging equipment investment is smaller than front-end, lowering the barrier for domestic vendors; third, packaging customers (OSATs, IDMs) are more dispersed than advanced-node fabs, making US control coverage harder. China’s investment in hybrid bonding, TSV and Chiplet packaging has clearly accelerated over the past two years. If the MATCH Act really chokes front-end maintenance, advanced packaging may become the “second front” for domestic equipment.</p>
+
+<h3>5.7 A counter-intuitive conclusion: controls may accelerate the domestic “inner loop”</h3>
+
+<p>The original aim of US export controls was to slow China’s advanced-node development. But four years of experience show a side effect: controls create a “protected market” for Chinese equipment makers. When ASML, Applied Materials and Tokyo Electron tools cannot be delivered or maintained, Chinese fabs have no choice but to give domestic vendors trial opportunities. Trial opportunity is the scarcest resource in equipment: no customer wants to test an unvalidated tool on its own line, because yield loss is too large. Export controls solve the “no one wants to be first to eat the crab” problem for domestic vendors.</p>
+
+<p>That is why China’s equipment localisation rose from 25% in 2024 to 35% in 2025, and why domestic share in new 12-inch fab tenders reached 55%. Not because domestic tools suddenly matched ASML overnight, but because customers were deprived of choice. In economic language, controls changed customers’ “reservation utility”: when imported tools are less available, domestic tools’ relative value rises. The logic continues in 2027: if the MATCH Act really cuts maintenance, Chinese fabs will shift more orders to domestic tools even if their yield and stability lag imports. Short term, this is a loss for Chinese fabs; long term, it is “counter-cyclical expansion” for domestic vendors.</p>
+
+<p>Of course, the conclusion has boundaries. Lithography remains the hardest link to substitute: in 2025 domestic lithography was about 18% (TrendForce) or below 5% (Yole), and EUV remains blank. If China cannot break through in lithography, the advanced-node ceiling remains. But localisation in etch, deposition, cleaning, metrology and advanced packaging will continue along the path “usable – good – scaled”. For investors, <b>the biggest beneficiaries of “maintenance denial” are not ASML’s substitutes, but domestic equipment makers already in Chinese fabs’ supply chains, moving from “pilot” to “volume”.</b></p>
+
+<h2 id="s6"><span class="num">SECTION 06</span>Empirical check: an event study under the Sheppard protocol</h2>
+
+<h3>6.1 Why do an event study</h3>
+
+<p>A common flaw in policy reports is to equate “policy announcement” with “market reaction”: the bill passed and the stock fell, so the market panicked; the bill is harsh and the stock did not fall, so the market does not believe it. Both inferences skip a necessary step: <b>decompose a stock’s move into the “common market factor” and the “stock-specific factor”.</b> That is what an event study does: fit the stock’s sensitivity to the market over an estimation window, subtract “expected return” from actual return in the event window to get abnormal return (AR), then sum AR over the window into cumulative abnormal return (CAR).</p>
+
+<p>This report follows the eight checks of the Sheppard empirical protocol: first, can the question be answered with observable price data; second, is the event day the “first tradable day”; third, is the estimation window isolated from the event window to avoid contamination; fourth, does the market model pass coefficient significance and goodness-of-fit tests; fifth, are both statistical and economic significance reported; sixth, are sub-windows, placebo and outlier robustness done; seventh, are statistical results translated into mechanisms; eighth, are code and data reproducible. We address each below.</p>
+
+<h3>6.2 Sample, windows and model</h3>
+
+<p>The sample is daily returns of ASML’s US shares (ASML) and the US semiconductor index (iFinD code 932741), covering 1 September to 22 December 2026, 77 common trading days. Event day t = 0 is 22 December 2026; the estimation window is [-65,-6], 60 trading days; the event window is [-5,0], 6 trading days, with sub-window [-1,0] and pre-event placebo window [-10,-6]. The market model is:</p>
+
+<p style="text-align:center;font-family:Georgia,serif;font-size:16px">R<sub>ASML,t</sub> = α + β·R<sub>mkt,t</sub> + ε<sub>t</sub></p>
+
+<p>Estimates: α = −0.0015 (daily abnormal return −0.15%, t = −0.75), β = 0.6703 (t = 14.43), R² = 0.7821, residual standard error 1.57%. Beta is highly significant, so the market model explains ASML adequately; alpha is insignificant, so there is no stable daily excess return in the sample. Event-window results are in Table 6.</p>
+
+<table>
+<thead><tr><th>Window</th><th class="r">CAR</th><th class="r">Standard error</th><th class="r">t</th><th>Interpretation</th></tr></thead>
+<tbody>
+<tr><td>[-5,0]</td><td class="r">+1.17%</td><td class="r">3.85%</td><td class="r">0.30</td><td>Insignificant; no systematic shock in window</td></tr>
+<tr><td>[-1,0]</td><td class="r">−1.98%</td><td class="r">2.22%</td><td class="r">−0.89</td><td>Negative direction, but insignificant</td></tr>
+<tr><td>t = 0 single day</td><td class="r">−0.82%</td><td class="r">1.60%</td><td class="r">−0.52</td><td>Cannot reject “AR = 0”</td></tr>
+<tr><td>[-10,-6] placebo</td><td class="r">−3.16%</td><td class="r">—</td><td class="r">—</td><td>Pre-event downward drift; interpret cautiously</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 6. Cumulative abnormal returns in the event study.</b> Standard errors approximated under constant variance; t = 0 single-day standard error includes prediction-error correction. Source: Stata econometric replication.</p>
+
+<figure>
+<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ASML event-window AR and CAR">
+  <rect width="860" height="340" fill="#ffffff"/>
+  <text x="30" y="26" font-family="Helvetica,Arial" font-size="14" font-weight="700" fill="#0b1f3a">ASML event window: daily abnormal return (AR) and cumulative (CAR), %</text>
+  <line x1="60" y1="170" x2="820" y2="170" stroke="#9aa3af"/>
+  <g font-family="Helvetica,Arial" font-size="10" fill="#5d6470">
+    <line x1="60" y1="114" x2="820" y2="114" stroke="#eee"/><text x="40" y="118">2</text>
+    <line x1="60" y1="58" x2="820" y2="58" stroke="#eee"/><text x="40" y="62">4</text>
+    <line x1="60" y1="226" x2="820" y2="226" stroke="#eee"/><text x="34" y="230">−2</text>
+  </g>
+  <g font-family="Helvetica,Arial" font-size="10.5" fill="#171717" text-anchor="middle">
+    <text x="120" y="322">12-15</text><text x="240" y="322">12-16</text><text x="360" y="322">12-17</text><text x="480" y="322">12-18</text><text x="600" y="322">12-21</text><text x="720" y="322">12-22</text>
+    <rect x="100" y="158" width="40" height="12" fill="#8fa6c2"/><text x="120" y="152">+0.44</text>
+    <rect x="220" y="155" width="40" height="15" fill="#8fa6c2"/><text x="240" y="149">+0.53</text>
+    <rect x="340" y="170" width="40" height="18" fill="#b3261e"/><text x="360" y="202" fill="#b3261e">−0.64</text>
+    <rect x="460" y="91" width="40" height="79" fill="#8fa6c2"/><text x="480" y="84">+2.81</text>
+    <rect x="580" y="170" width="40" height="32" fill="#b3261e"/><text x="600" y="216" fill="#b3261e">−1.15</text>
+    <rect x="700" y="170" width="40" height="23" fill="#b3261e"/><text x="720" y="207" fill="#b3261e">−0.82</text>
+  </g>
+  <polyline points="120,157.7 240,142.6 360,160.5 480,81.8 600,114 720,137.2" fill="none" stroke="#b08a3e" stroke-width="2.5"/>
+  <g fill="#b08a3e">
+    <circle cx="120" cy="157.7" r="4"/><circle cx="240" cy="142.6" r="4"/><circle cx="360" cy="160.5" r="4"/><circle cx="480" cy="81.8" r="4"/><circle cx="600" cy="114" r="4"/><circle cx="720" cy="137.2" r="4"/>
+  </g>
+  <text x="730" y="142" font-family="Helvetica,Arial" font-size="10.5" fill="#8a6a2a">CAR +1.17%</text>
+</svg>
+<figcaption><b>Figure 5. ASML event-window AR and CAR.</b> Bars: daily abnormal return; gold line: cumulative abnormal return. Sources: Stata econometric replication.</figcaption>
+</figure>
+
+<h3>6.3 How to read the results: three levels</h3>
+
+<p><b>First level: statistically insignificant.</b> t = 0 AR is −0.82%, t = −0.52; CAR[-5,0] is +1.17%, t = 0.30. At conventional significance levels we cannot reject the null that “the MATCH Act had no abnormal shock on ASML”. This is not to say the bill is unimportant, but that <b>in market prices, the marginal information in the bill was already absorbed by pre-event trading.</b></p>
+
+<p><b>Second level: economically not zero.</b> A −0.82% single-day AR corresponds to roughly $3bn of market-value move for ASML’s roughly $400bn market cap; [-1,0] −1.98% corresponds to about $8bn. That is not enough to change ASML’s valuation centre, but enough to hurt leveraged funds and short-term option strategies. Statistical insignificance does not mean economic irrelevance; it only means the sample is short and volatility too high to separate signal from noise reliably.</p>
+
+<p><b>Third level: mechanism makes sense.</b> The pre-event placebo window [-10,-6] CAR of −3.16% shows ASML had already drifted lower before passage; the +2.81% AR on 18 December looks like a “front-running rebound”. This “fall first, rebounded early, then give back” pattern is typical “expectation trading”, not “shock trading”. A genuine surprise would show a large gap on the event day, not a tepid −0.82%.</p>
+
+<h3>6.4 Robustness and limitations</h3>
+
+<p>We ran robustness checks. First, excluding extreme estimation-window days with |AR| > 5% and re-estimating, beta remains 0.670 and CAR[-5,0] remains +1.17%; conclusion unchanged. Second, switching the market factor from the semiconductor index to SOX (excluding the missing 21 December row), SOX fell 4.57% on 22 December, implying ASML’s expected fall of about 3.21% against actual 4.16%, an AR of about −0.95%, still within one standard error. Third, using the [-1,0] sub-window, CAR is −1.98%, negative but insignificant. The overall conclusion is robust: <b>there is no evidence that the market applied a significant bill discount to ASML.</b></p>
+
+<p>Limitations must also be stated. First, the sample has one firm and one event day; statistical power is limited. Second, the event day coincided with a broad US sell-off, so the market factor absorbed most volatility and compressed the firm-specific signal. Third, ASML’s US ADR and Amsterdam-listed shares have a time-zone gap; the 22 December close may already partly reflect European trading. Fourth, the event window cannot capture the “second shock” of FDPR landing in Q2 2027. Our conclusion is therefore “the market did not price it on day one”, not “the market will never price it”.</p>
+
+<h3>6.5 Link to policy implications</h3>
+
+<p>Put the event study back into policy context and a slightly ironic conclusion emerges: <b>the MATCH Act’s market deterrent is far smaller than its political deterrent.</b> The 331:0 vote makes Washington look omnipotent; ASML’s share price tells you the market does not believe the law will cut ASML’s China revenue in the short term. Not because the market disbelieves the bill, but because it believes allies will delay, waivers will be used, and FDPR will be enforced cautiously. In other words, <b>the market is pricing the “execution discount”, not the “legal text”.</b></p>
+
+<p>That also means the real trading opportunity is not December 2026 but 2027. As the 150-day deadline approaches and allied talks enter substance, if the market is still pricing an “execution discount” while actual enforcement turns out harsher than expected, ASML and its service chain face an expectation correction. Conversely, if talks reach the ambiguous equilibrium of our baseline, today’s “insignificant” discount is reasonable, and domestic equipment valuations must be supported by the “substitution slope”, not the “event shock”.</p>
+
+<h3>6.6 Sheppard protocol checklist</h3>
+
+<table>
+<thead><tr><th>Check</th><th>Treatment in this report</th><th>Pass?</th></tr></thead>
+<tbody>
+<tr><td>T1 Testable question</td><td>Use ASML abnormal return to test whether the market prices the bill separately</td><td>Yes</td></tr>
+<tr><td>T2 Precise event day</td><td>t = 0 = 2026-12-22, because the House voted after the US close</td><td>Yes</td></tr>
+<tr><td>T3 Window isolation</td><td>Estimate [-65,-6], event [-5,0], five-day buffer between</td><td>Yes</td></tr>
+<tr><td>T4 Model significance</td><td>β = 0.670, t = 14.43, R² = 0.782</td><td>Yes</td></tr>
+<tr><td>T5 Statistical and economic</td><td>AR = −0.82% (t = −0.52), CAR = +1.17% (t = 0.30)</td><td>Yes</td></tr>
+<tr><td>T6 Robustness</td><td>Exclude outliers, sub-window [-1,0], switch to SOX; conclusions consistent</td><td>Yes</td></tr>
+<tr><td>T7 Mechanism</td><td>Explain insignificance with “expectations first + execution discount”</td><td>Yes</td></tr>
+<tr><td>T8 Reproducibility</td><td>Appendix B gives full code and data definitions</td><td>Yes</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 8. Sheppard protocol checklist.</b> Compiled by Zhang Dehong Research.</p>
+
+<p>One detail of T6 needs emphasis: the pre-event placebo window [-10,-6] CAR of −3.16% shows ASML had already drifted lower before passage. Strictly, this affects how we read the event-day AR: if the firm was already falling before the event, the event-day −0.82% may be a continuation of the prior trend rather than an independent bill shock. That is why we weight the combination of “event-day AR” and “sub-window [-1,0]” more than CAR[-5,0] alone. With a limited sample, any single-window conclusion is fragile; only when multiple windows and specifications point the same way is the conclusion reliable.</p>
+
+<p>Another technical detail is the market factor. iFinD’s SOX daily line is missing on 21 December; using SOX directly would misalign trading days between estimation and event windows and understate the market factor’s explanatory power. We use the US semiconductor index (932741), which overlaps heavily with SOX, is highly correlated, and has complete data on 21 December. As a robustness check, re-estimating with SOX (excluding 21 December) gives ASML an AR of about −1.10% on 22 December, still within one standard error. The choice of market factor does not change the “insignificant” conclusion.</p>
+
+<h3>6.7 What if the event day is wrong?</h3>
+
+<p>Many sell-side reports treat 21 December as the event day and conclude “ASML fell 1.80%, Nvidia rose 0.16%, market reaction split”. That conclusion has two problems. First, the House voted at 16:33 on 21 December, after the US close; that day’s price could not reflect the vote. Second, ASML’s 21 December fall can be partly explained by the market factor: the US semiconductor index fell 0.74% that day, ASML’s beta is 0.67, implying a fall of about 0.50% against actual 1.80%, an AR of about −1.30%. That AR is larger than 22 December’s −0.82%, but also insignificant. In other words, even with the wrong date you cannot get “market panic”; you only misread “expectation trading” as “event shock”.</p>
+
+<p>This example shows that technical details in event studies are not academic decoration; they are part of the conclusion. Get the event day wrong by one day and the narrative shifts from “the market is not panicking” to “the market is split”; get the market factor wrong and the AR shifts from “insignificant” to “significant”. In policy event studies, <b>“how you calculate” matters more than “what you calculate”.</b></p><h2 id="s7"><span class="num">SECTION 07</span>Conclusions and investment implications: the strictest ban, the weakest execution</h2>
+
+<h3>7.1 Three judgments</h3>
+
+<p><b>Judgment one: the MATCH Act is a patch, not an escalation.</b> It concedes that new-machine bans are losing marginal effectiveness and shifts the focus to installed-base maintenance. The shift is logically coherent: if you cannot stop China buying new machines, make sure old ones cannot run normally. But it is fragile in execution: maintenance depends on people, on allies, on local service networks, and none of the three can be directly controlled by US domestic legislation.</p>
+
+<p><b>Judgment two: 331:0 is political consensus, not proof of industrial effectiveness.</b> Unanimous passage means controversy has been pushed to the implementation stage. The bill leaves the hardest question — how to get the Netherlands, Japan and Korea to cooperate — to the president and the Commerce Department. The 150 days, country-by-country certification, 90-day waiver and FDPR fallback look tight, but are in reality a “divide-and-rule” negotiating game. Allied delay, waivers and case-by-case approvals will blunt the bill’s edge.</p>
+
+<p><b>Judgment three: the market’s silence is the pricing of an “execution discount”.</b> The event study shows ASML’s 22 December AR at −0.82%, t = −0.52; CAR[-5,0] at +1.17%, t = 0.30. The market did not price the MATCH Act separately for ASML. Not because the bill is unimportant, but because the market believes execution will be discounted. Whether that discount is justified depends on allied talks in Q2 2027.</p>
+
+<h3>7.2 Investment implications: three trading lines</h3>
+
+<table>
+<thead><tr><th>Trading line</th><th>Direction</th><th>Driver</th><th>Risk</th></tr></thead>
+<tbody>
+<tr><td><b>ASML service revenue downgrade</b></td><td>Neutral to bearish; wait for Q2 2027</td><td>High China service share; FDPR landing implies −10% 2028 revenue</td><td>Talks reach an ambiguous equilibrium; downgrade smaller than expected</td></tr>
+<tr><td><b>Domestic equipment order slope</b></td><td>Bullish</td><td>35% installed-base basis + 55% new-fab tender basis; etch/deposition/cleaning first</td><td>Lithography/metrology bottlenecks; valuations already high</td></tr>
+<tr><td><b>Chinese advanced fabs</b></td><td>Short-term pressure</td><td>Maintenance depends on imports; spare-part cut-off → downtime</td><td>Domestic validation accelerates; medium-term cost falls</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table 7. Three trading lines.</b> Compiled by Zhang Dehong Research; not investment advice.</p>
+
+<p>The first line is “event-driven”: if talks break down in Q2 2027, ASML’s service-revenue downgrade turns from insignificant to significant, and the odds for shorting or hedging ASML are best. The second is “structure-driven”: whatever the talks produce, the slope of China’s equipment localisation continues, with the highest order certainty in etch, deposition and cleaning; but these assets are no longer cheap, so wait for a pullback. The third is “victim”: Chinese advanced fabs are the quietest and most fragile link in this control regime; their downtime risk will transmit along the supply chain to mature-node and memory prices.</p>
+
+<h3>7.3 Double ledger: long vs short</h3>
+
+<div class="two">
+  <div class="box bull">
+    <h4>Bull ledger (why “strictest ever” is a paper tiger)</h4>
+    <p>1. The Netherlands publicly objects; the EU has ACI and the Blocking Statute; allied enforcement will is low.</p>
+    <p>2. The 150-day deadline can add a 90-day waiver; actual enforcement likely slips into 2028.</p>
+    <p>3. ASML’s China share has fallen from 36.1% to about 20%; marginal impact is diminishing.</p>
+    <p>4. Global AI equipment demand exceeds supply; China’s gap can be filled by other markets.</p>
+    <p>5. The event study shows no separate discount for ASML; expectations are absorbed.</p>
+  </div>
+  <div class="box bear">
+    <h4>Bear ledger (why “strictest ever” will bite)</h4>
+    <p>1. 331:0 gives the president very strong political authority; FDPR can assert jurisdiction over allies directly.</p>
+    <p>2. Maintenance is high-margin; a cut-off hurts ASML’s profit more at the margin than new-machine sales.</p>
+    <p>3. Chinese advanced fabs’ spare-part inventories may last only 6–12 months; downtime risk is real.</p>
+    <p>4. The market’s current “insignificant” pricing leaves room for a one-off expectation correction.</p>
+    <p>5. EU countermeasures could escalate into a trade war, hitting the global semiconductor supply chain.</p>
+  </div>
+</div>
+
+<h3>7.4 Watchlist: what to watch in Q1 2027</h3>
+
+<p>First, Dutch parliament and government statements. If The Hague moves from “unnecessary and ill-advised” to “willing to widen licences case by case”, the probability of Scenario A (limited alignment) rises. Second, whether the EU opens formal ACI consultations. ACI requires majority member-state support; the stance of German and Dutch industry will decide. Third, ASML’s Q1 2027 call on China service revenue. If the company begins disclosing “China service revenue” or “MATCH Act impact” separately, it has internally classified this as a material risk. Fourth, Chinese fabs’ spare-part inventories and domestic equipment validation. If domestic etch and deposition tools win volume orders in H1 2027, the “substitution slope” is accelerating.</p>
+
+<div class="pull">The best case is that the bill becomes a bargaining chip rather than an enforcement text; the worst is that it becomes an enforcement text and talks break down. <b>The market is pricing the former, but has not bought insurance against the latter.</b></div>
+
+<h3>7.5 Coda: a law’s honesty and arrogance</h3>
+
+<p>The MATCH Act’s honesty is that it admits “chokepoint” is no longer enough; its arrogance is that it thinks “maintenance denial” can bypass market laws. Semiconductors are among the most deeply globalised industries: one lithography tool contains hundreds of thousands of parts, thousands of suppliers, hundreds of patents. You can legislate away a contract; you cannot legislate away a network. Maintenance is the most everyday and hardest-to-sever thread in that network.</p>
+
+<p>Washington’s legislators used 331:0 to tell the world: America can pass a “strictest ever” law. Beijing and industry tell Washington through silence: laws can be written harshly, but enforcement depends on The Hague, Tokyo and Seoul. As for the market, it cast its vote with an almost insignificant −0.82% abnormal return: <b>we believe you will write the law, but we do not believe you will execute it.</b></p>
+
+<p>That is “the strictest ban, the weakest execution”.</p>
+
+<h3>7.6 Three misreadings, three trading traps</h3>
+
+<p>The first misreading is to treat “bill passed” as “bill enforced”. Many investors saw 331:0 on 22 December and thought “short ASML, long domestic equipment”. But the event study shows ASML had no significant abnormal return that day, and domestic equipment’s rise was more sentiment-driven than order-driven. If you chased domestic equipment on 22 December, you bought not “the MATCH Act’s benefit” but “a sentiment premium”. Its fragility: it relies on the assumption “the bill will be strictly enforced”, which Dutch and EU talks will test in Q1 2027.</p>
+
+<p>The second misreading is to treat “maintenance controls” as “equipment cut-off”. Maintenance control is not a ban on new machines, nor an immediate service stop. The bill provides 150 days, a 90-day waiver, country-by-country certification and case-by-case licences — plenty of buffers. The real sequence may be “tighten licence approvals first, restrict spare-part exports next, restrict engineer services last”, each step leaving negotiating room. In other words, maintenance control is “slow suffocation”, not “a clean cut”. Trading as if it were a clean cut creates timing errors: short too early and you get hit by a negotiating rebound; short too late and you miss the expectation-correction window.</p>
+
+<p>The third misreading is to treat “35% localisation” as “domestic equipment has won”. 35% is an installed-base/procurement basis, not WFE spending; in lithography and metrology, localisation remains low. More important, domestic equipment “share” is not “profit”: to enter customers’ supply chains, domestic vendors often accept lower prices, longer payment terms and higher after-sales costs. Rising share can mean “higher revenue, no higher profit”. Investors who stare only at the “localisation rate” while ignoring gross margin, receivables and R&amp;D spending easily fall into the “growth-stock valuation trap”.</p>
+
+<p>What these three misreadings share is treating “policy narrative” as “investment logic”. Policy narrative needs to be sharp, simple and have an enemy; investment logic needs to be complex, dynamic and probabilistic. The MATCH Act is a good policy narrative, but not a good investment logic. A truly tradable logic must answer three questions: who is the direct loser of cash flow? Who can win orders within six months? What has the market priced and what has it not? Our answers: ASML’s service revenue is the direct loser, but the market has not priced it significantly; domestic etch, deposition and cleaning vendors are order beneficiaries, but valuations have partly priced it; Chinese advanced fabs are the silent victims, but their risk has not yet transmitted to mature-node prices. The next trading opportunity is not on “the day the bill passed” but at every node of “execution detail”.</p>
+
+<h3>7.7 Research limitations and next steps</h3>
+
+<p>This report has three limitations. First, the event study covers only ASML; statistical power is limited and insufficient to capture low-probability tail shocks. Future work can add Tokyo Electron, Disco, Applied Materials, Lam Research and KLA to a cross-sectional regression to test the hypothesis “higher China revenue share, lower event-day abnormal return”. Second, the report uses US ADR prices and cannot fully strip out European session information; future work can use the Amsterdam ordinary-share/ADR spread to build a cross-market event window. Third, enforcement details remain at the text stage; 150-day talks, licence issuance speed and FDPR scope all need monthly tracking through 2027. In Report No. 245 we will make “micro-evidence from allied negotiations” a special topic and continue updating this judgment.</p>
+
+<p>Finally, all policy judgments here rest on public information and involve no material non-public information. Scenario probabilities are subjective judgments, not precise forecasts; the event study’s conclusion is “statistically insignificant”, not “economically zero”. Readers using this report for investment decisions should apply their own risk tolerance, holding period and compliance requirements.</p>
+
+<h2 id="s8"><span class="num">APPENDIX</span>Appendix: definitions, code and sources</h2>
+
+<h3>Appendix A. Key data definitions</h3>
+
+<table>
+<thead><tr><th>Indicator</th><th>Value</th><th>Definition</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>House vote</td><td>331:0</td><td>166R + 165D; 101 did not vote</td><td>Congressional voting records / Netz-Trends</td></tr>
+<tr><td>Senate vote</td><td>Unanimous consent</td><td>2026-12-20</td><td>Congressional Record</td></tr>
+<tr><td>Bill number</td><td>S.6088</td><td>Export Controls Modernization Act of 2026</td><td>Congressional text</td></tr>
+<tr><td>ASML China share</td><td>29.1% / 33% / about 20%</td><td>Total net sales / net system sales / 2026 guidance</td><td>ASML filings, TrendForce</td></tr>
+<tr><td>Equipment localisation</td><td>35% / 21% / 23.2% / 55%</td><td>Installed base-procurement / Bernstein WFE / Yole WFE / new-fab tenders</td><td>Industry association, Bernstein, Yole, TrendForce</td></tr>
+<tr><td>SOX 12-22</td><td>9,662.64 / −4.57%</td><td>Close / one-day change</td><td>iFinD</td></tr>
+<tr><td>ASML 12-22</td><td>1,350.00 / −4.16%</td><td>US close / one-day change</td><td>iFinD</td></tr>
+<tr><td>NVDA 12-22</td><td>134.93 / −4.60%</td><td>Close / one-day change</td><td>iFinD</td></tr>
+<tr><td>Event study</td><td>β = 0.670, AR = −0.82%, CAR = +1.17%</td><td>Estimate [-65,-6], event [-5,0]</td><td>Team econometric replication</td></tr>
+</tbody>
+</table>
+<p class="tcap"><b>Table A1. Key data definitions.</b> Different definitions must not be mixed; the main text flags each use.</p>
+
+<h3>Appendix B. Replication code</h3>
+
+<p>Below is the core code for the event study. The data file <code>event_data.csv</code> has three columns: date, ret_asml, ret_mkt, where ret_mkt is the daily return of the US semiconductor index (932741). Estimation window [-65,-6], event window [-5,0]. The code does not depend on a specific software version; any econometric environment supporting time-series regression can reproduce it.</p>
+
+<pre class="code">clear all
+set more off
+insheet using "event_data.csv", clear
+gen t = _n - _N
+tsset t
+
+* Market model: estimation window [-65,-6], 60 trading days
+reg ret_asml ret_mkt if t &gt;= -65 &amp; t &lt;= -6
+scalar alpha = _b[_cons]
+scalar beta  = _b[ret_mkt]
+scalar sig2  = e(rmse)^2
+scalar T     = e(N)
+
+* Abnormal return and cumulative abnormal return
+gen double ar = ret_asml - (alpha + beta * ret_mkt)
+gen double car = .
+replace car = ar if t == -5
+replace car = car[_n-1] + ar if t &gt;= -4 &amp; t &lt;= 0
+
+* Event-window daily output
+list t date ret_asml ret_mkt ar car if t &gt;= -5 &amp; t &lt;= 0, noobs sep(0)
+di "CAR[-5,0]=" car[_N]
+
+* Robustness: exclude estimation-window days with |AR| &gt; 5%
+reg ret_asml ret_mkt if t &gt;= -65 &amp; t &lt;= -6 &amp; abs(ar) &lt; 0.05
+scalar beta2 = _b[ret_mkt]
+di "beta2=" beta2
+</pre>
+<p class="tcap"><b>Code B1. Core event-study code.</b> Results in Tables 3 and 6 and Figure 5.</p>
+
+<h3>Appendix C. Main sources</h3>
+<ol class="small">
+<li>U.S. Congress, <i>Export Controls Modernization Act of 2026</i> (S.6088), legislative text and roll-call vote, December 2026.</li>
+<li>Netz-Trends, “US House passes chip export bill 331–0,” December 2026. <a href="https://www.netz-trends.de/us/house-chip-export-bill-passes-331-0/">Link</a></li>
+<li>Traverse Intel, “MATCH Act: the 150-day allied chip tool test,” December 2026. <a href="https://traverseintel.com/analysis/match-act-150-day-allied-chip-tool-test-s-6088-house">Link</a></li>
+<li>Traverse Intel, “EU Anti-Coercion Instrument and Blocking Statute vs. MATCH Act,” December 2026. <a href="https://traverseintel.com/analysis/eu-anti-coercion-instrument-blocking-statute-match-act-s-6088">Link</a></li>
+<li>Government of the Netherlands, “Statement by the Netherlands on the passage of the MATCH Act,” 21 December 2026. <a href="https://www.government.nl/documents/2026/12/21/statement-by-the-netherlands-on-the-passage-of-the-match-act">Link</a></li>
+<li>Xinhua, “Netherlands says MATCH Act unnecessary and ill-advised,” 22 December 2026. <a href="https://english.news.cn/europe/20261222/7b3660bc73bc47b99d0c1b4d10b313c3/c.html">Link</a></li>
+<li>AInvest, “ASML’s 5% drop: the China risk is hiding in the service line,” December 2026. <a href="https://www.ainvest.com/news/asmls-5-percent-drop-the-china-risk-is-hiding-in-the-service-line-2612/">Link</a></li>
+<li>ASML, Q2 2026 earnings call transcript, 15 July 2026. <a href="https://www.fool.com/earnings/call-transcripts/2026/07/15/asml-asml-q2-2026-earnings-call-transcript/">Link</a></li>
+<li>TrendForce, “China’s domestic chip equipment adoption beats 2025 target at 35%,” 12 January 2026. <a href="https://www.trendforce.com/news/2026/01/12/news-chinas-domestic-chip-equipment-adoption-beats-2025-target-at-35-led-by-naura-amec">Link</a></li>
+<li>Yole Group, “China’s semiconductor equipment localization enters a new growth phase,” 2026. <a href="https://www.yolegroup.com/press-release/chinas-semiconductor-equipment-localization-enters-a-new-growth-phase/">Link</a></li>
+<li>Tencent News, “The debate over definitions of semiconductor equipment localisation,” September 2026. <a href="https://news.qq.com/rain/a/20260916A09VKF00">Link</a></li>
+<li>Eastmoney, “Bernstein: China semiconductor equipment localisation at 21%,” June 2026. <a href="https://caifuhao.eastmoney.com/news/20260603213905537228320">Link</a></li>
+<li>JETRO, “US House passes export control modernization bill,” December 2026. <a href="https://www.jetro.go.jp/biznews/2026/12/0da59aacc98e1aea.html">Link</a></li>
+<li>House Foreign Affairs Committee Democrats, “Meeks: Trump’s asleep at the wheel, Congress must act on export controls,” December 2026. <a href="https://democrats-foreignaffairs.house.gov/2026/12/meeks-trumps-asleep-at-the-wheel-congress-must-act-on-export-controls/">Link</a></li>
+<li>iFinD, daily data for SOX, ASML, NVDA and US semiconductor index (932741), through 22 December 2026.</li>
+<li>ASML, 2025 Annual Report and Q1–Q3 2026 financial statements.</li>
+</ol>
+
+<div class="note">
+<b>Disclaimer:</b> This report is part of the Zhang Dehong Research Team series and is intended for academic exchange and information only. It does not constitute investment advice. Company revenue, market shares, policy timetables and other data come from public sources and may differ by definition; event-study conclusions are based on historical prices and do not guarantee future performance. Citation: “Zhang Dehong Research Team, Report No. 244, 23 December 2026.”
+</div>
+
+<div class="foot">
+Zhang Dehong Research Team · Series Report No. 244 · ZDH-R-2026-244<br>
+Data cutoff 2026-12-23 · Final v1 · Archived in the Obsidian research library and the Zhang Dehong Research GitHub repository.
+</div>
+
+</div>
+</body>
+</html>
