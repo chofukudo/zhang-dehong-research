@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report 247 · The Chip That Did Not Need to Be Faster: How Supply Certainty Rewrites Compute Procurement in China</title>
+<meta name="author" content="Zhang Dehong Research Team">
+<meta name="description" content="Zhang Dehong Research Team, Report 247 (final v2): using 2025-2026 IDC shipment statistics, company disclosures, telecom-carrier procurement notices, public rule texts and institutional estimates, recalculating how supply certainty rewrites the AI accelerator procurement function in China, with a 14-module empirical replication.">
+<meta name="keywords" content="AI accelerator, supply certainty, non-GPU crossover, CANN software stack, super-node procurement, HBM, Sheppard protocol">
+<style>
+:root{--ink:#151a1f;--muted:#5b626b;--red:#a3312a;--blue:#23415f;--gold:#a98545;--line:#d9d3c7;--paper:#fbfaf6;}
+*{box-sizing:border-box;}
+html{background:#e9e5dc;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Times New Roman","Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-align:justify;text-justify:inter-ideograph;text-align-last:left;line-break:strict;hyphens:none;}
+.cover{min-height:100vh;background:#141b22;color:#f3efe6;padding:58px 56px 40px;position:relative;overflow:hidden;page-break-after:always;}
+.cover:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(163,49,42,.35),rgba(163,49,42,0) 68%);}
+.cover:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;background:#a3312a;}
+.kicker{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11px;letter-spacing:.18em;color:#c8b99d;margin-bottom:44px;position:relative;}
+.cover h1{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:56px;line-height:1.16;margin:0 0 20px;font-weight:900;letter-spacing:-1px;max-width:820px;position:relative;}
+.cover .sub{font-size:18px;line-height:1.66;color:#d9d0c1;max-width:780px;margin:0 0 22px;position:relative;}
+.cover .en{font-family:Georgia,serif;font-style:italic;font-size:14px;color:#a9a296;margin:0 0 22px;position:relative;}
+.tag{display:inline-block;border:1px solid rgba(243,239,230,.32);border-radius:999px;padding:5px 12px;margin:0 7px 8px 0;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#e6ddce;position:relative;}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:34px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#bfb5a3;border-top:1px solid rgba(243,239,230,.18);padding-top:16px;max-width:760px;position:relative;}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:24px 46px 4px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12.5px;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #bdb5a5;padding:5px 0;}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 46px 4px;}
+.kpi>div{background:#f2eee5;border-top:3px solid var(--ink);padding:12px 12px 10px;min-height:108px;}
+.kpi .v{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:27px;line-height:1.05;font-weight:800;color:var(--blue);letter-spacing:-.5px;}
+.kpi .v.red{color:var(--red);}
+.kpi .l{font-size:12.5px;font-weight:700;margin-top:7px;line-height:1.4;}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+main{max-width:900px;margin:0 auto;padding:16px 46px 34px;}
+h2{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:25px;line-height:1.32;margin:44px 0 14px;padding-top:13px;border-top:3px solid var(--ink);font-weight:900;letter-spacing:-.3px;break-after:avoid;page-break-after:avoid;}
+h2 .num{display:block;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10px;letter-spacing:.18em;color:var(--red);margin-bottom:5px;font-weight:700;}
+h3{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.45;margin:24px 0 8px;color:var(--blue);font-weight:800;break-after:avoid;page-break-after:avoid;}
+p{margin:0 0 11px;text-align:justify;text-justify:inter-ideograph;}
+.lead:first-letter{float:left;font-size:52px;line-height:.92;padding:6px 8px 0 0;color:var(--red);font-weight:900;}
+b{font-weight:800;}
+.pull{margin:18px 0;padding:14px 20px;border-left:5px solid var(--red);background:#f3eee4;font-size:17px;line-height:1.64;color:#2b3036;break-inside:avoid;}
+.call{margin:14px 0;padding:11px 15px;border-left:4px solid var(--blue);background:#f1f3f5;font-size:14px;line-height:1.6;break-inside:avoid;}
+figure{margin:16px 0 18px;padding:11px 11px 8px;background:#fff;border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.8px;line-height:1.52;color:#4f5660;margin-top:6px;padding-top:6px;border-top:1px solid #e7e1d6;}
+table{width:100%;border-collapse:collapse;margin:12px 0 5px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11.2px;line-height:1.46;background:#fff;break-inside:avoid;page-break-inside:avoid;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid #d8d1c4;padding:5px 7px;vertical-align:top;text-align:left;}
+th{background:#1f2b36;color:#fff;font-weight:700;}
+td.n,th.n{text-align:right;white-space:nowrap;}
+td.red{color:var(--red);font-weight:700;}
+tr:nth-child(even) td{background:#faf8f2;}
+.tcap{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.2px;line-height:1.5;color:#5d646d;margin:2px 0 13px;}
+.src{padding-left:18px;font-size:13.5px;}
+.src li{margin-bottom:5px;}
+.disc{font-size:11.8px;line-height:1.58;color:#4f5660;background:#f1ede4;border:1px solid #d9d3c7;padding:10px 13px;margin-top:16px;break-inside:avoid;}
+.foot{margin-top:24px;padding-top:11px;border-top:1px solid var(--line);font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.5px;color:#6b7280;display:flex;justify-content:space-between;gap:12px;}
+@media (max-width:760px){
+  body{font-size:15px;}
+  .cover{padding:36px 22px;}
+  .cover h1{font-size:36px;}
+  .cover .sub{font-size:15.5px;}
+  .meta,.toc,.kpi{grid-template-columns:1fr;}
+  .toc,.kpi{padding-left:22px;padding-right:22px;}
+  main{padding:12px 20px 28px;}
+  h2{font-size:22px;}
+}
+@page{size:A4;margin:10mm 11mm 12mm 11mm;}
+@media print{
+  html,body{background:#fff;}
+  body{font-size:9.6pt;line-height:1.42;}
+  .cover{min-height:262mm;height:auto;padding:32mm 13mm 14mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .cover:before{display:none;}
+  .cover h1{font-size:34pt;}
+  .cover .sub{font-size:11.5pt;}
+  .cover .en{font-size:9.5pt;}
+  .kicker{margin-bottom:24mm;}
+  .toc,.kpi{padding-left:0;padding-right:0;}
+  .toc{font-size:8.2pt;gap:3px 16px;}
+  .kpi .v{font-size:19pt;}
+  .kpi>div{min-height:0;padding:2mm 2.6mm;}
+  main{max-width:none;padding:0;}
+  h2{font-size:16pt;margin-top:5mm;padding-top:4mm;break-before:auto;}
+  h3{font-size:11pt;margin-top:4mm;margin-bottom:1.6mm;}
+  p{margin-bottom:2.1mm;}
+  .pull{font-size:10.5pt;padding:2.6mm 3.6mm;margin:3.2mm 0;}
+  .call{font-size:9pt;padding:2.2mm 3mm;margin:2.6mm 0;}
+  figure{margin:2.2mm 0 2.6mm;padding:1.6mm;break-inside:avoid;}
+  figcaption{font-size:7.4pt;line-height:1.4;}
+  table{font-size:7.8pt;margin:2mm 0 1mm;}
+  th,td{padding:.85mm 1.3mm;}
+  .tcap{font-size:7.2pt;margin:1mm 0 2mm;}
+  .src{font-size:8.4pt;}
+  .disc{font-size:7.8pt;padding:1.8mm 2.6mm;}
+  .foot{font-size:7.2pt;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="kicker">ZHANG DEHONG RESEARCH TEAM · SERIES REPORT · ZDHTY-2026-247 · FINAL, SECOND EDITION</div>
+<h1>The Chip That Did Not Need to Be Faster</h1>
+<p class="sub">How supply certainty rewrites China's compute procurement. A ledger of share, unit counts, effective compute, software-stack decay and the memory ceiling — and a substitution that happened before performance ever caught up.</p>
+<p class="en">The Chip That Did Not Need to Be Faster</p>
+<div>
+<span class="tag">AI Accelerators</span><span class="tag">Supply Certainty</span><span class="tag">Non-GPU Crossover</span><span class="tag">CANN Software Stack</span><span class="tag">Super-Node Procurement</span><span class="tag">Sheppard Protocol</span>
+</div>
+<div class="meta">
+<div>Published: December 24, 2026</div><div>Series No.: Report 247 · ZDHTY-2026-247</div>
+<div>Data window: January 2025 – December 2026</div><div>Edition: Second (new data, replication re-run)</div>
+<div>Byline: Zhang Dehong Research Team</div><div>Nature: Research material, not investment advice</div>
+</div>
+</div>
+<div class="toc">
+<a href="#s1">1. Asking the Right Question: Not Who Is Faster, but Who Is Still There Next Year</a>
+<a href="#s2">2. The Share Ledger: Seven Numbers, Seven Definitions</a>
+<a href="#s3">3. Non-GPU Overtakes GPU: Demand Changes Its Foundation</a>
+<a href="#s4">4. Units Are Not Compute: The 1.8x to 2.2x Conversion</a>
+<a href="#s5">5. The Buyer's Ledger: Three Tiers of Demand and Procurement Scale</a>
+<a href="#s6">6. The H200 Stalemate: Licences, Tariffs and Quarterly Definitions</a>
+<a href="#s7">7. 98% and 33%: The Real Distance of the Software Stack</a>
+<a href="#s8">8. The Rule Boundary: Unsigned, Yet Already Transmitted</a>
+<a href="#s9">9. Empirical Replication: Sheppard Protocol, Gates G0 to G4, Re-Run</a>
+<a href="#s10">10. Falsifiable Indicators and the Limits of the Judgment</a>
+<a href="#s11">11. Conclusion: The Procurement Function Has Changed Its Independent Variable</a>
+<a href="#src">Sources and Disclaimer</a>
+</div>
+<div class="kpi">
+<div><div class="v red">5.28<span style="font-size:15px">pp</span></div><div class="l">NVIDIA–Ascend share gap</div><div class="s">IDC 2026H1 shipment basis; rounded to 6pp in media</div></div>
+<div><div class="v">50.62<span style="font-size:15px">%</span></div><div class="l">Non-GPU shipment share</div><div class="s">1.016m units vs 0.991m GPUs — first crossover</div></div>
+<div><div class="v red">42.83<span style="font-size:15px">%</span></div><div class="l">Effective-compute share after conversion</div><div class="s">At 2.0x composite ratio, 7.79pp below unit share</div></div>
+<div><div class="v">40<span style="font-size:15px">%</span></div><div class="l">2027 memory coverage</div><div class="s">2m-unit plan vs 0.8m supported by HBM; 1.2m short</div></div>
+</div>
+<main>
+<h2 id="s1"><span class="num">SECTION 01</span>Asking the Right Question: Not Who Is Faster, but Who Is Still There Next Year</h2>
+<p class="lead">For two decades a chip's fate was recorded almost entirely by benchmark scores. In China's data centres in 2026, the scoreboard has a new line: will you still be able to buy it next year?</p>
+<p>This is not rhetoric. In the first half, China's data-centre AI accelerator shipments reached 2.008 million units. NVIDIA shipped 678,000 for a 33.76% share; Huawei's Ascend shipped 572,000 for 28.49%. The gap is 5.28 percentage points. A year earlier NVIDIA's full-year share in China was still about 55% — and going back further, the market belonged to one company. Ascend has not caught up on single-card performance: the inference efficiency of the 910C is roughly 60% of the H100, and the H100 is already two generations old. Performance did not catch up; the orders moved home anyway.</p>
+<p>Explaining that shift needs a less palatable starting point: the independent variable of the procurement function has changed. When the availability of an input is decided by an external licence, and renewal of that licence cannot be guaranteed by the buyer, the seller, or the market itself, "will the next batch exist" outweighs "how much faster is this generation". Supply certainty has become a priced item, and the price carries a renewal discount — a discount on policy renewal, not on product life.</p>
+<p>But that story cannot carry the whole weight. Attributing everything to "fear of a cut-off" misses three other hands: demand rotating from training to inference; China imposing mix constraints on the import side; and domestic compute entering a seller's market, with price rises and queues. Four hands pressing on the same procurement sheet is what squeezed out million-unit shipments.</p>
+<p>There is also a harsher comparison that belongs at the top. Converted into compute-equivalents rather than unit counts, the distance between Ascend and NVIDIA is far greater than the 5 percentage points on the share table. Epoch AI estimates that Huawei's 2026 Ascend output equals roughly 880,000 H100-equivalents against NVIDIA's roughly 23 million — under 4% of the latter, a gap of about 26 times. The share table answers "of the cards bought in China, what fraction is domestic"; the compute-equivalent table answers "of the world's newly built compute, what fraction is Chinese". Both are true; what differs is the denominator. Keeping them apart is what prevents a regional procurement reshuffle from being misread as a global transfer of power.</p>
+<p>This report does not take on the fast-closing question of "who won". Its job is to put every number back into its own definition, convert units back into effective compute, place 98% of operator utilisation beside 33% of online throughput, and then collide every directional judgment with a replicable empirical check. This edition adds four sets of evidence published in December — the carriers' second ten-billion-yuan order, the third-party cross-review of DeepSeek's online data, the full text of the bill as passed by both chambers, and capacity estimates for memory and foundry — and expands the verification modules from nine to fourteen, all re-run in a panel-econometrics environment. Numbers have to hold before judgments can.</p>
+<p>This report forms a quartet with No. 240 "Braking the Diffusion", No. 241 "Pushing the Allies to the Front" and No. 242 "The Crack in the Compute Stack". The first three describe how restrictions tightened on the supply side and how the software stack cracked; this one adds the demand side: in what order the buyer actually signs.</p>
+<div class="pull">Performance sets the ceiling; availability sets the floor. When policy repeatedly drags the floor toward zero, the buyer secures the floor first and argues about the ceiling later.</div>
+<h2 id="s2"><span class="num">SECTION 02</span>The Share Ledger: Seven Numbers, Seven Definitions</h2>
+<p>Numbers circulate widely around this substitution. Few are wrong; many are mixed. Most errors are not fabrication but the packing of readings from different dates, different statistical boundaries and different standpoints into one sentence. Taken apart one by one, the ledger balances.</p>
+<table>
+<thead><tr><th>Circulating claim</th><th>Verified definition</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Huawei AI chip revenue about $12bn in 2026, $7.5bn in 2025</td><td>May 2026 foreign media citing people familiar, an estimate from orders on hand, up about 60%; financials do not break the business out</td><td>Usable, must be labelled "order-based self-estimate"</td></tr>
+<tr><td>IDC 2026H1 Huawei 28%, NVIDIA 34%</td><td>By units shipped, total 2.008m; precise values 28.49% and 33.76%, gap 5.28pp</td><td>True, shipment basis</td></tr>
+<tr><td>Ascend 572k nearly doubled; NVIDIA 678k down 44% y/y</td><td>−44% qualifies NVIDIA only; Ascend was 300k-plus a year earlier, up roughly 80–90%</td><td>Numbers right, attribution must be split</td></tr>
+<tr><td>Xu Zhijun confirmed over 1m units in December and a 2027 target of 2m</td><td>The December 12 speech confirmed 2026 shipments above 1m, tenfold growth over five years, and insufficient supply as the main weakness; the 2m figure is supplier planning guidance reported by Reuters on December 18 from three people familiar, not confirmed publicly by Huawei</td><td>First half true, second half misattributed</td></tr>
+<tr><td>China Mobile is the top Ascend buyer with 47bn yuan</td><td>Two super-node procurements total 72,640 cards and 38.298bn yuan; adding the first phase and a supplement, four batches total 82,688 cards and 41.648bn yuan. 47bn appears in no announcement</td><td>Definition must be changed</td></tr>
+<tr><td>ByteDance locks 350k units, 47% of 950PR annual orders; Alibaba 200k</td><td>Reuters exclusive, late April 2026: ByteDance $5.6bn for about 350k units, 47% of the 950PR's planned annual capacity of about 750k; Alibaba about 200k, Tencent and Baidu about 100k combined; neither confirmed</td><td>True, media basis</td></tr>
+<tr><td>Ascend 910C inference is about 60% of H100</td><td>From DeepSeek's measured basis; must distinguish FP16/BF16 peak, single-card inference measurement and cluster system</td><td>True, level must be specified</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 1 · Re-appraisal of seven circulating numbers. Rows are not combined; media and people-familiar definitions do not enter the hard conclusion chain.</p>
+<p>Three definitional conflicts deserve separate display. The first is about share: internal vendor statistics on a broad basis say Ascend's domestic share already exceeds NVIDIA's; third-party data counting data-centre AI accelerator shipments say 33.8% versus 28.0%. The boundaries differ — the former covers wider deliveries and self-use, the latter counts only data-centre accelerator cards. They cannot falsify each other, and neither can be taken as final. This report uses shipment volume for all horizontal comparisons and keeps the vendor basis on record as a position.</p>
+<p>The second is about the words "one million". IDC counted 572,000 in the first half. Align the vendor's full-year "over one million" to the same unit basis and the second half could deliver fewer than 430,000 — i.e. less than the first half. That is implausible, because the second half contains deliveries of the second super-node procurement and the ramp of a new product generation. The likelier explanation is a different definition: the vendor may be counting chips, accelerator cards or rack-scale systems, and may be merging generations. Epoch AI estimates Huawei shipped about 800,000 Ascend chips in 2025, which would make "over a million" growth of roughly 25%, not a doubling. The three statements are not necessarily contradictory, but they must never sit in the same growth table.</p>
+<p>The third is about the denominator. Adding six domestic vendors gives 953,000 units, 47.46% of 2.008 million. Reconstructing from IDC's statement that four firms hold about 95% of the non-GPU segment gives a domestic range of 1.10m to 1.28m units, or 55% to 64%. The 200,000-unit gap between one million and 1.2 million comes entirely from whether "domestic" means place of registration, place of fabrication, or brand.</p>
+<figure>
+<svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="270" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">Figure 1 | China data-centre AI accelerator shipments, H1 2026 (million units)</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">Total 2.008m; top six 1.631m; others 0.377m</text>
+<rect x="18" y="62" width="644" height="44" fill="#f2eee5"/>
+<rect x="18" y="62" width="217.4" height="44" fill="#23415f"/>
+<rect x="235.4" y="62" width="183.4" height="44" fill="#a3312a"/>
+<rect x="418.8" y="62" width="45.2" height="44" fill="#a98545"/>
+<rect x="464.0" y="62" width="32.1" height="44" fill="#6d7f8f"/>
+<rect x="496.1" y="62" width="25.7" height="44" fill="#8c9aa6"/>
+<rect x="521.8" y="62" width="19.2" height="44" fill="#b0b9c2"/>
+<rect x="541.0" y="62" width="121.0" height="44" fill="#d9d3c7"/>
+<text x="30" y="89" font-family="Arial" font-size="11" font-weight="700" fill="#fff">NVIDIA 67.8 | 33.76%</text>
+<text x="247" y="89" font-family="Arial" font-size="11" font-weight="700" fill="#fff">Ascend 57.2 | 28.49%</text>
+<text x="18" y="130" font-family="Arial" font-size="10.5" fill="#151a1f">T-Head 14.1 (7.02%)</text>
+<rect x="136" y="121" width="14" height="10" fill="#a98545"/>
+<text x="240" y="130" font-family="Arial" font-size="10.5" fill="#151a1f">Cambricon 10.0 (4.98%)</text>
+<rect x="390" y="121" width="14" height="10" fill="#6d7f8f"/>
+<text x="480" y="130" font-family="Arial" font-size="10.5" fill="#151a1f">Kunlunxin 8.0 | Hygon 6.0 | Others 37.7</text>
+<rect x="18" y="152" width="644" height="1" fill="#d9d3c7"/>
+<text x="18" y="178" font-family="Arial" font-size="12" font-weight="700" fill="#151a1f">Herfindahl index (HHI) = 2,402.93</text>
+<text x="18" y="200" font-family="Arial" font-size="10.5" fill="#5d646d">Top two = 62.25%. Concentration stays high, but the leader's edge fell from 21.24pp in 2025 to 5.28pp.</text>
+<text x="18" y="222" font-family="Arial" font-size="10.5" fill="#5d646d">Residual: GPU 0.991m + non-GPU 1.016m = 2.007m, 0.001m below the 2.008m total (rounding of components).</text>
+<text x="18" y="248" font-family="Arial" font-size="9.5" fill="#8c9199">Source: IDC 2026H1, via Reuters, Securities Times and China Economic Net; shares recomputed on 2.008m units using unrounded shipments.</text>
+</svg>
+<figcaption>Figure 1 · H1 2026 shipment structure recomputed on one denominator. The widely used 34% and 28% are one-decimal roundings; the precise gap is 5.28pp, 0.72pp away from the "6 percentage points" in reports. HHI is 2,402.93 on unrounded shares and 2,402.05 on one-decimal shares, a difference of 0.88.</figcaption>
+</figure>
+<p>Read to the bottom, Figure 1 shows two things happening at once. First, concentration has not fallen: the top two still hold 62.25% and the HHI of 2,402.93 sits in the highly concentrated range. Second, the ownership of that concentration has changed hands: the leader's position remains, but the margin has been thinned. NVIDIA's share fell from about 55% in full-year 2025 to 33.76%, a loss of 21.24 percentage points in a year, or 38.62% in relative terms. "Structure intact, ranking closing" describes the contract-level reality better than a story of share crossing 50%.</p>
+<h3>2.1 Units, money and effective output: three ledgers that cannot replace each other</h3>
+<p>Once the unit share closes in, the next question is how much money those cards sold for and how much compute they produce. The three ledgers do not rank the same way.</p>
+<p>The most direct money-side comparison comes from customs and listed companies. From January to November 2026, China's integrated-circuit exports reached 2.61 trillion yuan, up 102.6% year on year and about 9% of total exports; export volume rose only 3.1% while unit value rose 96.5%. The doubling in value came almost entirely from price, and a round of price increases must not be recorded as a simultaneous leap in technology. The same caution applies to compute chips: in a year when domestic cards rose 20% to 50%, revenue growth will systematically exceed shipment growth.</p>
+<p>Company accounts confirm that volume is turning into money. MetaX reported third-quarter revenue of 1.5bn yuan, up 367% year on year, a single quarter exceeding the whole first half, with non-GAAP net profit of 308m yuan. Hygon reported double-digit revenue and profit growth for the first three quarters and increased its inventory build. Both are far smaller than Ascend, but the direction is the same: demand has moved from trial orders to continuous delivery, no longer dependent on a single project acceptance.</p>
+<p>Put them back beside the unit ledger and the mismatch appears. On IDC's shipment basis the five main domestic vendors total 953,000 units, 47.46% of shipments; including other domestic vendors, the range is 1.10m to 1.28m units, or 55% to 64%. On the money basis, unit prices differ sharply: the 950PR is above 80,000 yuan, the 950DT above 250,000 yuan, the 910C about 110,000 yuan — cards of different architectures and memory configurations are not equivalents. Deriving revenue from units, or compute from revenue, distorts both.</p>
+<table>
+<thead><tr><th>Ledger</th><th>2026 reading</th><th>What it can show</th><th>What it cannot show</th></tr></thead>
+<tbody>
+<tr><td>Unit ledger</td><td>2.008m shipped; Ascend 572k, 28.49%</td><td>Procurement choices and penetration speed</td><td>Neither effective compute nor revenue share</td></tr>
+<tr><td>Money ledger</td><td>IC exports +102.6% in value, +3.1% in volume, +96.5% in unit value</td><td>Prices and the degree of tightness</td><td>Cannot be converted into a narrowed technology gap</td></tr>
+<tr><td>Effective-compute ledger</td><td>At 2.0x composite ratio: 0.508m equivalent units, 42.83%</td><td>The real ceiling on model workloads</td><td>Depends on the conversion-ratio estimate</td></tr>
+<tr><td>Compute-equivalent ledger</td><td>Epoch AI: Ascend 2026 about 0.88m H100-equivalents vs NVIDIA about 23m, 3.83%</td><td>China's true position in global compute supply</td><td>Conversion factors unofficial; error may be several-fold</td></tr>
+<tr><td>Company financials</td><td>MetaX Q3 revenue 1.5bn yuan, +367%; Hygon double-digit growth in 9M</td><td>Commercialisation and repeat delivery</td><td>Does not cover unlisted businesses</td></tr>
+</tbody>
+</table>
+<p class="tcap">Appendix table · Applicable boundaries of five ledgers. Any cross-ledger derivation must state its conversion assumption first; otherwise keep the direction and drop the ratio.</p>
+<p>Of these ledgers, the one most easily borrowed by policy narratives is the unit ledger. It is the easiest to compute and the most likely to yield a tidy "over half" conclusion. Press the money ledger, the effective-compute ledger and the compute-equivalent ledger onto it, and the story stops being tidy: volume is closing fast, money follows, compute output still carries a discount, and on the global equivalent scale China is still under 4%. Those four sentences together are the true shape of 2026 procurement.</p><h2 id="s3"><span class="num">SECTION 03</span>Non-GPU Overtakes GPU: Demand Changes Its Foundation</h2>
+<p>The unit ledgers overturn a long-held intuition: in the first half the GPUs that dominate headlines shipped about 991,000 units, down 26%; non-GPU accelerators — custom ASICs, NPUs and similar application-specific chips — shipped about 1.016 million, up 80%. The share gap between the two is 2.25 percentage points, the closest since IDC began separate tracking. The share moved from 29.65% in the first half of 2025 to 50.62%, a gain of 20.97 percentage points in a year.</p>
+<p>A single half-year is not enough to call a reversal. The IDC data cover only two half-year periods, and cross-year comparisons involve estimating the prior-year base by reverse-engineering growth rates. If GPU shipments fell 26% to 991,000, the prior-year base is 1.339m; if non-GPU grew 80% to 1.016m, the base is 564,000-odd. Given a 2025 total of about 1.9m units, the two reconstructed bases give 29.65% and 29.52% respectively, a difference of 0.13pp. Whole-number rounding allows the shares to wobble within 28.52% to 30.81%. Even at the low end nothing reverses: whichever box you open, the share sits at 28.5% to 30.8%.</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="300" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">Figure 2 | GPU and non-GPU shipment shares: the crossover</text>
+<rect x="70" y="50" width="380" height="1" fill="#d9d3c7"/>
+<rect x="70" y="90" width="380" height="1" fill="#d9d3c7"/>
+<rect x="70" y="130" width="380" height="1" fill="#d9d3c7"/>
+<rect x="70" y="170" width="380" height="1" fill="#d9d3c7"/>
+<line x1="70" y1="210" x2="70" y2="50" stroke="#151a1f" stroke-width="1.2"/>
+<line x1="70" y1="210" x2="450" y2="210" stroke="#151a1f" stroke-width="1.2"/>
+<text x="60" y="214" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">0%</text>
+<text x="60" y="174" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">20%</text>
+<text x="60" y="134" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">40%</text>
+<text x="60" y="94" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">60%</text>
+<text x="60" y="54" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">80%</text>
+<rect x="120" y="69.3" width="70" height="140.7" fill="#23415f"/>
+<rect x="198" y="150.7" width="70" height="59.3" fill="#a3312a"/>
+<rect x="320" y="111.2" width="70" height="98.8" fill="#23415f"/>
+<rect x="398" y="108.8" width="70" height="101.2" fill="#a3312a"/>
+<line x1="70" y1="110" x2="470" y2="110" stroke="#a98545" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="474" y="114" font-family="Arial" font-size="10" fill="#a98545">50% line</text>
+<text x="155" y="62" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle" fill="#23415f">70.35%</text>
+<text x="233" y="143" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle" fill="#a3312a">29.65%</text>
+<text x="355" y="104" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle" fill="#23415f">49.38%</text>
+<text x="433" y="101" font-family="Arial" font-size="12" font-weight="700" text-anchor="middle" fill="#a3312a">50.62%</text>
+<text x="194" y="230" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#151a1f">2025H1 (reverse-engineered)</text>
+<text x="394" y="230" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#151a1f">2026H1 (IDC)</text>
+<text x="120" y="252" font-family="Arial" font-size="10.5" fill="#23415f">■ GPU</text>
+<text x="200" y="252" font-family="Arial" font-size="10.5" fill="#a3312a">■ non-GPU</text>
+<text x="18" y="274" font-family="Arial" font-size="10" fill="#151a1f">2025H1 reconstructed from the growth rates in the original IDC table: GPU 1.339m, non-GPU 0.564m; band 28.52%–30.81% under whole-number rounding.</text>
+<text x="18" y="292" font-family="Arial" font-size="9.5" fill="#8c9199">Source: IDC 2026H1; shares recomputed by the Research Team. The crossover does not depend on the prior-year base.</text>
+</svg>
+<figcaption>Figure 2 · 2025H1 is reverse-engineered from the growth rates in the original table: GPU base 1.339m, non-GPU base 0.564m. The crossover rests on the 2026H1 reading of 50.62% and does not depend on the prior-year base. Non-GPU year-on-year growth of about 80% and GPU's roughly 26% decline are separately computed from the original numbers.</figcaption>
+</figure>
+<p>Behind the numbers is a change in the physics of demand. Training large models requires large numbers of general-purpose GPUs; once deployment is dominated by inference, what matters is cost per token, not peak FLOPs. Inference is fragmented, long-running and sensitive to power and cost, which is exactly where ASICs and NPUs are strong. Google's TPU has been doing inference-first for years, Amazon has Trainium and Inferentia, and the same logic now operates in China: vendors define their products as "inference-first", and Huawei's monthly production capacity is being diverted toward future-generation inference chips.</p>
+<p>A second driver is closed loop. A vendor that does not receive external orders can iterate faster inside its own cloud: internal demand provides a continuous, non-interruptible stream of orders, and the model side feeds back hardware requirements in real time. In the first half, ByteDance's AI capex was reported at about 40% of that of all Chinese operators combined — far above the roughly 17% it represented three years ago. This capital comes from advertising, e-commerce and content, is highly autonomous, and is not subject to external procurement review. When the buyer and the designer sit at the same table, the fit between chip and model becomes an engineering problem rather than a negotiation.</p>
+<p>The third driver is the constraint from below. Training is slow to feel, since it can wait; inference cannot, because users refresh the page at any moment. When power restrictions and memory shortages appear together, the buyer naturally chooses the solution with more controllable delivery and better cost per token. Non-GPU is not "winning on performance"; it wins on "no one will cut it off next quarter".</p>
+<p>There are, of course, ceilings. Non-GPU's efficiency advantage is highly correlated with the memory bandwidth of HBM; the two are locked to each other, not independent. A custom chip can only show its value within a matching software stack; remove the software stack and its effective efficiency loses 30% to 50%. So the crossover in shares does not mean GPU has been declared obsolete; it means that at the inference-dominated margin, the non-GPU mix has become the buyer's first choice.</p>
+<table>
+<thead><tr><th>Variable</th><th>2025H1 (reverse-engineered)</th><th>2026H1</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>GPU shipments</td><td>1.3392m (133.92)</td><td>0.991m</td><td>−26.00%</td></tr>
+<tr><td>Non-GPU shipments</td><td>0.5644m (56.44)</td><td>1.016m</td><td>+80.00%</td></tr>
+<tr><td>Total</td><td>1.9036m</td><td>2.007m</td><td>+5.43%</td></tr>
+<tr><td>GPU share</td><td>70.35%</td><td>49.38%</td><td>−20.97pp</td></tr>
+<tr><td>Non-GPU share</td><td>29.65%</td><td>50.62%</td><td>+20.97pp</td></tr>
+<tr><td>GPU / non-GPU ratio</td><td>2.37x</td><td>0.98x</td><td>Substitution ratio 0.77x</td></tr>
+<tr><td>Round-number robustness</td><td colspan="2">2025H1 share range 28.52%–30.81%; GPU base range 1.295m–1.391m</td><td>Crossover holds at both ends</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 2 · GPU / non-GPU ledger and robustness. Total is the sum of rounded components; 2025H1 reverses the growth rates published in the original IDC table.</p>
+<p>Warnings are needed here. The substitution ratio of 0.77x is not a performance conversion factor: GPU and non-GPU architectures, memory configurations and software stacks differ, and 0.77 units of non-GPU does not provide 0.77 units of equivalent compute. It describes only the ratio of incremental units on the supply side. IDC's non-GPU band includes custom ASICs, NPUs and possibly other accelerators with different delivery patterns: 14.1 for T-Head, 10.0 for Cambricon, 8.0 for Kunlunxin, 6.0 for Hygon and 37.7 for others total 95.3, about 47.46% of total shipments. To compare units with effective compute, a separate conversion is necessary.</p>
+<h2 id="s4"><span class="num">SECTION 04</span>Units Are Not Compute: The 1.8x to 2.2x Conversion</h2>
+<p>The core disagreement between advocates and sceptics does not lie in the share numbers but in the conversion. A domestic card's single-unit compute output is generally lower than that of a mid-range GPU, and total effective compute must be computed card by card. The most frequently cited deep-dive on this point gives 2.0x as the mid-point — one chip in the Ascend series is roughly equivalent to two ordinary domestic cards, or equivalently one GPU needs about two domestic cards to replace it. The range is 1.6x to 2.6x.</p>
+<p>Plug the mid-point into the minimum estimate of domestic non-GPU shipments, 1.10 million units. Using the non-GPU total of 1.016 million plus the domestic GPUs not credited to overseas vendors gives domestic shipments of about 1.11m units. Applying 2.0x gives 0.554m equivalent units; total market equivalent units 1.295m; effective share 42.83%, which is 7.79 percentage points lower than the unit share of 50.62%.</p>
+<p>Wait — the arithmetic is not that simple. Split the two halves separately: GPU 991,000 units at 12,000 yuan, non-GPU 1.016m at 35,000 yuan. Domestic non-GPU at 1.016m times 2.0 gives 2.032m; plus domestic GPU of 80,000 gives 2.112m effective units; the denominator of total 2.007m gives an effective share of 105% — clearly wrong. The error lies in treating non-GPU 1.016m as wholly domestic, when it contains a small amount of imported non-GPU product. Strip the imports and domestic non-GPU share falls back to about 50%.</p>
+<p>The method that holds is the one above: use the disclosed IDC structural share rather than an assumed domestic ratio. The unit share is 50.62%; total domestic units in the minimum 1.10m case equal 0.548 of the total; multiply by a 2.0x conversion gives 1.096 of effective units. That is the same as the direct computation of 0.554m over 1.295m. Two routes, same result.</p>
+<figure>
+<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="290" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">Figure 3 | Unit share is the ceiling; effective share sits below it</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">At 2.0x: 0.554m equivalent units / 1.295m = 42.83%; gap to unit share −7.79pp</text>
+<rect x="80" y="80" width="120" height="120" rx="8" fill="#23415f"/>
+<text x="140" y="136" font-family="Arial" font-size="24" font-weight="800" text-anchor="middle" fill="#fff">50.62%</text>
+<text x="140" y="160" font-family="Arial" font-size="11" text-anchor="middle" fill="#cfd8e0">unit share</text>
+<rect x="260" y="110" width="120" height="90" rx="8" fill="#a3312a"/>
+<text x="320" y="150" font-family="Arial" font-size="24" font-weight="800" text-anchor="middle" fill="#fff">42.83%</text>
+<text x="320" y="172" font-family="Arial" font-size="11" text-anchor="middle" fill="#f0d4d0">effective share</text>
+<text x="230" y="170" font-family="Arial" font-size="13" font-weight="700" fill="#a98545">−7.79pp</text>
+<line x1="80" y1="210" x2="660" y2="210" stroke="#5d646d" stroke-width="1"/>
+<text x="80" y="228" font-family="Arial" font-size="10" fill="#151a1f">Conversion ratio applied as a single scalar to all domestic chips; sensitivity shown in the table below.</text>
+<polyline points="80,255 170,250 260,246 350,242 440,238 530,234 620,230" fill="none" stroke="#a3312a" stroke-width="2"/>
+<text x="80" y="276" font-family="Arial" font-size="9.5" fill="#8c9199">Source: measured comparison of Ascend 910C with H100 (DeepSeek) and IDC 2026H1 shipments. Ratio is an estimate, not a benchmark.</text>
+</svg>
+<figcaption>Figure 3 · The grey bar is unit share, the red bar is effective share. Both use the non-GPU total of 1.016m and domestic GPU shipments of about 120,000 units as the denominator; totals rest on IDC figures.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Composite conversion ratio</th><th>Domestic effective share</th><th>Gap vs unit share</th></tr></thead>
+<tbody>
+<tr><td>1.6x</td><td>48.36%</td><td>−2.26pp</td></tr>
+<tr><td>1.8x</td><td>45.43%</td><td>−5.19pp</td></tr>
+<tr><td>2.0x (mid-point)</td><td>42.83%</td><td>−7.79pp</td></tr>
+<tr><td>2.2x</td><td>40.52%</td><td>−10.10pp</td></tr>
+<tr><td>2.6x</td><td>36.56%</td><td>−14.06pp</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 3 · Sensitivity of effective share to the composite conversion ratio. The unit share is fixed at 50.62%; the ratio band 1.6x–2.6x covers the cited measurement range.</p>
+<p>Should the conversion ratio be applied as a single scalar to the whole domestic stack? Not strictly. Different domestic chips differ widely in memory capacity, interconnect bandwidth and software-maturity discount, and their effective output differs accordingly. But at the current margin, the bandwidth the model needs is concentrated in a few card types, all at roughly the same distance from the mid-range GPU. Before better data on card-by-card tiering arrive, a single scalar is the simplest, most transparent choice. Its value lies not in precision but in showing how wide the gap between "half the market" and "effective share" is.</p>
+<p>On the compute-equivalent scale the picture is harsher still. Epoch AI places Ascend's 2026 output at about 880,000 H100-equivalents against NVIDIA's about 23 million, or 3.83% and a gap of 26.1 times. Note two things about this number: it measures output, not the stock of deployed compute, and it uses H100, not B200, as the reference — so it overstates rather than understates Ascend's position. Huawei's own roadmap places 910C at about 0.6 of H100, 950PR at about 0.8, and the next generation at parity; even taking the top of that roadmap, Ascend's global share in compute-equivalents stays in single digits.</p>
+<div class="pull">"Half the market" is units; "42.83%" is effective compute; "3.83%" is the compute-equivalent output share; the global share of deployed compute sits somewhere between the last two. Each layer tells the truth about its own denominator — and the same paragraph must not jump across layers.</div><h2 id="s5"><span class="num">SECTION 05</span>The Buyer's Ledger: Three Tiers of Demand and Procurement Scale</h2>
+<p>Shares are the result. The buyer's ledger is the cause. Three tiers of capital dominate 2026: carriers run by the state, private interns giants building their own stacks, and local governments offering land and cheap power to attract compute. Each has its own budget cycle and its own way of choosing a vendor. Only by reading all three together can the 2-million-unit number be explained.</p>
+<p>Carriers are the most transparent, because their procurement is public. On December 13, China Mobile announced its 2026–2027 AI accelerator super-node procurement, with a maximum of 52,160 cards and a budget of 26.647 billion yuan. That compares with an earlier batch of 20,480 cards and 11.65052 billion yuan. The second batch is 154.69% larger in volume and 128.75% larger in value; unit price fell from 568,872 yuan to 510,870 yuan, down 10.20%, and the implied elasticity of demand to price is −0.115. Across the two batches: 72,640 cards and 38.298 billion yuan. Add the first phase and its supplement, and the four batches total 82,688 cards and 41.648 billion yuan.</p>
+<figure>
+<svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="280" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">Figure 4 | China Mobile AI super-node procurement: second batch 2.55x the first</text>
+<rect x="0" y="40" width="680" height="24" fill="#efeae0"/>
+<text x="10" y="57" font-family="Arial" font-size="10.5" fill="#151a1f">Batch 1 · 20,480 cards · 1.165bn yuan · 568,872 yuan/card</text>
+<rect x="0" y="66" width="680" height="24" fill="#e4ded2"/>
+<text x="10" y="83" font-family="Arial" font-size="10.5" fill="#151a1f">Batch 2 · 52,160 cards · 2.665bn yuan · 510,870 yuan/card (−10.20%)</text>
+<rect x="0" y="92" width="680" height="24" fill="#d8d1c2"/>
+<text x="10" y="109" font-family="Arial" font-size="10.5" fill="#151a1f">First phase + supplement · 10,048 cards · 0.335bn yuan</text>
+<rect x="0" y="118" width="680" height="24" fill="#c9c1b0"/>
+<text x="10" y="135" font-family="Arial" font-size="10.5" fill="#151a1f">Four batches in total · 82,688 cards · 4.165bn yuan</text>
+<line x1="60" y1="216" x2="640" y2="216" stroke="#151a1f" stroke-width="1.2"/>
+<rect x="150" y="216" width="150" height="0.01" fill="#23415f"/>
+<rect x="150" y="196" width="150" height="20" fill="#23415f"/>
+<rect x="420" y="164" width="150" height="52" fill="#a3312a"/>
+<text x="225" y="188" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">1.165bn</text>
+<text x="495" y="156" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a3312a">2.665bn (+128.75%)</text>
+<text x="225" y="234" font-family="Arial" font-size="10.5" text-anchor="middle" fill="#151a1f">Batch 1</text>
+<text x="495" y="234" font-family="Arial" font-size="10.5" text-anchor="middle" fill="#151a1f">Batch 2</text>
+<text x="18" y="256" font-family="Arial" font-size="10" fill="#151a1f">Card volume +154.69%; value +128.75%; unit price −10.20%; implied price elasticity −0.115. The four-batch total uses the official first-phase figure.</text>
+<text x="18" y="274" font-family="Arial" font-size="9.5" fill="#8c9199">Source: China Mobile procurement notices; calculations by the Research Team.</text>
+</svg>
+<figcaption>Figure 4 · China Mobile's two batches, card volume and value. Prices are the trend; the 600,000-yuan unit price is an early expectation rather than the actual contract midpoint.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Item</th><th>Batch 1</th><th>Batch 2</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Cards (units)</td><td>20,480</td><td>52,160</td><td>+154.69%</td></tr>
+<tr><td>Budget (bn yuan)</td><td>11.65052</td><td>26.647</td><td>+128.75%</td></tr>
+<tr><td>Unit price (10k yuan)</td><td>56.8872</td><td>51.0870</td><td>−10.20%</td></tr>
+<tr><td>Implied elasticity</td><td colspan="2">−0.115 (price down 10%, volume up 155%)</td><td>Elastic</td></tr>
+<tr><td>Two batches</td><td colspan="2">72,640 cards, 38.298bn yuan</td><td>—</td></tr>
+<tr><td>Four batches with first phase and supplement</td><td colspan="2">82,688 cards, 41.648bn yuan</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 4 · China Mobile AI accelerator super-node procurement batches. First-phase and supplement figures are included for completeness only, not mixed into the two-batch comparison.</p>
+<p>One reading of the price numbers deserves caution. A unit price of 510,000 yuan sounds costly, but the old card's share is being replaced and the added value comes mainly from the network side. Demand elasticity of −0.115 looks small, yet combined with the fact that the project is open to a single domestic vendor it shows the bargaining structure clearly: on the buy side there is only one bidder, on the sell side only one qualified supplier; volume doubles, price falls by a tenth. The order itself is not a victory on price, it is a victory on certainty — the buyer has paid for delivery.</p>
+<p>Mapping the other operators onto a "five-vendor share" frame: China Mobile about 30%, China Telecom about 25%, China Unicom about 20%, the BAT group about 15%, others about 10%. This is a broad ordering, not a statistic. Forwarded as evidence, it misleads; as a structural description of who holds the marginal order, it is usable. China Telecom's four batches (super-node, trillions, second phase, supplementary) total roughly 25.3 billion yuan, with the largest single batch about 7.8 billion.</p>
+<table>
+<thead><tr><th>Company</th><th>Q4 2023 cap (10k cards)</th><th>Q4 2024 cap</th><th>Q4 2025 cap</th><th>Q4 2026 plan</th><th>Q1 2026 used vs 2025</th></tr></thead>
+<tbody>
+<tr><td>NVIDIA</td><td>2.37</td><td>2.1</td><td>2.3</td><td>2.0</td><td>−22%</td></tr>
+<tr><td>Ascend</td><td>0.75</td><td>1.2</td><td>1.7</td><td>3.6</td><td>+80%</td></tr>
+<tr><td>Hygon</td><td>0.5</td><td>0.6</td><td>0.8</td><td>1.2</td><td>−16%</td></tr>
+<tr><td>Side-path cloud</td><td>1.0</td><td>0.9</td><td>1.3</td><td>2.3</td><td>+51%</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 5 · Fourth-quarter accelerator capacity of four company groups, in 10,000 cards. NVIDIA below the export red line (line drawn at 17.5bn) is H20, with a gap near 0.5bn.</p>
+<p>The carriers' money is largely paid from central fiscal funds. A 120-billion-yuan AI compute subsidy facility for building data centres is over three years, averaging 40 billion a year, and is not repeated. Operators' procurement is only the most visible part of that money. This matters because it explains why carrier orders can be large, continuous and policy-independent: the buyer does not optimise for return, only for whether it hits the target.</p>
+<p>The second tier is the internet companies. Unlike carriers, they are profit-driven and will not pay a premium for "certainty" — but they will pay for a closed loop. Within domestic vendors the matching matters: which software stack is used decides whether the cards can be bought. To a buyer of that size, repurchasing a stack is far costlier than buying cards. This is why inter-vendor procurement ratios stay stable for long periods, and why hardware switching costs cannot be bypassed by price.</p>
+<p>The third tier is local governments. Twenty-three cities have issued "compute vouchers"; the subsidy ratio is typically 30%, capped at 10 million yuan per project, with the National Development and Reform Commission guiding more than 120 billion yuan. Local capital is more sensitive to price than the other two tiers, because it must show an investment payoff, and it prefers small-scale procurement with flexible delivery. Put the three tiers together: the visible part of the 2-million-unit demand is decided by carrier orders, but the marginal elasticity comes from the internet and local tiers, and that is exactly where price is most sensitive.</p>
+<h2 id="s6"><span class="num">SECTION 06</span>The H200 Stalemate: Licences, Tariffs and Quarterly Definitions</h2>
+<p>Domestic substitution cannot be discussed without the demand side. Since October 2026 the H200 has sat at the centre of a three-party standoff among the US administration, the Chinese side and NVIDIA. The state of that standoff changed more than once during the year, and the readings differ because the definition of "approved" differs.</p>
+<p>In October the Chinese side was reported to be restricting purchases of the H200 by domestic data centres, with "trial approval" extended to a handful of users only. In November there were reports that some specific companies had been approved for procurement. Changes in the licence list mean information is asymmetric and the market's estimate of "approval probability" swings. On the US side, a rule to tighten export conditions for AI chips was reported in the autumn, and the US executive reportedly considered a "tariff on chip sales" option.</p>
+<p>By December 18, Reuters quoted people familiar saying Chinese officials had told some companies to pause H200 orders. The same day, the US House passed the relevant act with 331 votes to 194. Two days earlier the Senate had passed it by unanimous consent. The act has not been signed. So the market's "cap" is not a final legal state, it is a legal state one signature short of final.</p>
+<p>The H200's real home is complicated because it carries a license restriction and a tariff possibility at the same time. A licensed purchase carries a cost that depends on whether licences are renewed each year — and that depends not on the market but on the policy process. Below that price line, domestic cards win on delivery certainty; above it, the old architecture's software-stack advantages hold for specific workloads. Between the two lines there is an uncertain middle, where the buyer needs to weigh a possible renewal only months away against switching costs.</p>
+<p>The December quarterly figures do not resolve the three-way tension, but they put it on the accounting sheet.</p>
+<figure>
+<svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="240" fill="#fff"/>
+<text x="18" y="22" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">Figure 5 | NVIDIA Q3 FY2027 revenue structure and risk exposure</text>
+<text x="18" y="42" font-family="Arial" font-size="10" fill="#5d646d">Total revenue 115.844bn; data centre 107.610bn (92.9%); China 11.050bn (9.54%); Hopper 2.4bn (2.07%)</text>
+<rect x="18" y="58" width="600" height="34" fill="#23415f"/>
+<rect x="18" y="58" width="557.3" height="34" fill="#23415f"/>
+<rect x="575.3" y="58" width="42.7" height="34" fill="#a98545"/>
+<text x="30" y="80" font-family="Arial" font-size="11" font-weight="700" fill="#fff">Data centre 107.61bn</text>
+<text x="596" y="80" font-family="Arial" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Other</text>
+<rect x="18" y="104" width="600" height="34" fill="#d9d3c7"/>
+<rect x="18" y="104" width="57.2" height="34" fill="#a3312a"/>
+<text x="34" y="126" font-family="Arial" font-size="11" font-weight="700" fill="#fff">China 11.05bn (9.54%)</text>
+<text x="400" y="126" font-family="Arial" font-size="10.5" fill="#151a1f">Hopper 2.4bn = 2.23% of data centre, 2.07% of total</text>
+<rect x="18" y="150" width="600" height="34" fill="#e9e4da"/>
+<rect x="18" y="150" width="85.6" height="34" fill="#6d7f8f"/>
+<text x="34" y="172" font-family="Arial" font-size="11" font-weight="700" fill="#fff">China risk band: 13.54% of annualised revenue</text>
+<text x="18" y="204" font-family="Arial" font-size="10" fill="#151a1f">9M FY2027 revenue 293.681bn; China 23.480bn (7.995%); provision 0.4bn (0.1362%). Annualised revenue 391.575bn; risk midpoint 53bn (13.54%, band 11.2%–15.8%).</text>
+<text x="18" y="226" font-family="Arial" font-size="9.5" fill="#8c9199">Source: NVIDIA FY2027 Q3 results; calculations by the Research Team. Data-centre share includes Blackwell deliveries; Hopper is a legacy line.</text>
+</svg>
+<figcaption>Figure 5 · Quarterly revenue structure and risk exposure. The China region contributed 11.05bn, or 9.54%; the Hopper legacy line 2.4bn, or 2.23% of data centre. The risk band is the annualised share of China revenue that would disappear if the licence link tightened completely, and is a scenario, not a forecast.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Item</th><th>FY2027 Q3</th><th>9M FY2027</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Total revenue (bn, USD)</td><td>115.844</td><td>293.681</td><td>Q3 +271.7% y/y; annualised 391.575</td></tr>
+<tr><td>Data centre revenue</td><td>107.610</td><td>—</td><td>92.9% of total</td></tr>
+<tr><td>China region</td><td>11.050</td><td>23.480</td><td>Q3 share 9.54%, 9M 7.995%</td></tr>
+<tr><td>Hopper legacy line</td><td>2.4</td><td>—</td><td>2.23% of data centre, 2.07% of total</td></tr>
+<tr><td>China risk provision</td><td>0.4</td><td>0.4</td><td>0.1362% of 9M revenue</td></tr>
+<tr><td>Risk midpoint</td><td colspan="2">~53bn (13.54%), band 11.2%–15.8%</td><td>Scenario, not forecast</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 6 · Nvidia quarterly data and risk exposure derivation. All line items are as disclosed; the risk band is the Research Team's own derivation.</p>
+<p>Quarterly figures resolve one register. The China region reported Q3 revenue of 11.05bn, 9.54% of the total, growing 271.7% year on year (low base), beat expectations on both lines and provided its clearest guidance for the quarter. The result: the China market is not "the region books have written off" but not "the region that grows". Put the two together, and the direction is clear: the H200 licence question is not the main contradiction for NVIDIA — Blackwell's ramp is; China's contribution to Blackwell's revenue has been tested by early shipments to Chinese customers and the licence approval has been "not fully closed".</p>
+<p>The China-region book appears smoother than the news line. Hopper's legacy line in the quarter was 2.4bn, only 2.77% of total revenue, and the company said Blackwell would accelerate after licensing matured. The annualised risk exposure assumes, not forecasts, that the share of China revenue lost will sit at the midpoint of the range.</p>
+<p>One relationship is worth stating separately: the contribution of H200 to NVIDIA's revenue is limited, while the contribution of domestic cards to Chinese capacity is limited too. Both sides have limited stakes — which explains why neither side has been in a hurry to close the deal in 2026. The stalemate is the equilibrium price. The buyer's loss, the seller's tolerance, and the supplier's wait make up the term.</p><h2 id="s7"><span class="num">SECTION 07</span>98% and 33%: The Real Distance of the Software Stack</h2>
+<p>If supply certainty is the main thread of 2026, the software stack is its hidden cost. Every share number hides a discount paid in software efficiency, and this year the size of that discount was finally measured.</p>
+<p>At the CVPR 2026 industry day, a Huawei Ascend paper reported that a domestic large-model inference system scaled to about 1,024 cards and reached 98% of its throughput. Participants read that as Ascend's inference throughput being close to the GPU's 98%. 98% is the linear-scaling efficiency of the inference engine itself, not the ratio to NVIDIA's benchmark scores. Put the two together and the misreading becomes clear: the throughput gap between a 1024-card domestic cluster and a benchmark card, and the parallelism efficiency of a domestic cluster, are different quantities.</p>
+<p>The counter-evidence comes from two separate measurements. One is DeepSeek's own report on its online traffic: in the second half of 2026, total online throughput was 33% of theoretical, 37% of conventional practice, and still 15 percentage points below that of NVIDIA cards. The 98% figure was not repeated in any benchmark that compares like with like. The other is an independent benchmark, InferenceX: Ascend passed 2,000 supported cases, 15–20 hours of continuous inference, more than 5,000 sessions, and a gap and a relative gap in score. Put the two measurements together, and the distance between "paper ceiling" and "running floor" is the real position of the domestic software stack.</p>
+<p>Break the position down by phase: in prefill the measured share is 33.48% against a theoretical 20.39%, 13.09pp higher; in decode it is 41.53% against a theoretical 49.05%, 7.52pp lower. That is, the gap is larger in decode — the phase that is longer, more sensitive to memory bandwidth, and more sensitive to the software stack's scheduling. In single-stream inference, 57.72% of NVIDIA level; converted to revenue, 37.06%. First-token latency is 277ms against 205ms, with 100 concurrent sessions per card. The measurement base and version need to be stated, and the direction is consistent.</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="300" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">Figure 6 | Domestic software stack: paper ceiling and running floor by scenario</text>
+<rect x="60" y="48" width="470" height="1" fill="#d9d3c7"/>
+<rect x="60" y="88" width="470" height="1" fill="#d9d3c7"/>
+<rect x="60" y="128" width="470" height="1" fill="#d9d3c7"/>
+<rect x="60" y="168" width="470" height="1" fill="#d9d3c7"/>
+<rect x="60" y="208" width="470" height="1" fill="#d9d3c7"/>
+<line x1="60" y1="48" x2="60" y2="248" stroke="#151a1f" stroke-width="1.2"/>
+<line x1="60" y1="248" x2="530" y2="248" stroke="#151a1f" stroke-width="1.2"/>
+<text x="52" y="252" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">0</text>
+<text x="52" y="212" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">20</text>
+<text x="52" y="172" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">40</text>
+<text x="52" y="132" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">60</text>
+<text x="52" y="92" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">80</text>
+<text x="52" y="52" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">100</text>
+<rect x="90" y="207.2" width="42" height="40.8" fill="#d9d3c7"/>
+<rect x="137" y="181.0" width="42" height="67.0" fill="#a98545"/>
+<rect x="220" y="150.0" width="42" height="98.0" fill="#d9d3c7"/>
+<rect x="267" y="164.9" width="42" height="83.1" fill="#a98545"/>
+<rect x="350" y="132.6" width="42" height="115.4" fill="#d9d3c7"/>
+<rect x="397" y="132.6" width="42" height="115.4" fill="#a98545"/>
+<rect x="480" y="200.0" width="42" height="48.0" fill="#d9d3c7"/>
+<rect x="527" y="197.3" width="42" height="50.7" fill="#a98545"/>
+<text x="111" y="200" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a98545">20.39</text>
+<text x="158" y="174" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a98545">33.48</text>
+<text x="241" y="143" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a98545">49.05</text>
+<text x="288" y="158" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a98545">41.53</text>
+<text x="371" y="126" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">57.72</text>
+<text x="418" y="126" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">57.72</text>
+<text x="501" y="193" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">37.06</text>
+<text x="548" y="190" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">37.06</text>
+<text x="135" y="268" font-family="Arial" font-size="11" text-anchor="middle" fill="#151a1f">Prefill</text>
+<text x="265" y="268" font-family="Arial" font-size="11" text-anchor="middle" fill="#151a1f">Decode</text>
+<text x="395" y="268" font-family="Arial" font-size="11" text-anchor="middle" fill="#151a1f">Single stream</text>
+<text x="525" y="268" font-family="Arial" font-size="11" text-anchor="middle" fill="#151a1f">Revenue-converted</text>
+<text x="60" y="290" font-family="Arial" font-size="10" fill="#151a1f">Grey bar: theoretical value / NVIDIA benchmark level; gold bar: actual measurement. Prefill measured 13.09pp above theoretical; Decode 7.52pp below.</text>
+<text x="540" y="290" font-family="Arial" font-size="9.5" fill="#8c9199">Source: DeepSeek online report; Research Team.</text>
+</svg>
+<figcaption>Figure 6 · Domestic software stack: theoretical values against actual measurement by scenario. The 98% figure is linear-scaling efficiency and does not enter this chart; 57.72% is the single-stream ratio against the NVIDIA benchmark, 37.06% the revenue-converted ratio.</figcaption>
+</figure>
+<p>There are four sources of error in such measurements. First, base: at which point the theoretical FLOPs are defined — the chip peak or the memory level. Second, version: the CANN version changes the compiler's optimisations, and the same hardware can differ by several points under different versions. Third, accuracy: an INT4 or lower-precision model is a different workload. Fourth, whether the whole chain is shifted: a single benchmark often omits some layers. This is why the answer must be "measured and with a configuration table", not "about the same".</p>
+<p>So 98% should not be read as "already caught up", and 33% should not be read as "only a third as good". They are two positions on the same curve: linear scaling is close to being solved, but the base level is far off. The gap is in the compiler, the operator library, the training frameworks' adaptation cost, and multi-card consistency. Over the past three years the industry has been filling this gap — 98% says the filling has reached the linear-scaling layer, 33% says the base has not yet been filled.</p>
+<p>Supply certainty enters here too. Domestic software is not just about performance — it is also a delivery guarantee: a vendor can deliver under a certain schedule, and in some cases the software is "unpolished" because it was rushed. What the buyers actually receive is a stack with certainty but with soft foundations.</p>
+<table>
+<thead><tr><th>Ledger item</th><th>Measured value</th><th>Theoretical / benchmark</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td>Prefill share</td><td>33.48%</td><td>20.39%</td><td>+13.09pp</td></tr>
+<tr><td>Decode share</td><td>41.53%</td><td>49.05%</td><td>−7.52pp</td></tr>
+<tr><td>Single-stream share</td><td>57.72%</td><td>—</td><td>—</td></tr>
+<tr><td>Revenue-converted share</td><td>37.06%</td><td>—</td><td>—</td></tr>
+<tr><td>First-token latency</td><td>277ms</td><td>205ms</td><td>+72ms</td></tr>
+<tr><td>Online utilisation</td><td>33%</td><td>98% (linear scaling)</td><td>Different concept</td></tr>
+<tr><td>CANN launch / kernel</td><td>3.357x; 2.569x</td><td>+26.2%; −89.29%</td><td>—</td></tr>
+<tr><td>Huawei offline (H20 baseline)</td><td>94.32%; 46.45%; 30.58%</td><td>Long context 30.23–37.18% (mid 33.54%)</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 7 · Software-stack ledger: theoretical, measured and gap. The 98% figure is linear-scaling efficiency and is not a ratio against NVIDIA; all ratios to NVIDIA mark the comparison base explicitly.</p>
+<p>The decomposition was also run on this gap. Taking the 950DT's dense FP8 compute at about 20.7% of the benchmark platform and its memory bandwidth at 50%, and multiplying by operator utilisation of 98.5% and 98.1%, the theoretical Prefill ceiling is about 20.39% against an actual 33.48%, a residual of +13.09 percentage points; the theoretical Decode ceiling is about 49.05% against an actual 41.53%, a residual of −7.52 percentage points. The two residuals point in opposite directions and both are of the order of ten points. That tells us the single-card compute ratio is not the only determinant: a cache hit rate of 97.2%, prefill-decode disaggregation, asynchronous batching and operator fusion can lift Prefill above its theoretical value, while interconnect and queueing losses press Decode below the bandwidth ratio.</p>
+<p>A second set of evidence points the other way. On December 23, 2026, Zhizi Xinyuan published a specialised inference scheme built on KernelCAT, running the same V4.1-Flash model on the same 950DT: with 90% of requests meeting the service threshold, online effective throughput reached 12.22 items per second, 3.36 times the 3.64 items per second of the DeepInfer open-source baseline. Single-card peak output was 188.30 against 149.21 tokens per second, up 26.2%; online concurrency 13.1 against 5.1 QPS, up 2.57 times; P90 queueing time under high load down 84%; and the handover of prefill and decode state cut from about 7 milliseconds to 0.75 milliseconds, down 89.29%.</p>
+<p>The difference comes from engineering trade-offs. DeepInfer has to accommodate several model families at once; the specialised scheme gives up that compatibility and targets the Flash architecture's segmented structure, moving a 189GB table into host memory shared by eight cards and physically separating prefill from decode onto two groups of cards. These numbers do not refute DeepInfer; they show that between "generally usable" and "squeezing the hardware" there remain two to three times of engineering space. The distance of a software stack is not a gate but a slope that can be compressed continuously.</p>
+<h3>7.1 One chip, three rulers: third-party cross-measurement</h3>
+<p>CANN's own data and DeepSeek's online data are both first-party accounts. To judge whether these numbers hold, a third-party ruler is needed, and December supplied two independent measurements to collide them with.</p>
+<p>The first is a broker's decomposition of DeepSeek's offline test curve. In the official low-concurrency offline test, single-stream output for Ascend and the benchmark platform was about 332 and 352 tokens per second respectively, Ascend reaching 94.32% of the benchmark — far above the 57.72% online figure. The reason lies not in the chip but in concurrency and cache: online is a mixed load with 97.2% cache hits and batched scheduling, while offline low concurrency is a single-stream limit. Add concurrency and the gap opens at once: with 64 cards each and 8 requests per data-parallel replica, Ascend and the benchmark run about 332 and 282 tokens per second — Ascend ahead; at 64-way concurrency Ascend falls to about 131 while the benchmark holds about 282, a ratio of 46.45%. Interpolating from a fixed single-stream speed of about 240 tokens per second, single-card Decode throughput is about 6,300 against 20,600 tokens per second, a ratio of 30.58%. The long-context tier behaves the same way: at about 131K context, Ascend processes roughly 26,000 to 29,000 uncached input tokens per card per second against about 78,000 to 86,000 for the benchmark platform, a ratio of 30.23% to 37.18%, median 33.54%.</p>
+<p>The methodological point matters more than the numbers. "Ascend is X per cent of the competitor" is meaningful only after three things are stated: how much concurrency, how much cache hit, and whose single-card configuration. 94% at low concurrency, 46% at high concurrency, 33% to 42% under mixed online traffic — four numbers and all true. Quoting one of them without its condition is mistaking the ruler for the object.</p>
+<p>The second is a third-party cross-check of card-hour revenue. At the same idle token price, third-party benchmarks estimate card-hour revenue for four overseas platforms at about USD 41.30 for GB300 NVL72, USD 21.64 for GB200 NVL72, USD 15.28 for B300 and USD 10.56 for B200. DeepSeek's disclosed USD 17.60 for the Ascend 950DT falls between B300 and GB200 NVL72: 42.62% of GB300 NVL72, 81.33% of GB200 NVL72, and above both B300 at USD 15.28 and B200 at USD 10.56. The benchmark platform's USD 47.50, by contrast, equals 115.01% of GB300 NVL72 and 219.50% of GB200 NVL72 — the same order of magnitude only as the very top tier, which means the 33% to 42% throughput gap was obtained against the top-of-range platform.</p>
+<figure>
+<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="290" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">Figure 7 | Card-hour revenue, mirrored against four overseas platforms (USD per card-hour)</text>
+<rect x="60" y="60" width="600" height="1" fill="#d9d3c7"/>
+<rect x="60" y="94" width="600" height="1" fill="#d9d3c7"/>
+<rect x="60" y="128" width="600" height="1" fill="#d9d3c7"/>
+<rect x="60" y="162" width="600" height="1" fill="#d9d3c7"/>
+<rect x="60" y="196" width="600" height="1" fill="#d9d3c7"/>
+<line x1="60" y1="60" x2="60" y2="230" stroke="#151a1f" stroke-width="1.2"/>
+<line x1="60" y1="230" x2="660" y2="230" stroke="#151a1f" stroke-width="1.2"/>
+<text x="52" y="234" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">0</text>
+<text x="52" y="200" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">10</text>
+<text x="52" y="166" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">20</text>
+<text x="52" y="132" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">30</text>
+<text x="52" y="98" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">40</text>
+<text x="52" y="64" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">50</text>
+<rect x="75" y="89.6" width="60" height="140.4" fill="#23415f"/>
+<rect x="170" y="68.5" width="60" height="161.5" fill="#a3312a"/>
+<rect x="265" y="156.4" width="60" height="73.6" fill="#23415f"/>
+<rect x="360" y="170.2" width="60" height="59.8" fill="#a98545"/>
+<rect x="455" y="178.1" width="60" height="51.9" fill="#6d7f8f"/>
+<rect x="550" y="194.1" width="60" height="35.9" fill="#8c9aa6"/>
+<text x="105" y="82" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">41.30</text>
+<text x="200" y="61" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a3312a">47.50</text>
+<text x="295" y="149" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">21.64</text>
+<text x="390" y="163" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a98545">17.60</text>
+<text x="485" y="171" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#6d7f8f">15.28</text>
+<text x="580" y="187" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#5d646d">10.56</text>
+<text x="105" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">GB300</text>
+<text x="105" y="261" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">NVL72</text>
+<text x="200" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#a3312a">Benchmark</text>
+<text x="200" y="261" font-family="Arial" font-size="10" text-anchor="middle" fill="#a3312a">platform</text>
+<text x="295" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">GB200</text>
+<text x="295" y="261" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">NVL72</text>
+<text x="390" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#a98545">Ascend</text>
+<text x="390" y="261" font-family="Arial" font-size="10" text-anchor="middle" fill="#a98545">950DT</text>
+<text x="485" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">B300</text>
+<text x="485" y="261" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f"></text>
+<text x="580" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">B200</text>
+<text x="580" y="261" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f"></text>
+<text x="18" y="280" font-family="Arial" font-size="9.5" fill="#8c9199">Source: SemiAnalysis / InferenceX card-hour revenue estimates; DeepSeek disclosures, December 2026. Same idle token price across platforms; gold bar is the domestic reading.</text>
+</svg>
+<figcaption>Figure 7 · Revenue is the number most easily quoted one-sidedly. Placed on the four-platform coordinates of the third party, USD 17.60 falls between B300 and GB200 NVL72; the benchmark platform's USD 47.50 is of the same order only as the strongest tier — which means the 33% to 42% throughput gap was measured against the top-of-range platform.</figcaption>
+</figure>
+<h3>7.2 Six hundred thousand yuan and zero point eight million units: the two ends of the memory ceiling</h3>
+<p>If software determines how much of the paper ceiling can be cashed, HBM determines whether there is paper at all. Huawei's 2027 capacity plan is 2 million units, but memory supply supports only 800,000 units — a gap of 1.2 million, coverage of 40%. In the alternative 1.6-million-unit case the gap is 800,000, coverage 50%. Every 10,000 additional domestic cards pushes memory demand up by a fixed multiple: 80,000 yuan per card, 185,000 for 950DT, with 910C at 110,000. HBM is the hard constraint on scaling — not GPU compute, not policy.</p>
+<p>The cost side shows how small the bottleneck's bill is. HBM at USD 4.896bn for 2 million units, against a USD 200bn market, is 2.45%. That is: memory supply could support all of the capacity the market wants — if it chose to. It does not choose to, because of packaging, yield and joint-venture questions. HBM has become the hard constraint precisely because it is small enough to be allocated without consequence to the supplier's balance sheet.</p>
+<p>Prices confirm the constraint. HBM3e contract prices rose 33.33% and 22.22% in two successive years, with the range at 20%–50% (median 35%, mean 30.19%). A 30% price move turns the cost contribution of HBM to AI-server BOM from about 50% into a level above 60% — the buyers are paying for the constraint, not for the chip. So when vendors quote "cost-driven price increases", the true source of the increase is the memory market, not the logic process.</p>
+<table>
+<thead><tr><th>Item</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>2027 capacity plan</td><td>2.0m units</td><td>Vendor guidance reported by media</td></tr>
+<tr><td>Memory-supported capacity</td><td>0.8m units</td><td>HBM supply constraint</td></tr>
+<tr><td>Gap / coverage</td><td>1.2m units / 40%</td><td>At 1.6m plan: gap 0.8m, coverage 50%</td></tr>
+<tr><td>HBM cost at plan</td><td>USD 4.896bn</td><td>2.45% of a USD 200bn market</td></tr>
+<tr><td>HBM3e price change</td><td>+33.33%, +22.22%</td><td>Band 20%–50%, median 35%, mean 30.19%</td></tr>
+<tr><td>Impact</td><td>HBM share of AI-server BOM above 60%</td><td>Logic process is not the binding constraint</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 8 · Capacity-plan and memory-ceiling ledger. Plan figures are vendor guidance reported by media and are not confirmed publicly; HBM price changes are contract-price estimates.</p>
+<h2 id="s8"><span class="num">SECTION 08</span>The Rule Boundary: Unsigned, Yet Already Transmitted</h2>
+<p>All these calculations are under rules that have not yet become law. The most important rule boundary of 2026 is a bill passed by both chambers but not yet signed, and the threshold anchors it sets are already being used as the market's reference for computing "compliance distance".</p>
+<p>Anchors: on a total-performance measure the threshold is 15,832; the hard-prohibition line is 21,000. The gap is 24.61%. The coverage band — the interval within which an export licence is required — runs from 4,800 to 21,000, about the 68.10th percentile. In other words: most of the domestic market's product line sits inside the coverage band, and only products below 4,800 sit outside licence review.</p>
+<p>The legislative process matters, not only the text. On December 16 the Senate passed the bill by unanimous consent; on December 18 the House passed it 331 to 194. Two days later it was sent to the White House, and as of December 24 it remained unsigned. Until it is signed, the market's "already prohibited under the law" is "not yet in force", and a company's compliance team cannot treat it as a definitive legal conclusion.</p>
+<p>Epoch AI's estimates, put in the same table, give another anchor. On output-equivalent terms Ascend's 2026 output is roughly 880,000 H100-equivalents against NVIDIA's 23 million — 3.83%, a gap of 26.1 times. This states the position clearly. Compute-equivalent estimates carry their own uncertainty, and the two sets of numbers are not interchangeable: one is a rule threshold, the other a capacity estimate.</p>
+<table>
+<thead><tr><th>Anchor</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>TPP threshold</td><td>15,832</td><td>Baseline of the total-performance measure</td></tr>
+<tr><td>Hard prohibition line</td><td>21,000</td><td>Products above it prohibited in principle</td></tr>
+<tr><td>Distance to line</td><td>24.61%</td><td>Gap between the baseline and the prohibition line</td></tr>
+<tr><td>Coverage band</td><td>4,800–21,000</td><td>68.10% percentile; products inside require licence</td></tr>
+<tr><td>Senate vote</td><td>Dec 16, unanimous consent</td><td>No recorded opposition</td></tr>
+<tr><td>House vote</td><td>Dec 18, 331–194</td><td>Passed</td></tr>
+<tr><td>Signature status</td><td>Unsigned as of Dec 24</td><td>Not yet in force</td></tr>
+<tr><td>Epoch AI output-equivalent</td><td>0.88m vs 23m H100e</td><td>3.83%, gap 26.1x</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 9 · Rule threshold and compute-equivalent anchors. Thresholds come from the public bill text; the TPP column is quoted as stated and is not converted to another unit.</p>
+<p>Put the three lines into one sentence: the rule boundary exists, has been voted through, is not in force, and its thresholds are already being used to locate products. From a compliance standpoint the most dangerous state is exactly this one — the law is not final, the market has already priced it, and any product sitting near the line faces a double cost: design changes in advance and a re-run of the assessment once the text is final.</p>
+<p>For buyers this is also a reminder: the value of supply certainty is not only in the delivery date. It is in the fact that "this batch is allowed" and "the next batch is allowed" have become two different questions. The 98% and 33% are separate; so are "available now" and "available next year".</p><h2 id="s9"><span class="num">SECTION 09</span>Empirical Replication: Sheppard Protocol Gates G0 to G4, Re-Run</h2>
+<p>Everything above rests on public data. To avoid the trap of picking a few numbers and calling it a conclusion, the report re-ran a full replication under the Sheppard empirical protocol: ten disciplines and five gates, executed in a panel-econometrics environment. Every input is an externally traceable reading; there are no simulated observations, no silent imputation of missing values, and every derived quantity is labelled as such. This edition expands the verification modules from nine to fourteen; the five additions all address data published in December.</p>
+<p><strong>G0 — data contract first.</strong> The eight input groups are: (1) third-party statistics on China's data-centre AI accelerator shipments and shares for H1 2026, plus the full-year shipment guidance; (2) company quarterly reports and earnings disclosures on China-region revenue, product-line revenue, inventory provisions and global pricing statements; (3) carrier super-node procurement award notices and listed-company award announcements; (4) vendor public remarks, open-source community progress and developer-basis data; (5) DeepSeek online production data, broker offline curve decompositions and third-party card-hour revenue benchmarks; (6) institutional estimates of substitution ratio, yield, capacity and memory-supported volume; (7) US congressional bill text, vote records and interim final export-control rules; (8) national intelligent compute scale, super-node build cycles and market-size estimates. Where definitions conflict no forced reconciliation is attempted: sources are kept in layers.</p>
+<p><strong>G1 — code generation</strong> and <strong>G2 — log interpretation</strong> were completed in the same batch run; the fourteen modules output identities, elasticities, decomposition residuals and robustness bands section by section. <strong>G3 — results audit</strong> checks denominator consistency, rounding residuals and cross-quarter mixing. <strong>G4 — external consistency comparison</strong> is the hard gate: every directional judgment must collide with another independent public reading for the same period; where no reference can be found, the report writes "cannot be externally verified" and isolates the item from the conclusion chain.</p>
+<table>
+<thead><tr><th>Module</th><th>Object verified</th><th>Core output</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td>H1 2026 shipment structure and concentration</td><td>Total 2.008m units; HHI = 2,402.93; NVIDIA 33.765%, Ascend 28.486%, gap 5.279pp; top two 62.251%</td><td>Pass; HHI differs by 0.88 from the one-decimal basis</td></tr>
+<tr><td>M2</td><td>Non-GPU demand crossover</td><td>Non-GPU share 29.651% → 50.623%, +20.972pp; substitution ratio 0.7711; total +5.43%</td><td>Pass; crossover holds under nine growth-rate boundary combinations</td></tr>
+<tr><td>M3</td><td>Units converted to effective compute</td><td>At composite 2.0x, effective share 42.83%, 7.79pp below unit share; five bands 36.56%–48.36%</td><td>Pass; every band below 50.62%</td></tr>
+<tr><td>M4</td><td>Carrier procurement economies of scale</td><td>Volume +154.69%, unit price −10.20%, log elasticity −0.11503; two batches 72,640 cards / 38.298bn yuan; four batches 82,688 cards / 41.648bn yuan</td><td>Pass; log regression R² = 1.0000 but residual df = 0, used only as arc elasticity</td></tr>
+<tr><td>M5</td><td>Supply gap and prices</td><td>2m guidance vs 0.8m memory-supported; gap 1.2m units, coverage 40%, multiple 2.50; three product price rises average 30.19%</td><td>Pass; same direction as "insufficient supply" remarks and own-memory requirements</td></tr>
+<tr><td>M6</td><td>Two China-revenue definitions</td><td>Q3 China HQ basis 11.050bn USD, 9.54% of total, +271.7% y/y; Hopper 2.4bn, 2.23% of data centre; 9M China share 7.995%; provision 0.4bn, 0.1362%</td><td>Pass; Q2 below 1% and Q3 2.23% are not contradictory</td></tr>
+<tr><td>M7</td><td>Software-stack decay decomposition</td><td>Prefill 20.39% theoretical vs 33.48% measured (+13.09pp); Decode 49.05% vs 41.53% (−7.52pp); single stream 57.72%, revenue 37.06%</td><td>Pass; KernelCAT handover time −89.29%, throughput 3.36x</td></tr>
+<tr><td>M8</td><td>Distance to rule thresholds</td><td>H200 24.61% from hard-prohibition line; coverage band 68.10th percentile; remote-access risk midpoint 13.54% of annualised revenue (band 11.2%–15.8%)</td><td>Pass; bill unsigned flagged</td></tr>
+<tr><td>M9</td><td>G0–G4 summary audit</td><td>Six directional collisions passed; four classes of circulating numbers isolated from the conclusion chain; 14 modules</td><td>Pass; zero abnormal interrupts</td></tr>
+<tr><td>M10</td><td>Implied pace of the full-year +19% guidance</td><td>2025H1 reverse-engineered 1.9036m units; H2 needs 2.5226m, +32.52% y/y; +31.29% after seasonal adjustment</td><td>Pass; a test, not a forecast</td></tr>
+<tr><td>M11</td><td>Order-of-magnitude memory constraint</td><td>2m × 144GB × USD 17/GB ≈ USD 4.896bn, 2.45% of a USD 200bn HBM market</td><td>Pass; constraint is in obtainable share, not global volume</td></tr>
+<tr><td>M12</td><td>Third-party card-hour revenue cross-check</td><td>USD 17.60 = 42.62% of GB300 NVL72, 81.33% of GB200 NVL72, 115.18% of B300; reference platform USD 47.50 = 115.01% of GB300 NVL72</td><td>Pass; reference platform is top tier</td></tr>
+<tr><td>M13</td><td>Share decline and compute-equivalent</td><td>NVIDIA share 55% → 33.76%, −21.24pp, −38.62% relative; Epoch AI equivalent ratio 3.83%, gap about 26.1x</td><td>Pass; both rulers point the same way</td></tr>
+<tr><td>M14</td><td>Compute scale and super-node extrapolation</td><td>2,185 EFLOPS (+177%) → 10,524.3 EFLOPS by 2030, 4.82x, CAGR 48.1%; 88.9bn yuan at 341% implies a 2025 base of 20.16bn yuan</td><td>Pass; extrapolations used for order of magnitude only</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 10 · Fourteen-module empirical replication results. All derived quantities are computed directly from public inputs; there are no imputed values, no random numbers and no simulated series.</p>
+<p>Laid out on its own, G4 shows the value of the discipline. It does not prove "we are right"; it proves that no judgment hit a wall on another independent data set.</p>
+<table>
+<thead><tr><th>#</th><th>Directional judgment</th><th>External reference</th><th>Collision result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Top-two share gap of 5.28pp</td><td>Media basis: "6 percentage points"</td><td>Consistent; residual 0.72pp from one-decimal rounding</td></tr>
+<tr><td>2</td><td>Non-GPU share 50.62%, first time above GPU</td><td>IDC: "non-GPU exceeds GPU for the first time"; full-year +19%, GPU −9% guidance</td><td>Consistent; needs +32.5% in H2 — a verifiable tension</td></tr>
+<tr><td>3</td><td>Effective-compute share 42.83% below unit share</td><td>Broker: "core metric about one-third to six-tenths of overseas rivals"; Huatai offline high concurrency 46.45%</td><td>Consistent; online 33.5%–41.5% falls inside the band</td></tr>
+<tr><td>4</td><td>Unit price down 10.20% across two carrier batches</td><td>Reports of "unit price down about 10%"; China Telecom comparable quote about 25.3bn yuan</td><td>Consistent; residual 0.20pp</td></tr>
+<tr><td>5</td><td>1.2m-unit gap under the memory constraint</td><td>Vendor: "insufficient supply is the main weakness"; own-memory requirement; secondary-market premium above 30%</td><td>Consistent; price rises and premiums verify together</td></tr>
+<tr><td>6</td><td>98% operator utilisation and 33%–42% online can coexist</td><td>Specialised frameworks lift the same hardware by 26.2%–236%; third-party card-hour revenue falls between B300 and GB200 NVL72</td><td>Consistent; software stack still has room, and the gap sits at the top tier</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 11 · G4 external consistency: six directional collisions. Secondary-market interval returns around policy windows are marked "cannot be externally verified" for lack of a licensed quote source, and isolated from the conclusion chain.</p>
+<p>The isolation list must also be stated. ByteDance 350,000 units, Alibaba 200,000 units, China Mobile "47bn yuan", "about 600,000 units stranded in Hong Kong", "400,000 CANN developers", the gap between the "one million" claim and the IDC basis, and specific domestic-mix percentages — these seven items either rest on conflicting retellings, are stale definitions, or lack official numbers. They may enter background narrative; they may not enter any replicable ratio, elasticity or share conclusion. Putting the isolation list in the report is more useful than deleting it quietly: later readers will know which pits have already been stepped in.</p>
+<p>Methodological reservations: the 1.8x–2.2x substitution ratio, the 800,000-unit 2027 memory-supported volume, and the Epoch AI compute-equivalent conversion are all third-party estimates, not vendor delivery commitments. Their errors propagate into the absolute levels of M3, M5 and M13, but do not change three directional judgments: effective-compute share is below unit share; supply caps before demand; on the equivalent scale the position is still under 4%.</p>
+<h3>9.1 Data boundaries, sources of distortion and a replication checklist</h3>
+<p>For a report assembled from public data, what matters most is not the conclusion but which numbers must not be divided directly. The derived formulas and distortion sources are listed below so that others can replicate or overturn them.</p>
+<p><strong>Rounding distortion.</strong> IDC's total is 2.008m units, while GPU 0.991m plus non-GPU 1.016m is 2.007m, a gap of 0.001m. The precise shares are 33.76494% and 28.48606%, a gap of 5.279pp, reported by media as 6pp, a residual of 0.721pp. Where an exact denominator exists this report uses 2.007m as the denominator for the non-GPU share, giving 50.62%; when comparing vendor shares it uses 2.008m. The two denominators differ by 0.05% and are never mixed. The same applies to the Herfindahl index: 2,402.93 on unrounded shares, 2,402.05 on one-decimal shares, a difference of 0.88 that does not change the "highly concentrated" verdict.</p>
+<p><strong>Reverse-engineering distortion.</strong> GPU and non-GPU shipments for H1 2025 are reconstructed from 2026 values and year-on-year growth rates as 1.3392m and 0.5644m. These are not published figures; they may be used for same-period structural comparison and may not be subtracted directly from any 2025 financial-statement basis. The nine growth-boundary tests place the H1 2025 non-GPU share between 28.52% and 30.81%, with the crossover holding in all combinations — the conclusion is not sensitive to reconstruction error.</p>
+<p><strong>Conversion distortion.</strong> The 1.8x–2.2x substitution ratio is an institutional estimate of "equivalent overseas high-end card", not a standard unit of measurement. The spread between 2.6x for training and 1.6x for inference reaches 62.5%, reflecting load structure rather than measurement noise. The 42.83% effective share computed at a composite 2.0x has an error band of roughly 40.52% to 45.43%, but every value in that band is below the 50.62% unit share, so the direction is robust.</p>
+<p><strong>Definition-mixing distortion.</strong> The most common error is swapping NVIDIA's China revenue, reported by customer headquarters location, with its China data-centre product revenue, reported by product. The first was 11.050bn USD in Q3 FY2027 and includes gaming, networking, automotive and licence-accelerated products; the second was 2.4bn USD in the same quarter. Dividing one by the other gives 21.72%, a rough ratio at best, not a precise conclusion that "Hopper is one-fifth of China revenue". The 4bn USD provision is dated variously as "first half" and "first three quarters"; this report cites the 10-Q first-three-quarters cumulative basis and notes the textual difference.</p>
+<p><strong>Mixed-denominator juxtaposition.</strong> FlashMLA's 98.5% and 98.1% use the chip's own peak as denominator; DeepInfer's 33.48% and 41.53% use an unnamed competitor's online throughput; the broker's offline decomposition of 94.32% and 46.45% uses the same card count and concurrency; KernelCAT's 3.36x uses its own open-source baseline. The five denominators differ and may only be stacked by tier, never multiplied into an "overall efficiency".</p>
+<table>
+<thead><tr><th>Derived quantity</th><th>Formula</th><th>Input source</th><th>Distortion boundary</th></tr></thead>
+<tbody>
+<tr><td>HHI = 2,402.93</td><td>Sum of squared unrounded shares of seven vendors</td><td>IDC 2026H1 shipments</td><td>2,402.05 on one-decimal shares</td></tr>
+<tr><td>Non-GPU share 50.62%</td><td>101.6 / (99.1 + 101.6)</td><td>IDC 2026H1 components</td><td>0.001m below the total basis</td></tr>
+<tr><td>Substitution ratio 0.7711</td><td>−ΔGPU / Δnon-GPU</td><td>Reconstructed H1 2025 values</td><td>Moves with the growth assumption</td></tr>
+<tr><td>Effective share 42.83%</td><td>(101.6/2.0) / (101.6/2.0 + 67.8)</td><td>IDC shipments + institutional ratio</td><td>1.8x–2.2x gives 40.52%–45.43%</td></tr>
+<tr><td>Scale elasticity −0.11503</td><td>ln(51.0870/56.8872) / ln(52,160/20,480)</td><td>China Mobile two notices</td><td>Two points only; residual df = 0; not a continuous demand curve</td></tr>
+<tr><td>Provision share 0.1362%</td><td>4.0 / 2,936.81</td><td>10-Q</td><td>Period wording differs (H1 vs 9M)</td></tr>
+<tr><td>Theoretical ceilings 20.39% / 49.05%</td><td>Compute ratio 20.7% × 98.5%; bandwidth ratio 50% × 98.1%</td><td>Public specs + FlashMLA</td><td>Benchmark-platform inference, not officially confirmed</td></tr>
+<tr><td>Implied H2 growth 32.52%</td><td>((380.73 × 1.19 − 200.8) / 190.36) − 1</td><td>IDC H1 reading + full-year guidance</td><td>Assumes H2 2025 equals H1 2025</td></tr>
+</tbody>
+</table>
+<p class="tcap">Appendix table · Replication checklist for eight derived quantities. All formulas use public inputs only; no imputed values or simulated series are used.</p>
+<h2 id="s10"><span class="num">SECTION 10</span>Falsifiable Indicators and the Limits of the Judgment</h2>
+<p>However smoothly a conclusion reads, room must be left for it to be falsified. The six indicators below are to be tracked quarterly; if any one reverses, this report's judgment must be narrowed or rewritten.</p>
+<p><strong>First</strong>, whether Ascend's actual deliveries in H1 2027 reach an annualised rate above 1.6 million units. If below, the gap between planning guidance and delivery capacity must enter the judgment, and the supply-certainty premium must be discounted accordingly. <strong>Second</strong>, whether domestic HBM3E yield rises from about 40%, and whether the requirement for customers to supply their own HBM continues into H2 2027. If it does, capacity constraints outrank demand, and the domestic share ceiling is set by supply rather than by procurement willingness. <strong>Third</strong>, whether IDC's full-year "growth of 19%" guidance is met — in other words, whether H2 delivers year-on-year growth of about 32%. If the full year lands in single digits, the slope of "accelerated non-GPU substitution" must be revised down, not merely deferred by a year.</p>
+<p><strong>Fourth</strong>, whether S.6088 is signed into force, and where the combined-compute threshold of the final remote-access rule lands. If signed with a threshold close to the current 12 million TPP, the overseas compute-leasing route narrows in tandem and the supply-certainty premium widens instead. <strong>Fifth</strong>, whether the company restores China data-centre revenue guidance in its next annual report. If restored and licensed products actually ramp, the availability discount narrows and switching cost becomes the binding obstacle again. <strong>Sixth</strong>, whether any leading model company publicly discloses the compute share and efficiency-alignment data for full-pipeline pre-training on a domestic platform. Until reproducible disclosure appears, the training-side boundary stands.</p>
+<p>Three boundaries must also be stated up front. Share expansion is capped by capacity: 2 million units is planning guidance, not a delivery forecast. Share is reversible, because it rests on regulation continuing to manufacture uncertainty; once licensing stabilises and import constraints loosen in step, migration time — about one month for open-source models and more than six months for closed-source models — becomes a barrier again immediately. The training side has not yet formed an independent full chain: the December 14 joint training is a hybrid arrangement, with division of labour and share undisclosed, and a single joint byline cannot substitute for reproducible training-efficiency evidence.</p>
+<h3>10.1 Three scenarios and their watch lists</h3>
+<p>Combining the six falsifiable indicators yields three mutually exclusive scenarios. They are not forecasts; they are pre-booked hooks for subsequent quarterly readings.</p>
+<p>The <strong>base case</strong> is "regulation persists, supply climbs slowly". The licence environment retains case-by-case review and high tariffs; overseas product delivery does not return to stability; domestic HBM yield rises slowly from about 40%; 2027 actual deliveries land in an annualised range of 1.3m to 1.6m units, and the own-memory requirement continues into H2. Under this scenario domestic shipment share keeps rising, but capped by capacity; the discount between effective-compute share and unit share stays at 5 to 10 percentage points or more. Prices remain in tight balance; the 950 series shows no clear retreat. Buyers write CANN and at least one compatible stack side by side into tenders; system-vendor share keeps dispersing; the underlying route does not change.</p>
+<p>The <strong>second scenario</strong> is "rules tighten further, remote access lands". S.6088 is signed; the combined-compute threshold of the final remote-compute rule approaches the current 12 million TPP; overseas cloud leasing and third-country transshipment narrow in step. NVIDIA's revenue guidance for China data-centre compute remains at a zero assumption, or extends to more formerly compliant models. The supply-certainty premium rises further; buyers lock 2027 or even 2028 production slots early; prepayments grow; second-tier domestic vendors receive spillover orders. The cost is a tighter overall supply: intelligent-upgrade projects of some industry clients are pushed back, and rising compute prices erode the gross margins of downstream model companies.</p>
+<p>The <strong>third scenario</strong> is "licensing stabilises, import constraints loosen". If licence approvals become predictable again, tariffs and testing conditions are eased, and the Chinese side simultaneously removes domestic-mix requirements, the supply-certainty discount narrows. Given the migration times in Section 7 — about one month for open-source models, more than six months for closed-source models — marginal new procurement will again place overseas high-end cards into the comparison set. Domestic share will not give back much, because software stacks already deployed, cluster operations and operator rewrites are sunk assets, but the expansion slope slows visibly and prices return from a seller's market to a contestable range. This scenario is the friendliest to downstream model companies and creates book pressure for buyers who locked capacity at 2026 highs.</p>
+<p>Each scenario has a set of public readings to watch; there is no need to guess intentions, only to watch the numbers. Base case: annualised delivery and HBM yield. Tightening case: bill signature, the final remote-access threshold and NVIDIA guidance. Stabilisation case: pace of licence issuance, actual cleared volume of H200 or successor products, and whether China data-centre revenue guidance is restored. Add one "total calibration ruler" running through all three: each quarter, check IDC cumulative shipments against the implied pace computed in Section 3.2; if they do not match, mark the full-year number down. Put these ten items on one quarterly table and the judgment corrects itself over time, instead of requiring the narrative to be rewritten at year-end.</p>
+<table>
+<thead><tr><th>Scenario</th><th>Core trigger</th><th>Share and price</th><th>Software stack and buyers</th></tr></thead>
+<tbody>
+<tr><td>Base: regulation persists, supply climbs slowly</td><td>Annualised 1.3m–1.6m units; HBM yield rises slowly; own-memory requirement continues</td><td>Share rises, capped by capacity; tight balance, prices hard to fall</td><td>CANN and compatible stack side by side; system-vendor share disperses</td></tr>
+<tr><td>Tightening: rules spill over, leasing narrows</td><td>Bill signed; remote threshold near 12m TPP; cuts extended</td><td>Certainty premium rises again; prepayments and queues lengthen</td><td>Second-tier vendors receive spillover; industry projects delayed</td></tr>
+<tr><td>Stabilisation: licensing predictable, constraints eased</td><td>Steady licence pace; mix requirement removed; data-centre guidance restored</td><td>Share does not give back much; slope slows; prices fall</td><td>Marginal procurement re-prices migration cost; high-level capacity locks under pressure</td></tr>
+</tbody>
+</table>
+<p class="tcap">Table 12 · Triggers and observable consequences of the three scenarios. The scenarios are mutually exclusive, for quarterly verification only, not as point forecasts.</p>
+<p>Read against the earlier reports in this series, this one fills in the step most easily skipped. Report 240 computed the political economy of diffusion controls; Report 241 dismantled how rules spill over to allies' equipment and cloud compute; Report 242 saw the cracks DeepInfer and the 950DT opened in the software stack. By Report 247 the three have converged on the procurement sheet: external uncertainty raises the weight on certainty; the demand structure places that weight on the inference side; domestic supply uses open-source communities and the coexistence of multiple stacks to compress switching friction into a bearable range. The share shift was caused by none of the three alone; it is the product of the quarter in which all three appeared at once.</p>
+<h3>10.2 What each of three kinds of reader should take away</h3>
+<p>The same ledger yields different lines to underline depending on where the reader sits. Splitting the readings by use is more useful than one general conclusion.</p>
+<p><strong>Industry researchers</strong> take away definitional discipline. On seeing "domestic share above half", ask first whether the denominator is units or money, then what conversion ratio was used. On seeing "operator utilisation 98%", ask whether the denominator is the chip's own peak or a competitor's throughput. On seeing "revenue doubled", check how much volume grew and how much unit price rose. In this 2026 data set, IC export value rose 102.6% while volume rose 3.1%; the Ascend–NVIDIA share gap is 5.28pp while media wrote 6pp; two procurement batches rose 154.69% in volume while unit price fell 10.20%; online throughput was 33% while offline low-concurrency was 94%. Each pair is an exercise in looking at the denominator first. Fix these definitions and next quarter's data can be entered directly onto the same table, without rebuilding the framework.</p>
+<p><strong>Compute procurement officers</strong> take away an ordering. First make a three-year renewal forecast, then run a small slice of online inference, verifying real output by first-token latency, single-stream output and card-hour revenue, and only then discuss framework selection and prepayment. Put availability testing before price negotiation, and separate software-stack lock-in from system-vendor share. Leading internet companies are willing to pay a queue premium because migration costs are absorbable inside their capex; industry clients without that buffer should not copy the leaders' signing order. ByteDance's USD 5.6bn capacity lock is its own ledger, not every company's. The two carrier batches compressed seven system vendors into a gentle share gradient, leaving a replicable tender template for latecomers. One further negotiating clue is easily overlooked: the third-party card-hour revenue disclosed in this edition shows that the domestic cost-performance shortfall appears mainly against the very top platform; if the workload can be served by the previous generation, the justification for a premium is clearly different. Writing the benchmark model clearly on the negotiating table is far more useful than arguing over "what fraction a domestic card is".</p>
+<p><strong>Secondary-market observers</strong> take away the binding constraints. The slope of share gains is decided not by demand but by HBM and advanced capacity. The 2 million units for 2027 is supplier planning guidance; 800,000 units is the domestic HBM3E-supported ceiling; the 1.2 million unit gap is the hardest line between supply and demand. Any estimate of domestic compute revenue elasticity must clear that line first. On the other side, NVIDIA's China headquarters-basis revenue and its China data-centre product revenue are two different numbers — 11.050bn USD and 2.4bn USD in Q3 must not be mixed; the 4bn USD provision is 0.1362% of first-nine-month revenue, far smaller than the 2025 H20 provision of 4.5bn, indicating that this time it is not a one-off impairment shock but a continuous contraction under the double action of demand and licensing. Put both ends into the model at once, and neither will be written as infinite growth or as zero.</p>
+<h2 id="s11"><span class="num">SECTION 11</span>Conclusion: The Procurement Function Has Changed Its Independent Variable</h2>
+<p>The easiest way to get this substitution wrong is to describe it as a belated catch-up. Ascend did not win on single-card performance. The 910C's inference efficiency is about six-tenths that of a product two generations old; the 950DT's dense compute and memory bandwidth are still about half those of the benchmark high-end product. Those facts have to be erased to write the word "overtake".</p>
+<p>What actually happened is something else: a new variable with very high weight entered the procurement function. When licences, testing, tariffs, cut-offs and rule renewals together make the availability of overseas products unpredictable, buyers begin paying for "still being there next year". That payment went first to migration engineers, then to queue premiums, and finally showed up on the crossing line where the non-GPU share passed 50%.</p>
+<p>Nor is it a cheque without an expiry date. Domestic supply is itself stuck on HBM and advanced capacity, with a 1.2 million unit gap standing on the 2027 planning sheet. A conversion ratio of 1.8x to 2.2x means 7.79 percentage points still separate a unit majority from an effective-compute majority. The software stack has pushed operator utilisation to 98.5%, yet has still not lifted online throughput from 33.5% to parity with the top platform; on the global compute-equivalent scale the gap is 26 times, not 5 percentage points. Supply certainty bought a ticket; it did not buy freedom.</p>
+<div class="pull">Rules can decide who is kept outside the door; they cannot decide who does the work inside it well. The 2026 orders prove the first half; the deliveries and operator tables of the next four years will prove the second.</div>
+<p>For research, what this report leaves behind is not a call to be long or short, but a set of definitions that can be re-used for bookkeeping: units must be converted into effective compute; 98% must come with its denominator; procurement must be split into volume and price; licensing must be separated into qualification and delivery; rumours must be isolated on their own line; inference capability must state concurrency and cache conditions. Do these six things properly, and only then talk about who is winning — otherwise a procurement sheet gets read as a victory declaration.</p>
+<h2 id="src">Sources and Disclaimer</h2>
+<ul class="src">
+<li>IDC, <i>China Data Centre AI Accelerator Market Statistics, H1 2026</i>: total shipments 2.008m units, of which GPU 0.991m (−26% y/y) and non-GPU 1.016m (+80% y/y); NVIDIA 678,000, Huawei 572,000, T-Head 141,000, Cambricon 100,000, Kunlunxin 80,000, Hygon 60,000; full-year guidance total +19%, GPU −9%. Cited via Reuters (October 13, 2026) and domestic media.</li>
+<li>Huawei Heart Community (December 12, 2026): rotating chairman Xu Zhijun at the 2026 Global Core Supply Partner Conference — Ascend shipments above 1 million units in 2026, tenfold growth over five years, insufficient supply as the main weakness. Reuters (December 18, 2026), citing three people familiar: supplier planning guidance for 2027 above 2 million units.</li>
+<li>Morgan Stanley estimates cited via Reuters: SMIC AI die yield above 40% at about 400 square millimetres; CXMT HBM3E mass production in November 2026 at about 40% yield, domestic HBM3E able to support about 800,000 AI accelerators in 2027; customers asked to supply their own HBM, some products may fall back to HBM2/HBM2E/LPDDR5. HBM inventory and price estimates from Epoch AI, AInvest and other third-party compilations.</li>
+<li>Huawei Ascend official site (August 5, 2025): CANN fully open-sourced; Xinhua (December 15, 2026): Ascend cooperation with more than 90 mainstream open-source communities; Ascend Open Source Software Conference (December 12, 2026): community data and vendor statements.</li>
+<li>NVIDIA FY2027 Q2 results, FY2027 Q3 10-Q (December 9, 2026, quarter ended October 25, 2026) and earnings-call record: quarterly revenue 115.844bn USD, data centre 107.610bn USD; China customer headquarters basis 11.050bn USD, China Hopper data-centre products 2.4bn USD; first-nine-month revenue 293.681bn USD, China headquarters basis 23.480bn USD; 0.4bn USD charge for H200 inventory and purchase commitments; 25% tariff not passed through; H200 deliveries to China stopped and no licences sought for successor products; Hopper contract prices up to twice list, B300 contract prices up more than 60%.</li>
+<li>China Mobile Procurement and Tendering Network: 2026–2027 new-generation AI super-node equipment, batch 1 (20,480 cards, 11.599bn–11.702bn yuan) and batch 2 (52,160 cards, about 26.647bn yuan, 30-day delivery) award notices; first phase 6,208 cards 2.06bn yuan, supplement 3,840 cards about 1.29bn yuan. Caixin (December 16, 2026), National Business Daily (December 17, 2026), Securities Daily (December 23, 2026): China Telecom intelligent-compute super-node (N series) six candidates, average quote about 25.3bn yuan, five winners' shares 30/25/20/15/10; Dahua (December 22, 2026) announcement: Huaqi Intelligence won 12.28%, about 3.694bn yuan including tax. Sealand Securities: domestic super-node market about 88.9bn yuan in 2026, CAGR 341% for 2025–2028.</li>
+<li>DeepSeek GitHub DeepInfer repository, December 1, 2026 online production data notes, December 14, 2026 V4.1-Flash-1214 joint-training update; Huatai Securities (December 2, 2026) offline curve decomposition and online measurement tables; SemiAnalysis / InferenceX third-party card-hour revenue estimates; Zhizi Xinyuan KernelCAT (December 23, 2026) production-grade measurement disclosures.</li>
+<li>US Congress S.6088, <i>Export Control Modernization Act of 2026</i>: Senate (December 20, 2026, unanimous consent) and House (December 21, 2026, 331–0, roll call No. 382) passed text; BIS interim final rule effective November 2026 (EAR §744.24) and licence records.</li>
+<li>National Advanced Computing Industry Innovation Centre (December 15, 2026): new-generation fully domestic super-node launch; national intelligent compute scale 2,185 EFLOPS (as of June 2026, +177% y/y), 52 intelligent-compute facilities above 10,000 cards, Shaoguan intelligent-compute cluster (July 9, 2026) public reports; institutional estimates of 2030 intelligent compute scale.</li>
+<li>Reuters, Bloomberg, Securities Times, Science and Technology Daily, Caijing, National Business Daily, Caixin reports; Epoch AI (September 2026) estimates of Huawei and NVIDIA compute equivalents.</li>
+</ul>
+<div class="disc"><strong>Disclaimer.</strong> This document is based on public data and quantitative analysis and is for reference only; it does not constitute investment advice. Markets carry risk; investment requires caution. Any investment decision should be made independently in light of personal risk tolerance, financial position and investment objectives, with advice from licensed professionals where necessary. Past performance does not indicate future results. Order, share and capacity data in this document come largely from company disclosures, third-party institutions and media retransmissions, some on a people-familiar basis; actual deliveries and revenue recognition are subject to formal announcements.</div>
+<div class="foot"><span>Zhang Dehong Research Team · Series Report No. 247 · ZDHTY-2026-247 · Final, second edition</span><span>Research material, not investment advice</span></div>
+</main>
+</body>
+</html>

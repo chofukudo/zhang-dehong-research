@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第247篇 · 不快的那一颗：供应确定性如何改写中国算力采购</title>
+<meta name="author" content="张德鸿投研团队">
+<meta name="description" content="张德鸿投研团队系列报告第247篇（v2定稿）：以2025—2026年IDC出货统计、公司披露、运营商集采公示、公开规则文本与机构测算为输入，重算供应确定性如何改写中国AI加速器采购函数，并以十四个模块完成实盘复算。">
+<meta name="keywords" content="AI加速器,供应确定性,非GPU拐点,CANN软件栈,超节点集采,HBM,Sheppard实证协议">
+<style>
+:root{--ink:#151a1f;--muted:#5b626b;--red:#a3312a;--blue:#23415f;--gold:#a98545;--line:#d9d3c7;--paper:#fbfaf6;}
+*{box-sizing:border-box;}
+html{background:#e9e5dc;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Times New Roman","Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-align:justify;text-justify:inter-ideograph;text-align-last:left;line-break:strict;hyphens:none;}
+.cover{min-height:100vh;background:#141b22;color:#f3efe6;padding:58px 56px 40px;position:relative;overflow:hidden;page-break-after:always;}
+.cover:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(163,49,42,.35),rgba(163,49,42,0) 68%);}
+.cover:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;background:#a3312a;}
+.kicker{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11px;letter-spacing:.18em;color:#c8b99d;margin-bottom:44px;position:relative;}
+.cover h1{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:56px;line-height:1.16;margin:0 0 20px;font-weight:900;letter-spacing:-1px;max-width:820px;position:relative;}
+.cover .sub{font-size:18px;line-height:1.66;color:#d9d0c1;max-width:780px;margin:0 0 22px;position:relative;}
+.cover .en{font-family:Georgia,serif;font-style:italic;font-size:14px;color:#a9a296;margin:0 0 22px;position:relative;}
+.tag{display:inline-block;border:1px solid rgba(243,239,230,.32);border-radius:999px;padding:5px 12px;margin:0 7px 8px 0;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#e6ddce;position:relative;}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:34px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#bfb5a3;border-top:1px solid rgba(243,239,230,.18);padding-top:16px;max-width:760px;position:relative;}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:24px 46px 4px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12.5px;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #bdb5a5;padding:5px 0;}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 46px 4px;}
+.kpi>div{background:#f2eee5;border-top:3px solid var(--ink);padding:12px 12px 10px;min-height:108px;}
+.kpi .v{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:27px;line-height:1.05;font-weight:800;color:var(--blue);letter-spacing:-.5px;}
+.kpi .v.red{color:var(--red);}
+.kpi .l{font-size:12.5px;font-weight:700;margin-top:7px;line-height:1.4;}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+main{max-width:900px;margin:0 auto;padding:16px 46px 34px;}
+h2{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:25px;line-height:1.32;margin:44px 0 14px;padding-top:13px;border-top:3px solid var(--ink);font-weight:900;letter-spacing:-.3px;break-after:avoid;page-break-after:avoid;}
+h2 .num{display:block;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10px;letter-spacing:.18em;color:var(--red);margin-bottom:5px;font-weight:700;}
+h3{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.45;margin:24px 0 8px;color:var(--blue);font-weight:800;break-after:avoid;page-break-after:avoid;}
+p{margin:0 0 11px;text-align:justify;text-justify:inter-ideograph;}
+.lead:first-letter{float:left;font-size:52px;line-height:.92;padding:6px 8px 0 0;color:var(--red);font-weight:900;}
+b{font-weight:800;}
+.pull{margin:18px 0;padding:14px 20px;border-left:5px solid var(--red);background:#f3eee4;font-size:17px;line-height:1.64;color:#2b3036;break-inside:avoid;}
+.call{margin:14px 0;padding:11px 15px;border-left:4px solid var(--blue);background:#f1f3f5;font-size:14px;line-height:1.6;break-inside:avoid;}
+figure{margin:16px 0 18px;padding:11px 11px 8px;background:#fff;border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.8px;line-height:1.52;color:#4f5660;margin-top:6px;padding-top:6px;border-top:1px solid #e7e1d6;}
+table{width:100%;border-collapse:collapse;margin:12px 0 5px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11.2px;line-height:1.46;background:#fff;break-inside:avoid;page-break-inside:avoid;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid #d8d1c4;padding:5px 7px;vertical-align:top;text-align:left;}
+th{background:#1f2b36;color:#fff;font-weight:700;}
+td.n,th.n{text-align:right;white-space:nowrap;}
+td.red{color:var(--red);font-weight:700;}
+tr:nth-child(even) td{background:#faf8f2;}
+.tcap{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.2px;line-height:1.5;color:#5d646d;margin:2px 0 13px;}
+.src{padding-left:18px;font-size:13.5px;}
+.src li{margin-bottom:5px;}
+.disc{font-size:11.8px;line-height:1.58;color:#4f5660;background:#f1ede4;border:1px solid #d9d3c7;padding:10px 13px;margin-top:16px;break-inside:avoid;}
+.foot{margin-top:24px;padding-top:11px;border-top:1px solid var(--line);font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.5px;color:#6b7280;display:flex;justify-content:space-between;gap:12px;}
+@media (max-width:760px){
+  body{font-size:15px;}
+  .cover{padding:36px 22px;}
+  .cover h1{font-size:36px;}
+  .cover .sub{font-size:15.5px;}
+  .meta,.toc,.kpi{grid-template-columns:1fr;}
+  .toc,.kpi{padding-left:22px;padding-right:22px;}
+  main{padding:12px 20px 28px;}
+  h2{font-size:22px;}
+}
+@page{size:A4;margin:10mm 11mm 12mm 11mm;}
+@media print{
+  html,body{background:#fff;}
+  body{font-size:9.6pt;line-height:1.42;}
+  .cover{min-height:262mm;height:auto;padding:32mm 13mm 14mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .cover:before{display:none;}
+  .cover h1{font-size:34pt;}
+  .cover .sub{font-size:11.5pt;}
+  .cover .en{font-size:9.5pt;}
+  .kicker{margin-bottom:24mm;}
+  .toc,.kpi{padding-left:0;padding-right:0;}
+  .toc{font-size:8.2pt;gap:3px 16px;}
+  .kpi .v{font-size:19pt;}
+  .kpi>div{min-height:0;padding:2mm 2.6mm;}
+  main{max-width:none;padding:0;}
+  h2{font-size:16pt;margin-top:5mm;padding-top:4mm;break-before:auto;}
+  h3{font-size:11pt;margin-top:4mm;margin-bottom:1.6mm;}
+  p{margin-bottom:2.1mm;}
+  .pull{font-size:10.5pt;padding:2.6mm 3.6mm;margin:3.2mm 0;}
+  .call{font-size:9pt;padding:2.2mm 3mm;margin:2.6mm 0;}
+  figure{margin:2.2mm 0 2.6mm;padding:1.6mm;break-inside:avoid;}
+  figcaption{font-size:7.4pt;line-height:1.4;}
+  table{font-size:7.8pt;margin:2mm 0 1mm;}
+  th,td{padding:.85mm 1.3mm;}
+  .tcap{font-size:7.2pt;margin:1mm 0 2mm;}
+  .src{font-size:8.4pt;}
+  .disc{font-size:7.8pt;padding:1.8mm 2.6mm;}
+  .foot{font-size:7.2pt;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="kicker">张德鸿投研团队 · 系列报告 · ZDHTY-2026-247 · 第二版定稿</div>
+<h1>不快的那一颗</h1>
+<p class="sub">供应确定性如何改写中国算力采购。一份关于份额、颗数、有效算力、软件栈衰减与内存上限的账本，以及一场没有等来性能追平就已经发生的替代。</p>
+<p class="en">The Chip That Did Not Need to Be Faster</p>
+<div>
+<span class="tag">AI加速器</span><span class="tag">供应确定性</span><span class="tag">非GPU拐点</span><span class="tag">CANN软件栈</span><span class="tag">超节点集采</span><span class="tag">Sheppard实证协议</span>
+</div>
+<div class="meta">
+<div>发布日期：2026年12月24日</div><div>系列编号：第247篇 · ZDHTY-2026-247</div>
+<div>数据窗口：2025年1月至2026年12月</div><div>版本：第二版（增补数据、重跑实盘核验）</div>
+<div>署名：张德鸿投研团队</div><div>性质：研究材料，非投资建议</div>
+</div>
+</div>
+<div class="toc">
+<a href="#s1">一、先把问题问对：不是谁更快，是谁明年还在</a>
+<a href="#s2">二、份额账：七个数字各自的口径</a>
+<a href="#s3">三、非GPU越过GPU：需求换了地基</a>
+<a href="#s4">四、颗数不等于算力：1.8至2.2倍的折算</a>
+<a href="#s5">五、买方账本：三层需求与集采规模经济</a>
+<a href="#s6">六、H200僵局：许可、关税与季度口径</a>
+<a href="#s7">七、98%与33%：软件栈的真实距离</a>
+<a href="#s8">八、规则边界：法案未签，风险已传导</a>
+<a href="#s9">九、实盘核验：Sheppard协议G0至G4重跑</a>
+<a href="#s10">十、可证伪指标与判断边界</a>
+<a href="#s11">十一、结语：采购函数换了自变量</a>
+<a href="#src">主要数据来源与免责声明</a>
+</div>
+<div class="kpi">
+<div><div class="v red">5.28<span style="font-size:15px">pp</span></div><div class="l">英伟达与昇腾份额差</div><div class="s">IDC 2026H1出货口径；媒体四舍五入为6个百分点</div></div>
+<div><div class="v">50.62<span style="font-size:15px">%</span></div><div class="l">非GPU出货占比</div><div class="s">101.6万颗对GPU 99.1万颗，首次越过</div></div>
+<div><div class="v red">42.83<span style="font-size:15px">%</span></div><div class="l">折算后有效算力份额</div><div class="s">按综合替代比2.0，较颗数份额低7.79个百分点</div></div>
+<div><div class="v">40<span style="font-size:15px">%</span></div><div class="l">2027年内存覆盖率</div><div class="s">200万颗规划指引对80万颗HBM支撑，缺口120万颗</div></div>
+</div>
+<main>
+<h2 id="s1"><span class="num">SECTION 01</span>先把问题问对：不是谁更快，是谁明年还在</h2>
+<p class="lead">一台芯片的胜负，过去二十年几乎只用跑分来记。2026年的中国数据中心，记分牌换了一行字：明年还能不能买到。</p>
+<p>这不是修辞。上半年中国数据中心AI加速器出货200.8万颗，英伟达67.8万颗，份额33.76%；华为昇腾57.2万颗，份额28.49%。两家差5.28个百分点。一年前，英伟达在中国市场的全年份额还有约55%，再往上追，是另一家公司独大。昇腾的单卡性能没有追平英伟达同期产品，910C的推理效率约为H100的六成，而H100已是两代前的架构。性能没追上，订单却搬了家。</p>
+<p>解释这个位移，需要一个不那么顺耳的起点：采购函数的自变量变了。当一项投入的可获得性由外部许可决定，且许可的续期不可由买方、卖方甚至市场自身保证，「下一批货在不在」就压过了「这一代快多少」。供应确定性成了定价项，价格里含着一层续期折价——折的是政策续期，不是产品寿命。</p>
+<p>但这套说法走不到底。把一切归给「怕断供」，会漏掉另外三只手：需求结构从训练滑向推理、中国在进口侧设下搭配约束、国产算力自身进入卖方市场后涨价与排队。四只手同时按在同一个采购表上，才按出百万颗量级的出货。</p>
+<p>还有一个更难看的对照，需要放在开篇。按算力当量折算，而非按颗数，昇腾与英伟达的差距远大于份额表上的5个百分点。机构Epoch AI估算，2026年华为昇腾产量约合88万颗H100当量，英伟达同期约2300万颗，前者不足后者的4%，相差约26倍。份额表讲的是「在中国买到的卡里有几成是国产」，算力当量表讲的是「全世界新造出来的算力里，国产占几成」。两张表都是真的，差的是分母。把它们分开，才不会把一场区域性的采购重排，误读成一次全球性的力量易位。</p>
+<p>本篇处理的不是「谁赢了」这种收束过快的问题。要做的是把每一组数字放回它自己的口径，把颗数折回有效算力，把98%的算子利用率与33%的线上吞吐并排摆好，再用一套可复算的实盘核验把方向性判断逐一对撞。本版在初稿基础上补入十二月刊发的四组新证据——运营商第二张百亿大单、DeepSeek线上数据的第三方横评、法案两院表决的完整条款、以及内存与代工的产能测算——并把核验模块由九个扩到十四个，全部在面板计量环境中重新跑过。数字站稳了，判断才站得住。</p>
+<p>本篇与第240篇《给扩散踩刹车》、第241篇《把盟友推上前线》、第242篇《算力栈的裂缝》构成连续四段。前三篇讲限制如何从供给端收紧、软件栈如何出现裂痕；这一篇补上需求侧：买方到底按什么顺序签字。</p>
+<div class="pull">性能决定上限，可获得性决定下限。当政策反复把下限拉到零附近，买方会先保下限，再谈上限。</div>
+<h2 id="s2"><span class="num">SECTION 02</span>份额账：七个数字各自的口径</h2>
+<p>围绕这场替代流传的数字很多，错的不多，混的不少。多数失误不是造假，是把不同时点、不同统计边界、不同主体立场的读数装进同一句话。逐项拆开，账才平。</p>
+<table>
+<thead><tr><th>流传表述</th><th>核证口径</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>华为2026年AI芯片营收约120亿美元，2025年75亿美元</td><td>2026年5月外媒引知情人士，为依据在手订单的预估，约增六成；财报未单列该业务</td><td>可用，须标「订单自估」</td></tr>
+<tr><td>IDC 2026H1华为28%、英伟达34%</td><td>按出货台数，总200.8万颗；精确值28.49%与33.76%，差5.28个百分点</td><td>属实，出货口径</td></tr>
+<tr><td>昇腾57.2万颗接近翻倍，英伟达67.8万颗同比减44%</td><td>同比−44%只修饰英伟达；昇腾上年同期30多万颗，约增八成至九成</td><td>数字对，归属须拆开</td></tr>
+<tr><td>徐直军12月确认全年破百万颗，并给2027年200万颗目标</td><td>12月12日讲话确认2026年发货超100万颗、未来五年增长10倍、供应不足是主要短板；200万颗为路透12月18日引三名知情人士的供应商规划指引，华为未公开确认</td><td>前半属实，后半归属错</td></tr>
+<tr><td>中国移动以470亿元居昇腾采购商首位</td><td>两批超节点集采合计72640卡、382.98亿元；加首期与补充，四批82688卡、416.48亿元。470亿元不在任一公告口径内</td><td>须改口径</td></tr>
+<tr><td>字节35万颗锁定950PR全年订单47%，阿里20万颗</td><td>路透2026年4月底独家：字节56亿美元锁约35万颗，占950PR全年计划产能约75万颗的47%；阿里约20万颗、腾讯与百度合计约10万颗，双方均未公告</td><td>属实，媒体口径</td></tr>
+<tr><td>昇腾910C推理约为H100的60%</td><td>来自DeepSeek实测口径；须区分FP16/BF16峰值、单卡推理实测与集群系统三个层级</td><td>属实，须补层级</td></tr>
+</tbody>
+</table>
+<p class="tcap">表1｜七项流传数字的口径重估。同列条目不合并计算；媒体与知情人士口径均不进入硬结论链。</p>
+<p>还有三处口径冲突值得单独摆出。第一处出在份额上：厂商内部全口径统计称昇腾在国内市场份额已超英伟达；第三方按数据中心AI加速器出货台数统计为33.8%对28.0%。两套边界不同——前者涵盖更宽的交付与自用范围，后者只数数据中心加速卡出货。它们不能互相证伪，也不能择一当定论。本篇横向比较统一采用出货量口径，把厂商口径作为立场记录保留。</p>
+<p>第二处出在「百万颗」这三个字上。IDC上半年数为57.2万颗，若把厂商所说的全年「超100万」按同一颗数口径对齐，下半年只能交付不足43万颗，即下半年低于上半年。这不合理，因为下半年集中了第二批集采交付与新一代产品放量。更可能的解释是口径不同：厂商数的是芯片、加速卡或整机系统，也可能跨代际合并计算。机构Epoch AI估算华为2025年昇腾出货约80万颗，据此「破百万」只是约25%的增长，而非翻倍。三种说法并不必然矛盾，但绝不能同时进入同一张增速表。</p>
+<p>第三处出在分母上。把六家国产厂商的出货相加，得95.30万颗，占200.8万颗的47.46%；若按IDC「非GPU里四家占约95%」的表述倒推，国产口径落在110万至128万颗之间，对应55%至64%。100万与120万之间那20万颗的差别，全部来自「国产」是按厂商注册地、代工地产地还是按品牌计算。</p>
+<figure>
+<svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="270" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图1｜2026年上半年中国数据中心AI加速器出货结构（万颗）</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">总量200.8万颗；前六家163.1万颗，其余37.7万颗</text>
+<rect x="18" y="62" width="644" height="44" fill="#f2eee5"/>
+<rect x="18" y="62" width="217.4" height="44" fill="#23415f"/>
+<rect x="235.4" y="62" width="183.4" height="44" fill="#a3312a"/>
+<rect x="418.8" y="62" width="45.2" height="44" fill="#a98545"/>
+<rect x="464.0" y="62" width="32.1" height="44" fill="#6d7f8f"/>
+<rect x="496.1" y="62" width="25.7" height="44" fill="#8c9aa6"/>
+<rect x="521.8" y="62" width="19.2" height="44" fill="#b0b9c2"/>
+<rect x="541.0" y="62" width="121.0" height="44" fill="#d9d3c7"/>
+<text x="30" y="89" font-family="Arial" font-size="11" font-weight="700" fill="#fff">英伟达 67.8｜33.76%</text>
+<text x="247" y="89" font-family="Arial" font-size="11" font-weight="700" fill="#fff">昇腾 57.2｜28.49%</text>
+<text x="18" y="130" font-family="Arial" font-size="10.5" fill="#151a1f">平头哥 14.1（7.02%）</text>
+<rect x="152" y="121" width="14" height="10" fill="#a98545"/>
+<text x="270" y="130" font-family="Arial" font-size="10.5" fill="#151a1f">寒武纪 10.0（4.98%）</text>
+<rect x="404" y="121" width="14" height="10" fill="#6d7f8f"/>
+<text x="480" y="130" font-family="Arial" font-size="10.5" fill="#151a1f">昆仑芯 8.0｜海光 6.0｜其余 37.7</text>
+<rect x="18" y="152" width="644" height="1" fill="#d9d3c7"/>
+<text x="18" y="178" font-family="Arial" font-size="12" font-weight="700" fill="#151a1f">赫芬达尔指数（HHI）＝2402.93</text>
+<text x="18" y="200" font-family="Arial" font-size="10.5" fill="#5d646d">前两家合计62.25%；集中度仍高，但领先者的边际优势已从2025年的21.24个百分点压到5.28个百分点。</text>
+<text x="18" y="222" font-family="Arial" font-size="10.5" fill="#5d646d">口径差提示：GPU 99.1万＋非GPU 101.6万＝200.7万，与IDC总量200.8万差0.1万，属分项四舍五入。</text>
+<text x="18" y="248" font-family="Arial" font-size="9.5" fill="#8c9199">来源：IDC 2026H1，经路透社、证券时报、中国经济网转引；份额按200.8万颗、以未舍入的出货数统一重算。</text>
+</svg>
+<figcaption>图1｜按同一分母重算的2026年上半年出货结构。媒体常用的34%与28%为一位小数四舍五入，精确差值为5.28个百分点，与「6个百分点」的报道口径相差0.72个百分点；HHI按未舍入份额计算为2402.93，按一位小数份额计算为2402.05，两者差0.88。</figcaption>
+</figure>
+<p>把图1读到底，能看到两件事同时发生。一是集中没有下降，前两家仍占62.25%，赫芬达尔指数2402.93，属于高度集中区间。二是集中度的归属换了人：领先者的位置还在，领先幅度被压薄。英伟达的份额从2025年全年的约55%降到33.76%，一年少掉21.24个百分点，相对降幅38.62%。这种「结构未散、名次逼近」的形态，比份额一度过半的叙事更贴近合同层面正在发生的事。</p>
+<h3>2.1颗数、金额与有效产出：三张账不能互相顶替</h3>
+<p>颗数份额逼近之后，紧接着要问的是：这些卡卖了多少钱，又产出多少算力。三张账的排序并不一致。</p>
+<p>金额侧最直接的对照来自海关与上市公司。2026年1月至11月，中国集成电路出口额2.61万亿元，同比增长102.6%，占出口总值约9%；同期出口数量只增长3.1%，单价同比上涨96.5%。金额翻倍几乎全部来自单价，不能把一轮涨价当成技术水平的同步跃升。这条提醒对算力芯片同样成立：在国产卡普遍涨价20%至50%的2026年，收入增速会系统性高于出货增速。</p>
+<p>厂商报表也印证了量的扩张正在转成钱。沐曦2026年第三季度单季收入15亿元，同比增长367%，一个季度超过上半年总和，扣非净利润3.08亿元。海光信息前三季度营收与净利润同比均实现两位数增长，并加大备货规模。两家公司体量都远小于昇腾，但方向一致：需求已经从试单走到连续交付，不再依赖单一项目验收。</p>
+<p>把它们放回颗数账，错位就出来了。按IDC出货口径，国产五家主要厂商合计95.30万颗，占总出货47.46%；含其余国产厂商在内，口径在110万至128万颗之间浮动，对应55%至64%。而按金额口径，单卡售价差别很大：950PR约8万元以上，950DT突破25万元，910C约11万元，不同架构与不同内存配置的卡并不等价。用颗数直接推收入，或用收入反推算力，都会失真。</p>
+<table>
+<thead><tr><th>账本</th><th>2026年读数</th><th>能说明什么</th><th>不能说明什么</th></tr></thead>
+<tbody>
+<tr><td>颗数账</td><td>总出货200.8万颗；昇腾57.2万颗、28.49%</td><td>采购选择与市场渗透速度</td><td>不代表有效算力或收入份额</td></tr>
+<tr><td>金额账</td><td>集成电路出口额＋102.6%，数量＋3.1%，单价＋96.5%</td><td>价格与供需紧张程度</td><td>不能折算为技术代差缩小</td></tr>
+<tr><td>有效算力账</td><td>按综合替代比2.0折算，非GPU等效50.8万颗、42.83%</td><td>真实可承担的模型负载上限</td><td>受替代比测算误差影响</td></tr>
+<tr><td>算力当量账</td><td>Epoch AI：昇腾2026年约88万颗H100当量，英伟达约2300万颗，占3.83%</td><td>全球算力供给格局的真实位置</td><td>换算系数非官方，误差可达数倍</td></tr>
+<tr><td>公司财务账</td><td>沐曦Q3收入15亿元、同比＋367%；海光前三季双位数增长</td><td>商业化落地与持续交付</td><td>不含未上市业务全貌</td></tr>
+</tbody>
+</table>
+<p class="tcap">附表｜五套账本的适用边界。任何跨账本推导都必须先写清换算假设，否则只保留方向，不保留比例。</p>
+<p>这几张账里，最容易被政策叙事借走的是颗数账。它最容易算，也最容易给出一个过于整齐的「过半」结论。把金额账、有效算力账与算力当量账压上去，故事就变得不那么整齐：量在快速逼近，钱在跟随，算力产出仍有折价，放到全球当量表上仍不足4%。这四句话并列，才是2026年采购的真实形状。</p><h2 id="s3"><span class="num">SECTION 03</span>非GPU越过GPU：需求换了地基</h2>
+<p>份额靠近只是表层。真正给国产厂商递上台阶的，是需求结构自己换了方向。</p>
+<p>2026年上半年，中国数据中心GPU加速器出货99.1万颗，同比下降26%；非GPU加速器出货101.6万颗，同比增长近80%。后者第一次超过前者。2025年上半年按同一组同比反推，GPU约133.92万颗，非GPU约56.44万颗，非GPU占比29.65%。一年之间，这条占比抬升20.97个百分点，越过50%的中线。</p>
+<p>把绝对增量摆出来更清楚。非GPU增加45.16万颗，GPU减少34.82万颗，全市场净增10.34万颗，总增速5.43%。非GPU的增量不仅填平了GPU的收缩，还把总量往上抬了一截。两者的替代比，即GPU减量除以非GPU增量，为0.7711。这不是一次总量扩张，而是需求在两类硬件之间的净位移。</p>
+<figure>
+<svg viewBox="0 0 680 275" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="275" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图2｜GPU与非GPU出货交叉（万颗，按同比反推2025H1）</text>
+<line x1="60" y1="224" x2="640" y2="224" stroke="#151a1f" stroke-width="1.2"/>
+<text x="96" y="62" font-family="Arial" font-size="10.5" fill="#5d646d">140</text>
+<text x="96" y="122" font-family="Arial" font-size="10.5" fill="#5d646d">100</text>
+<text x="96" y="182" font-family="Arial" font-size="10.5" fill="#5d646d">60</text>
+<line x1="128" y1="52" x2="128" y2="224" stroke="#d9d3c7" stroke-dasharray="3 3"/>
+<line x1="128" y1="122" x2="128" y2="224" stroke="#d9d3c7" stroke-dasharray="3 3"/>
+<line x1="128" y1="182" x2="128" y2="224" stroke="#d9d3c7" stroke-dasharray="3 3"/>
+<rect x="180" y="57" width="52" height="167" fill="#23415f"/>
+<rect x="248" y="119" width="52" height="105" fill="#a3312a"/>
+<rect x="410" y="57" width="52" height="167" fill="#8c9aa6"/>
+<rect x="478" y="86" width="52" height="138" fill="#a3312a"/>
+<text x="178" y="48" font-family="Arial" font-size="11" font-weight="700" fill="#23415f">133.92</text>
+<text x="246" y="110" font-family="Arial" font-size="11" font-weight="700" fill="#a3312a">56.44</text>
+<text x="408" y="48" font-family="Arial" font-size="11" font-weight="700" fill="#5d646d">99.10</text>
+<text x="476" y="77" font-family="Arial" font-size="11" font-weight="700" fill="#a3312a">101.60</text>
+<text x="180" y="242" font-family="Arial" font-size="10.5" fill="#151a1f">2025H1 GPU</text>
+<text x="248" y="242" font-family="Arial" font-size="10.5" fill="#151a1f">2025H1 非GPU</text>
+<text x="410" y="242" font-family="Arial" font-size="10.5" fill="#151a1f">2026H1 GPU</text>
+<text x="478" y="242" font-family="Arial" font-size="10.5" fill="#151a1f">2026H1 非GPU</text>
+<rect x="555" y="70" width="102" height="52" fill="#f3eee4" stroke="#d9d3c7"/>
+<text x="563" y="91" font-family="Arial" font-size="10" font-weight="700" fill="#a3312a">非GPU占比</text>
+<text x="563" y="112" font-family="Arial" font-size="11" font-weight="700" fill="#151a1f">29.65%→50.62%</text>
+<text x="18" y="265" font-family="Arial" font-size="9.5" fill="#8c9199">来源：IDC 2026H1；2025H1按GPU同比−26%、非GPU同比+80%反推。</text>
+</svg>
+<figcaption>图2｜非GPU占比抬升20.97个百分点并实现反超。2026H1两分项合计200.7万颗，与总量200.8万颗差0.1万颗，属四舍五入残差。</figcaption>
+</figure>
+<p>为什么这件事比份额本身更硬？因为训练与推理对硬件的要求并不对称。训练吃单卡算力、高带宽内存与卡间互联，迁移成本也高；推理尤其是已训练模型的日常在线服务，对绝对峰值算力的敏感度低得多，对供应连续性与单位token成本更敏感。非GPU专用加速器恰好落在推理这一侧。</p>
+<p>国产厂商在非GPU市场占约95%的份额，四家为华为、平头哥、昆仑芯、寒武纪。政府机构、互联网公司与电信运营商是主要买方。不是国产芯片在通用GPU赛道上逼平了对手，而是采购的重心移到了国产供给最厚、迁移摩擦最小的那一块地面。</p>
+<p>稳健性也要交代。把非GPU同比在75%至85%之间、GPU同比在−24%至−28%之间各取两端做九个组合，2025H1非GPU占比落在28.52%至30.81%的窄区间。2026H1固定为50.62%。交叉点在所有组合下都成立，结论不依赖某个精确增速。</p>
+<table>
+<thead><tr><th>读数</th><th>数值</th><th>口径与含义</th></tr></thead>
+<tbody>
+<tr><td>2026H1 GPU出货</td><td class="n">99.1万颗</td><td>同比下降26%，2025H1反推133.92万颗</td></tr>
+<tr><td>2026H1非GPU出货</td><td class="n">101.6万颗</td><td>同比增长近80%，2025H1反推56.44万颗</td></tr>
+<tr><td>非GPU份额抬升</td><td class="n red">+20.97pp</td><td>由29.65%升至50.62%，首次越过GPU</td></tr>
+<tr><td>非GPU增量／GPU减量</td><td class="n">45.16／−34.82万颗</td><td>替代比0.7711，全市场净增10.34万颗</td></tr>
+<tr><td>2025H1非GPU占比稳健区间</td><td class="n">28.52%–30.81%</td><td>九组增速边界检验，交叉结论不变</td></tr>
+<tr><td>国产厂商非GPU份额</td><td class="n">约95%</td><td>华为、平头哥、昆仑芯、寒武纪四家合计</td></tr>
+<tr><td>IDC全年指引</td><td class="n">总量＋19%，GPU −9%</td><td>隐含下半年同比需达＋32.5%（见3.2）</td></tr>
+</tbody>
+</table>
+<p class="tcap">表2｜需求结构拐点的实盘核验读数。反推值仅用于同期结构比较，不独立作为出货公告引用。</p>
+<p>这条拐点还给「供应确定性」补了一层地基。买方敢把推理负载大批挪到国产卡上，不只是因为怕英伟达断货，也因为推理任务的容错空间大、切分粒度细，可以先迁一部分、边跑边改。同一份确定性折价，落在训练侧和落在推理侧，签字速度差着好几个季度。</p>
+<h3>3.1为什么推理先动：从每Token成本算替代门槛</h3>
+<p>非GPU越过GPU是一条结构线，但结构线下面还有一层更具体的账：推理服务的单位经济性，先于绝对性能跨过了可用门槛。</p>
+<p>把DeepSeek披露的线上负载拆开看。平均输入长度约9.84万token，输入缓存命中率97.2%，首字时延P50为277毫秒，P90为459毫秒，单流输出137.9token／秒，闲时每卡小时收入117.9元，约合17.6美元。缓存命中率97.2%意味着同一段长上下文的绝大部分重复计算被省掉，真正吃算力的部分被压到很小。这正是专用加速器最擅长的工况：数据搬运与缓存管理比峰值浮点算力更决定吞吐。</p>
+<p>系统侧的优化也集中在同一处。DeepInfer默认开启异步批次调度，让下一批任务的准备与当前设备计算重叠，减少加速卡等待CPU调度时的空转；通过大规模分布式缓存跨机器复用历史计算结果；针对NPU的计算方式、数据存取与卡间通信做专门改造。按官方说明，单个集群一天可处理约155万亿token。这套工程动作在单卡跑分表里看不到，却直接决定每卡每小时能不能产出118元。</p>
+<p>再看另一端的产品极限。MiniMax于12月3日发布的M4参数规模2.74万亿、支持百万token上下文，在昇腾950DT与平头哥真武M890超节点上完成推理部署与优化，单芯片解码吞吐达1589token／秒。Kimi K3.1 Pro在昇腾超节点完成发布首日适配与128卡微调验证。据媒体报道，智谱GLM-5.3-Flash的线上服务已调用超过10万张国产芯片。这几个样本说明，头部模型公司已经把「发布当天可用」当成一个需要提前排产的工程目标，而不是事后补救项。另一头，DeepSeek据报计划在内蒙古新建数据中心部署至少16万张950DT加速卡，把推理侧的国产化从「能跑」推进到「主要靠它跑」。</p>
+<p>但这不等于所有负载都跨过了门槛。DeepSeek自己给V4.1-Flash-1214的定调留了余地：整体性能可媲美参数规模为其数倍的其他开源模型，仍与海外顶尖模型存在差距。官方基准里，Terminal Bench 4.1从39.2升至61.1，OSWorld V2.1离线82题子集从74.9升至83.3。科研向的Terminal Bench Science 0.1从11.3升至46.5，而SWE-sweep仅从4.9升至13.1，绝对值依旧偏低，大型仓库修复离放心托管还远。轻量高频场景先跨过可用阈值，复杂长链条推理仍在门外。这个分层与第四节折算比给出的边界完全同向。</p>
+<table>
+<thead><tr><th>观测项</th><th>读数</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>平均输入长度／缓存命中</td><td>约9.84万token／97.2%</td><td>长上下文复用压低重复计算</td></tr>
+<tr><td>首字时延P50／单流输出</td><td>277毫秒／137.9token／秒</td><td>生产环境，非离线压测；P50比对照平台高72毫秒</td></tr>
+<tr><td>闲时每卡小时收入</td><td>117.9元（约17.6美元）</td><td>DeepSeek自有服务折算，非通用盈利能力</td></tr>
+<tr><td>单集群日处理量</td><td>约155万亿token</td><td>官方说明，含缓存复用</td></tr>
+<tr><td>MiniMax M4单芯解码</td><td>1589token／秒</td><td>2.74万亿参数，950DT与真武M890部署</td></tr>
+<tr><td>V4.1-Flash-1214基准跃升</td><td>Terminal Bench 4.1：39.2→61.1</td><td>OSWorld 74.9→83.3；SWE-sweep 4.9→13.1仍低</td></tr>
+</tbody>
+</table>
+<p class="tcap">附表｜推理侧单位经济性与能力边界。收入折算与基准分数均为企业自披露口径，不同评测框架下结果会有差异。</p>
+<p>把这一节与上一节合起来，能解释「为什么是现在」。此前国产卡不是不能跑，而是跑一遍的成本与等待时间不划算；当缓存复用、异步调度与框架特化把每卡产出推到可计算的区间，再叠加供应续期风险，采购表上的排序就变了。技术跨过可用阈值与政策抬高断供代价，两件事在同一年碰头。</p>
+<h3>3.2全年19%的指引，意味着下半年要跑多快</h3>
+<p>机构给2026年全年总出货的指引是增长19%，同时GPU出货下降9%。这组数字与上半年的实际读数放在一起，会挤出一个必须回答的问题：上半年总量只增5.43%，全年19%从哪里来？</p>
+<p>把账做平只有一种算法。假定2025年下半年与上半年持平，全年约380.73万颗；乘以1.19，2026年需要约453.06万颗；减去上半年200.8万颗，下半年得交出252.26万颗。对照2025年下半年190.36万颗，下半年同比需达32.52%。即便把2025年下半年按比上半年高10%的旺季节奏修正，所需的下半年同比仍有31.29%。</p>
+<p>这不是预测，而是一道检验题。它说明两件事：其一，上半年的5.43%不是全年节奏，真正的放量压在第四季度，运营商第二批集采的30天交付期与地方智算集群的集中上线都指向同一个时间窗；其二，如果下半年没有跑到30%上下，那么「全年19%」的指引就要下修，而份额故事所依赖的出货基数也要跟着缩小。把这道算术摆在明面上，比引用一个19%的百分点更有用——它给了读者一个可以自己去对账的钩子。</p>
+<h2 id="s4"><span class="num">SECTION 04</span>颗数不等于算力：1.8至2.2倍的折算</h2>
+<p>份额过半很容易被读成算力过半。这两件事不是一回事。</p>
+<p>机构对国产卡替代海外高端卡的折算比给出的估算是：训练场景约2.6颗对1颗，推理场景约1.6颗对1颗，综合1.8至2.2颗对1颗。把101.6万颗非GPU加速器按综合中值2.0折回等效海外高端卡，得到50.8万颗。再加上英伟达的67.8万颗，有效算力分母为118.6万颗，非GPU的等效算力份额为42.83%。</p>
+<p>与50.62%的颗数份额相比，差了7.79个百分点。替代比取区间两端1.8与2.2时，有效份额落在45.43%与40.52%之间，全部低于颗数份额。这条差额不靠情绪判断，是折算比与出货结构直接算出来的。</p>
+<figure>
+<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="250" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图3｜从颗数份额到有效算力份额的折算衰减</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">非GPU 101.6万颗，按训练2.6／综合2.0／推理1.6三档折算为等效海外高端卡</text>
+<rect x="18" y="66" width="644" height="28" fill="#f2eee5"/>
+<rect x="18" y="66" width="326.0" height="28" fill="#a3312a"/>
+<text x="26" y="85" font-family="Arial" font-size="10.5" font-weight="700" fill="#fff">颗数份额 50.62%（101.6万颗）</text>
+<text x="360" y="85" font-family="Arial" font-size="10.5" fill="#151a1f">英伟达 67.8万颗｜49.38%</text>
+<rect x="18" y="108" width="644" height="28" fill="#f2eee5"/>
+<rect x="18" y="108" width="289.0" height="28" fill="#a98545"/>
+<text x="26" y="127" font-family="Arial" font-size="10.5" font-weight="700" fill="#fff">推理1.6倍 → 63.5万等效｜48.36%</text>
+<text x="330" y="127" font-family="Arial" font-size="10.5" fill="#151a1f">反超英伟达，但仅适用纯推理</text>
+<rect x="18" y="150" width="644" height="28" fill="#f2eee5"/>
+<rect x="18" y="150" width="276.0" height="28" fill="#23415f"/>
+<text x="26" y="169" font-family="Arial" font-size="10.5" font-weight="700" fill="#fff">综合2.0倍 → 50.8万等效｜42.83%</text>
+<text x="312" y="169" font-family="Arial" font-size="10.5" fill="#151a1f">较颗数份额低7.79个百分点</text>
+<rect x="18" y="192" width="644" height="28" fill="#f2eee5"/>
+<rect x="18" y="192" width="251.7" height="28" fill="#6d7f8f"/>
+<text x="26" y="211" font-family="Arial" font-size="10.5" font-weight="700" fill="#fff">训练2.6倍 → 39.1万等效｜36.57%</text>
+<text x="288" y="211" font-family="Arial" font-size="10.5" fill="#151a1f">训练侧差距仍宽</text>
+<text x="18" y="240" font-family="Arial" font-size="9.5" fill="#8c9199">来源：出货量取自IDC 2026H1；替代比取自机构测算（训练2.6／推理1.6／综合1.8–2.2）。</text>
+</svg>
+<figcaption>图3｜颗数过半与有效算力过半之间隔着折算比。五档假设下有效份额为36.56%至48.36%，现实负载混合下的综合档为42.83%。</figcaption>
+</figure>
+<p>图3里那条「推理1.6倍」的横条值得多看一眼。即便在纯推理这一档，折算后的等效份额也只有48.36%，仍未超过英伟达。切到训练档2.6倍，等效份额回落到36.56%。这不是说国产卡训练不能用，而是说它的训练经济性还没到可以单独扛主力的程度。12月14日DeepSeek披露的联合训练仍是双平台混合，未公布算力占比与管线分工，与这张图的边界一致。</p>
+<p>把折算比与价格一起读，结论更朴素。国产卡在2026年下半年进入卖方市场，950PR由年初约6万元涨至8万元以上，950DT报价突破25万元，910C由9万元涨至11万元以上，二手渠道的昇腾卡溢价据报超过30%。买方付的是排队价，不是低价替代价。按综合2.0倍折算，两颗甚至更多国产卡才能换一颗海外高端卡的有效产出，单位有效算力的成本优势并不像单卡标价看起来那样悬殊。</p>
+<table>
+<thead><tr><th>场景</th><th class="n">替代比</th><th class="n">非GPU等效（万颗）</th><th class="n">等效份额</th><th class="n">较颗数份额</th></tr></thead>
+<tbody>
+<tr><td>训练</td><td class="n">2.6</td><td class="n">39.08</td><td class="n">36.56%</td><td class="n red">−14.06pp</td></tr>
+<tr><td>综合低档</td><td class="n">1.8</td><td class="n">56.44</td><td class="n">45.43%</td><td class="n red">−5.19pp</td></tr>
+<tr><td>综合中值</td><td class="n">2.0</td><td class="n">50.80</td><td class="n red">42.83%</td><td class="n red">−7.79pp</td></tr>
+<tr><td>综合高档</td><td class="n">2.2</td><td class="n">46.18</td><td class="n">40.52%</td><td class="n red">−10.10pp</td></tr>
+<tr><td>纯推理</td><td class="n">1.6</td><td class="n">63.50</td><td class="n">48.36%</td><td class="n red">−2.26pp</td></tr>
+</tbody>
+</table>
+<p class="tcap">表3｜替代比敏感性。等效份额分母为「非GPU等效颗数＋英伟达67.8万颗」；纯推理档按非GPU全为推理卡估计，属上界情景。</p>
+<p>统一分母之后，所有档位的等效份额都低于颗数份额。这个差额就是「出货量过半」与「算力过半」之间的距离，也是把国产替代读成技术反超前必须先扣掉的一层折价。</p>
+<h2 id="s5"><span class="num">SECTION 05</span>买方账本：三层需求与集采规模经济</h2>
+<p>供应确定性不是一句口号，它落在三类买方的签字顺序上。三层的定价方式不同，进度也不同。</p>
+<p>互联网头部提供体量弹性，是产能争夺的主战场。字节跳动以56亿美元锁定约35万颗950PR，占该型号全年计划产能约75万颗的47%。腾讯2026年第三季度资本开支同比增长527%至814.33亿元，主要投向服务器采购与算力基础设施。它们预付的不只是货款，还有排产位置。迁移需要额外工程师、需要改代码，放在千万级资本开支里，可以吸收。</p>
+<p>运营商与国资智算中心提供需求基座，采购逻辑接近基础设施规划：要的是多年连续的交付与运维，不是单卡峰值。中国移动的两批超节点集采最能说明市场结构的变化。第一批20480卡，报价115.99亿至117.02亿元，中值116.505亿元，折合单卡约56.89万元。第二批52160卡，约266.47亿元，折合单卡约51.09万元，交货期30天。</p>
+<p>量增154.69%，单价降10.20%。用对数弹性算，规模每扩大1%，单价下降约0.115%。两批合计72640卡、382.98亿元，与「超380亿元」的报道口径吻合，差额2.98亿元。加上4月首期6208卡20.6亿元与8月补充3840卡约12.9亿元，四批合计82688卡、416.48亿元，比「约420至430亿元」的媒体估算低0.84%至3.2%。</p>
+<figure>
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="260" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图4｜中国移动超节点集采：量增价降（两批可比口径）</text>
+<line x1="60" y1="198" x2="640" y2="198" stroke="#151a1f" stroke-width="1.2"/>
+<rect x="120" y="75" width="80" height="123" fill="#23415f"/>
+<rect x="390" y="75" width="204" height="123" fill="#a3312a"/>
+<text x="122" y="66" font-family="Arial" font-size="11" font-weight="700" fill="#23415f">20480卡</text>
+<text x="392" y="66" font-family="Arial" font-size="11" font-weight="700" fill="#a3312a">52160卡</text>
+<text x="120" y="216" font-family="Arial" font-size="10.5" fill="#151a1f">第一批（2026-09启动）</text>
+<text x="390" y="216" font-family="Arial" font-size="10.5" fill="#151a1f">第二批（2026-12公示）</text>
+<rect x="260" y="75" width="100" height="56" fill="#f3eee4" stroke="#d9d3c7"/>
+<text x="268" y="97" font-family="Arial" font-size="10" font-weight="700" fill="#151a1f">单卡56.89万元</text>
+<text x="268" y="116" font-family="Arial" font-size="10" fill="#5d646d">116.51亿元</text>
+<rect x="240" y="142" width="120" height="56" fill="#f3eee4" stroke="#d9d3c7"/>
+<text x="248" y="164" font-family="Arial" font-size="10" font-weight="700" fill="#a3312a">单卡51.09万元</text>
+<text x="248" y="183" font-family="Arial" font-size="10" fill="#5d646d">266.47亿元</text>
+<text x="18" y="242" font-family="Arial" font-size="10.5" font-weight="700" fill="#151a1f">量＋154.69%　单价−10.20%　规模弹性−0.11503</text>
+<text x="18" y="256" font-family="Arial" font-size="9.5" fill="#8c9199">来源：中国移动通信集团采购与招标网中标结果公示；单价按中标金额中值除以卡数重算。</text>
+</svg>
+<figcaption>图4｜两批超节点集采的可比量价。七家中选厂商全部为昇腾整机伙伴，报价极差不足0.63%，单家份额被压在21.05%至8.77%之间。</figcaption>
+</figure>
+<p>七家整机伙伴分食52160卡，报价极差不到0.63%，单家份额都被压在三成以下。这说明整机供给已从「有产能就接单」进入可竞争阶段，而底层技术栈的集中度没有下降，反而在招标文件中被直接锁定。买方拆散整机份额保留议价筹码，同时把路线押在单一软件栈上。这是基础设施采购的典型动作：允许供应商竞争，不允许架构摇摆。</p>
+<p>移动之外，第二张账单来自中国电信。其2026年智算超节点（N系列）集群设备已完成评审，六家厂商进入中标候选人序列，项目平均报价约253亿元，最终取五家，份额按30%、25%、20%、15%、10%分配。把移动第二批的266.5亿元与电信的约253亿元并排，两家近期披露的合计规模约519.5亿元，与「两家合计达500亿元」的媒体口径同向。一家运营商的招标是项目，两家同时开标就是价格发现：底层同为昇腾，整机层层分利，份额从「一家三成」压到「一家两成」，交货期压到30天。到12月22日，大华股份公告其子公司华启智慧收到中标通知书，份额12.28%、对应金额约36.94亿元（含税）、交货期30天——招标文件里的份额数字，第一次落进了上市公司的公告。</p>
+<p>第三层是金融与行业客户。它们迁移能力最弱，对算子库完备度、排障经验与长稳运行最敏感，进场速度也最慢。这一层的订单才是判断国产算力是否真正跨过可用门槛的滞后指标。到2026年底，可核验的信号主要来自前两层，第三层仍在观望。把所有买方说成「一起转向」，会把三层节奏抹平。</p>
+<table>
+<thead><tr><th>买方／环节</th><th>2026年核证读数</th><th>口径与含义</th></tr></thead>
+<tbody>
+<tr><td>中国移动第一批超节点</td><td>20480卡，约116.51亿元，单卡56.89万元</td><td>5家中选，全部昇腾整机伙伴</td></tr>
+<tr><td>中国移动第二批超节点</td><td>52160卡，约266.47亿元，单卡51.09万元，交货30天</td><td>7家中选，量增154.69%，单价降10.20%</td></tr>
+<tr><td>中国移动首期＋补充</td><td>6208卡20.6亿元＋3840卡约12.9亿元</td><td>四批累计82688卡、416.48亿元</td></tr>
+<tr><td>中国电信智算超节点（N系列）</td><td>六家候选、平均报价约253亿元，五家中标</td><td>份额30/25/20/15/10，整机层进一步分散</td></tr>
+<tr><td>大华股份（华启智慧）</td><td>中标12.28%，约36.94亿元含税，交货30天</td><td>12月22日公告，份额首次落进上市公司披露</td></tr>
+<tr><td>字节跳动</td><td>56亿美元锁定约35万颗950PR</td><td>路透独家，占950PR全年计划产能约47%</td></tr>
+<tr><td>阿里、腾讯、百度</td><td>阿里约20万颗，腾讯与百度合计约10万颗</td><td>媒体转述，未公告</td></tr>
+<tr><td>腾讯资本开支</td><td>2026Q3同比＋527%至814.33亿元</td><td>服务器与算力基建，与排队采购并行</td></tr>
+<tr><td>昇腾商用部署</td><td>截至2026年7月超节点累计商用超750套</td><td>覆盖互联网、运营商、金融、教育、医疗、制造</td></tr>
+</tbody>
+</table>
+<p class="tcap">表4｜买方账本与可核验读数。金额与订单量按公告、业绩披露与媒体口径分层标注，跨口径不合并。</p>
+<p>还有一个容易被跳过的价格事实：国产替代并不等于更便宜。950PR从约6万元涨至8万元以上且排产到2027年，950DT突破25万元。腾讯的高额预付买的是排队权。买方承担的不只是软件迁移成本，还有涨价与交期风险。之所以仍愿意签，是因为相对于「下一轮许可可能把海外产品彻底拿走」，排队的确定性更值钱。这才是对供应确定性最直接的货币化度量。</p>
+<h3>5.1一张订单如何签下来：三层买方的决策时序</h3>
+<p>把三层买方并排看，还看不出速度差。要按时间顺序走过一遍签字流程，才会明白为什么互联网公司先动、运营商跟进、行业客户滞后。</p>
+<p>第一道是合规预判。采购负责人先要回答的不是「哪家卡快」，而是「这条路三年内会不会被规则切断」。海外产品需要逐案许可、第三方检测、25%关税与提前报会，国内产品不需要。这一步把候选集先砍掉一半，而且砍法不随单卡跑分变化。2026年11月远程访问规则生效后，连海外云租算也要过合规审查，候选集进一步收窄。</p>
+<p>第二道是小流量试跑。互联网头部把一部分在线推理切到国产卡上，观测首字时延、单流输出、缓存命中与每卡小时收入。这一步耗时以周计，不是以年计。DeepSeek在12月1日开源生产级推理代码，等于把试跑的起点往前挪了一大截：外部团队不必从零摸索核心算子与调度，可以直接借鉴真实流量下验证过的代码。</p>
+<p>第三道是框架与集群选型。越是接近基础设施的买方，越在这一步停留得久。运营商招标文件直接锁定CANN软件栈，工程规范书把采购标的写成「Tokens工厂」，要求的是多年连续交付、统一运维与可预期的升级路径。中国移动两批超节点集采把整机份额拆给七家，报价极差压到0.63%以内，底层路线却不动。买方允许整机竞争，不允许架构摇摆。</p>
+<p>第四道是预付款锁排产。到2026年下半年，这一步成了硬门槛。950PR排产到2027年、950DT累计涨幅20%至50%，腾讯的高额预付与字节的56亿美元锁产能，买的都是队列位置。谁先付钱，谁先拿到产能；谁晚进场，谁就面对交期与涨价的双重不确定。价格信号在这里完全反过来了：不是国产用低价换份额，而是买方用溢价换确定性。</p>
+<p>第五道才是规模复制。地方智算集群提供了这一层的样本。2026年7月9日，广东韶关一个总投资约55亿元的智算集群上线，配置30个昇腾超节点、11520张910C加速卡，总算力9000P，从建设、调试到上线用90天，比同规模常规工期缩短一半。截至2026年6月底，全国智能算力规模2185EFLOPS，同比增长177%；万卡以上智算设施52个，2025年底为42个；2026年7月，第一个全国产10万卡超集群投入使用。12月15日，新一代全国产超节点发布，单个机柜可集成192张算力卡，采用工厂预制、现场组装后，十万卡级集群建设周期可压缩至90至150天。机构预计2030年中国智能算力规模达10524.3EFLOPS，约为2026年的4.82倍，对应2026至2030年复合增速48.1%。</p>
+<p>行业客户停在哪一步？多数停在第三道与第四道之间。金融、制造与政务的迁移能力最弱，对算子完备度、排障存量与长稳运行最敏感，也没有互联网公司那样的大流量去摊薄试错成本。它们的进场速度是判断国产算力是否真正跨过可用门槛的滞后指标，不能拿头部公司的抢单去替代。</p>
+<table>
+<thead><tr><th>阶段</th><th>主要动作</th><th>最先跨过的买方</th><th>可核验信号</th></tr></thead>
+<tbody>
+<tr><td>合规预判</td><td>按三年续期风险筛候选集</td><td>三层同步，头部最快</td><td>逐案许可、远程访问规则、25%关税</td></tr>
+<tr><td>小流量试跑</td><td>切部分在线推理，测时延与每卡收入</td><td>互联网与模型公司</td><td>DeepInfer开源、9.84万输入／97.2%命中</td></tr>
+<tr><td>框架与集群选型</td><td>锁定软件栈与运维路径</td><td>运营商与国资智算中心</td><td>两批超节点集采、CANN锁定、Tokens工厂</td></tr>
+<tr><td>预付款锁排产</td><td>用溢价买交付队列</td><td>互联网头部</td><td>字节56亿美元、950PR排产到2027年</td></tr>
+<tr><td>规模复制</td><td>整集群上线与行业推广</td><td>地方智算与行业客户滞后</td><td>韶关90天上线、全国2185EFLOPS、192卡机柜</td></tr>
+</tbody>
+</table>
+<p class="tcap">附表｜买方决策时序。五段不是严格串联，头部买方常并行推进，行业客户多在第三段停留最久。</p>
+<p>把这一年的集采加总，超节点已经不是一个概念，而是一个有报价、有份额、有交期的市场。机构测算2026年国产超节点市场规模约889亿元，2025至2028年复合增速341%。按这个增速倒推，2025年基数约201.6亿元；若增速延续，2028年外推值约1.73万亿元。后一个数字只能当数量级看，它依赖增速不改的假设，而任何一项（产能、内存、电力、需求）掉链子都会把它打回去。但它至少提示了一件事：运营商与地方国资正在把「算力」当成继5G之后的下一个资本开支科目，而这一轮科目的供应商名单，与上一轮通信设备名单高度重合。</p>
+<h2 id="s6"><span class="num">SECTION 06</span>H200僵局：许可、关税与季度口径</h2>
+<p>如果只能挑一个案例证明「可获得性」已经压过「性能」，就是H200。这条线最反直觉的地方在于：许可通道始终存在，货却没卖出去。</p>
+<p>2025年12月8日，美方宣布有条件允许向获批中国客户出售H200，并按销售额抽取25%。2026年1月13日，规则落地，审查由「推定拒绝」改为「逐案审查」，附加条件包括不得影响美国客户供应、芯片须先运回美国经独立第三方检测、买方建立客户筛查程序。2026年2月起开始发放许可。到5月，媒体称阿里、腾讯、字节、京东等约10家企业获批，单家上限7.5万颗。</p>
+<p>结果要看两套口径，且必须分开。按客户总部所在地统计，英伟达2027财年第二季度中国内地及香港客户收入78.80亿美元，同比增长约97.7%。第三季度110.50亿美元，同比增长271.7%，占当季总营收1158.44亿美元的9.54%。前三季度累计234.80亿美元，占2936.81亿美元营收的7.995%。按产品口径，第二季度对华Hopper数据中心产品收入不足同期数据中心业务收入的1%；第三季度为24亿美元，占数据中心收入1076.10亿美元的2.23%、占总营收的2.07%。</p>
+<div class="call">口径提示：客户总部口径包含游戏显卡、网络设备、汽车芯片与获许可的加速计算产品，最终客户与发货地也可能不同，不能与对华数据中心芯片收入互换、相加或直接比较。2.23%与「不足1%」分属不同季度，并不矛盾。</div>
+<figure>
+<svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="265" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图5｜英伟达中国收入的两套口径（亿美元）</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">客户总部口径含多品类；产品口径仅计对华Hopper数据中心产品，不可互换</text>
+<line x1="70" y1="210" x2="640" y2="210" stroke="#151a1f" stroke-width="1.2"/>
+<rect x="130" y="132" width="56" height="78" fill="#23415f"/>
+<rect x="198" y="97" width="56" height="113" fill="#23415f"/>
+<rect x="396" y="130" width="56" height="80" fill="#a3312a"/>
+<rect x="464" y="89" width="56" height="121" fill="#a3312a"/>
+<text x="128" y="123" font-family="Arial" font-size="10.5" font-weight="700" fill="#23415f">78.80</text>
+<text x="196" y="88" font-family="Arial" font-size="10.5" font-weight="700" fill="#23415f">110.50</text>
+<text x="394" y="121" font-family="Arial" font-size="10.5" font-weight="700" fill="#a3312a">24.00</text>
+<text x="462" y="80" font-family="Arial" font-size="10.5" font-weight="700" fill="#a3312a">≤8.90</text>
+<text x="116" y="228" font-family="Arial" font-size="10" fill="#151a1f">FY27Q2 总部口径</text>
+<text x="184" y="228" font-family="Arial" font-size="10" fill="#151a1f">FY27Q3 总部口径</text>
+<text x="382" y="228" font-family="Arial" font-size="10" fill="#151a1f">FY27Q3 Hopper</text>
+<text x="450" y="228" font-family="Arial" font-size="10" fill="#151a1f">FY27Q2 Hopper</text>
+<rect x="18" y="62" width="90" height="42" fill="#f2eee5" stroke="#d9d3c7"/>
+<text x="26" y="80" font-family="Arial" font-size="9.5" font-weight="700" fill="#23415f">非Hopper差额</text>
+<text x="26" y="97" font-family="Arial" font-size="10" fill="#151a1f">Q3约86.50亿</text>
+<text x="18" y="255" font-family="Arial" font-size="9.5" fill="#8c9199">来源：英伟达2027财年Q2／Q3业绩披露与10-Q；Hopper口径含更早的H20，H200单独占比更低。</text>
+</svg>
+<figcaption>图5｜总部口径与产品口径的落差。第三季度中国客户收入110.50亿美元中，Hopper数据中心产品24亿美元，其余约86.50亿美元来自其他品类。</figcaption>
+</figure>
+<p>两条线同时往上走，却说明不了同一件事。总部口径同比大幅增长，反映的更多是渠道、非受限品类与统计归类；产品口径始终在总盘子里占个位数百分比，并且公司自己的下一季指引不假设任何来自中国的数据中心计算收入。有出货，不进指引。公司没把这块当成可预期的生意。</p>
+<p>财务上的代价也量化得出来。10-Q披露，2027财年前三季度为H200多余库存与采购承诺计提4亿美元，理由写为需求减弱与获准货物未能售完；这笔费用占同期2936.81亿美元营收的0.1362%。作为对照，2025年4月H20被要求许可时，公司单季计提45亿美元。许可要求H200出货前先运进美国受检，进口美国时课25%关税，公司表示无法把这笔关税转嫁给客户。肯自行吸收关税仍卖不动，说明阻力不在价格一侧。同一份文件还写着两句更硬的话：2026年11月已停止向中国市场交付H200，目前不为H200的后继产品申请对华许可。</p>
+<p>把这个细节与公司全球盘面并读，反差才出来。同一季度，公司总营收1158.44亿美元、同比增103%，数据中心1076.10亿美元；管理层在业绩会上说，Hopper GPU在多年度合约下重新签约的价格最高达到原价的两倍，B300的合约价自推出以来上涨逾60%。全球算力还在涨价，中国这一栏却从「受限」走到「归零」。这不是需求消失，而是需求被移出了可服务的货架。</p>
+<p>许可数量本身也是一笔糊涂账。媒体称约10家企业获批、单家上限7.5万颗。公开许可记录经国会委员会披露为近40家申请约344万颗H200及同级芯片、获批约87.9万颗，几乎全部获批未发货。听证证词提到约12.7万颗在许可架构下售出。另有报道称约60万颗滞留香港——这一数字并不在10-Q文本中，只能算报道口径。这些口径互相无法印证，本篇只保留「获许可企业名单属实、数量各口径冲突」这一层级，不挑任何一个上限当定论。中国侧的采购抑制同样只有方向可确认：配额与国产搭配确有其事，具体搭配百分比没有统一官方数字。</p>
+<table>
+<thead><tr><th>时间</th><th>事件</th><th>口径属性</th></tr></thead>
+<tbody>
+<tr><td>2025-12-08</td><td>宣布有条件允许向获批中国客户出售H200，按销售额抽取25%</td><td>公开表态</td></tr>
+<tr><td>2026-01-13</td><td>逐案审查规则生效，附加第三方检测、客户筛查与供应保障条件</td><td>正式规则</td></tr>
+<tr><td>2026-02起</td><td>向特定中国客户发放小批量许可</td><td>公司披露</td></tr>
+<tr><td>2026-07-26季度</td><td>对华Hopper数据中心收入不足数据中心业务1%，即低于8.90亿美元</td><td>业绩会</td></tr>
+<tr><td>2026-10-25季度</td><td>对华Hopper数据中心收入24亿美元（占数据中心2.23%）；中国总部口径110.50亿美元（占9.54%）</td><td>10-Q</td></tr>
+<tr><td>2026-11-17</td><td>确认停止向中国市场交付H200，且不为后继产品申请许可</td><td>业绩会／10-Q</td></tr>
+<tr><td>2026-12-15</td><td>暂停L20、RTX PRO 5000、RTX PRO 6000D等原合规产品对华交付，取消5500小批量出货</td><td>媒体／知情人士</td></tr>
+</tbody>
+</table>
+<p class="tcap">表5｜H200从放行到停供的关键节点。产品停供与许可资格是两件事，后者在规则文本上仍存在。</p>
+<p>这段僵局对采购负责人传递的信号非常单一：海外产品的可获得性既不由买方决定，也不由卖方决定，甚至不由一纸许可决定。发证可以，通关可以卡；通关可以，卖方可以停；今年能买，明年未必。华为那句「自家的芯片明年也能拿到」，击中的正是这个无法对等回应的弱点。它的可信度不来自跑分，来自对方承诺的不可续期。</p><h2 id="s7"><span class="num">SECTION 07</span>98%与33%：软件栈的真实距离</h2>
+<p>把供应确定性讲透之后，最容易滑向另一端的轻率：以为国产算力已经万事俱备。软件栈的距离是真实的，而且不能用一句「开源赶上来了」抹掉。</p>
+<p>先订正一组广泛流传的数字。原文常用「CUDA约400万至500万开发者、CANN第三方库不足2万、CANN开发者约40万」来说明差距是一个数量级。其中40万是2020年CANN 5.0时期的旧数；2026年可核验的口径为昇腾认证开发者462万、CANN注册开发者约60万、社区月活8622人。英伟达在SC26及CUDA 20周年博客给出的口径为超1100万开发者、1000多个CUDA-X库。400万至500万属历史旧口径，「第三方库不足2万」未见厂商以此口径公布，无法独立核实。</p>
+<table>
+<thead><tr><th>口径</th><th>流传数字</th><th>2026年核证结果</th></tr></thead>
+<tbody>
+<tr><td>CUDA开发者</td><td>400万–500万</td><td>超1100万，1000多个CUDA-X库（官方博客）</td></tr>
+<tr><td>昇腾／CANN开发者</td><td>约40万</td><td>昇腾认证462万；CANN注册约60万；社区月活8622</td></tr>
+<tr><td>CANN第三方库</td><td>不足2万</td><td>无法核实；可核验替代指标为34个软件包全开源、预置基础算子超1400个、融合算子100多个</td></tr>
+<tr><td>框架默认适配</td><td>90%主流框架</td><td>业内定性共识，无权威抽样；可核验表述为PyTorch、TensorFlow、ONNX以CUDA为默认或首发路径</td></tr>
+<tr><td>迁移成本</td><td>至少增加50%</td><td>匿名项目经验值；开源模型约2至3名工程师、1个月，闭源模型约10名工程师、6个月以上</td></tr>
+</tbody>
+</table>
+<p class="tcap">表6｜软件栈规模口径订正。差距没有消失，但从「开发者总数差一个数量级」转移到算子深度、排障存量与闭源模型迁移工期三处。</p>
+<p>CANN侧确有可核验的进展。2025年8月5日宣布全面开源开放，2026年1月开源到位。截至2026年11月，社区外部开发者超2.1万名，占开发者总量74%。外部累计代码贡献超1700万行，外部月贡献率50.7%，10月首次过半。AtomGit累计下载破1亿次，PR超15万条。昇腾与全球90多个主流AI开源社区深度合作，在PyTorch、vLLM、SGLang、verl、Triton五大社区累计贡献代码超800万行，是PyTorch官网下载页首个官方支持的中国硬件。12月12日昇腾开源软件大会上，厂商发言称双方在功能与使用效率上「基本相当」，同时承认国内上层训推框架距全球顶尖水平仍有差距、GPU原研算子在NPU上存在缓存差异。这是一份带保留的厂商判断。</p>
+<p>真正需要拆的是「98%」与「33%」这对看似矛盾的数字。2026年11月26日更新的FlashMLA算子数据显示，昇腾950DT上Prefill达425 TFLOPS，为硬件峰值的98.5%；Decode达372 TFLOPS，为98.1%。这两个98%的分母是本芯片自己的硬件极限，说明软件栈把芯片内部的浪费压到了很低。它不说明与另一家芯片的性能比。</p>
+<p>把另一半数据摆上来。2026年12月1日DeepSeek开源昇腾平台生产级推理代码DeepInfer，并披露线上对比：平均输入约9.84万token时，昇腾超节点Prefill每卡吞吐26.03K tps，对竞品77.74K tps，为33.48%；Decode每卡7.409K对17.84K，为41.53%。单流输出137.9对238.9 tps，为57.72%。首字时延P50为277毫秒对205毫秒，比值135.1%；P90为459对380毫秒，比值120.8%。闲时每卡小时收入117.9元对318.1元，约37.06%。竞品未具名，业界普遍推定对应海外新一代高端平台，非官方确认。</p>
+<figure>
+<svg viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="285" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图6｜从算子峰值到在线收入的四层衰减</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">98.5%为本芯片硬件峰值利用率；33.5%至41.5%为跨芯片线上吞吐比，分母不同</text>
+<rect x="18" y="62" width="644" height="38" fill="#f2eee5"/>
+<rect x="18" y="62" width="634" height="38" fill="#23415f"/>
+<text x="28" y="86" font-family="Arial" font-size="11" font-weight="700" fill="#fff">第一层｜算子硬件利用率 Prefill 98.5%／Decode 98.1%（分母：本芯片峰值）</text>
+<rect x="18" y="110" width="644" height="38" fill="#f2eee5"/>
+<rect x="18" y="110" width="258" height="38" fill="#a98545"/>
+<text x="28" y="134" font-family="Arial" font-size="10.5" font-weight="700" fill="#fff">第二层｜单卡算力比约43%／带宽比50%</text>
+<text x="290" y="134" font-family="Arial" font-size="10" fill="#5d646d">物理上限，软件无法越过</text>
+<rect x="18" y="158" width="644" height="38" fill="#f2eee5"/>
+<rect x="18" y="158" width="216" height="38" fill="#a3312a"/>
+<rect x="234" y="158" width="267" height="38" fill="#d8a9a5"/>
+<text x="28" y="182" font-family="Arial" font-size="10.5" font-weight="700" fill="#fff">第三层｜线上Prefill 33.48%</text>
+<text x="244" y="182" font-family="Arial" font-size="10.5" font-weight="700" fill="#151a1f">Decode 41.53%／单流57.72%</text>
+<rect x="18" y="206" width="644" height="38" fill="#f2eee5"/>
+<rect x="18" y="206" width="238" height="38" fill="#6d7f8f"/>
+<text x="28" y="230" font-family="Arial" font-size="10.5" font-weight="700" fill="#fff">第四层｜闲时单卡小时收入37.06%</text>
+<text x="270" y="230" font-family="Arial" font-size="10" fill="#5d646d">117.9元对318.1元，含调度与服务质量折损</text>
+<text x="18" y="266" font-family="Arial" font-size="9.5" fill="#8c9199">来源：FlashMLA 2026-11-26；DeepSeek DeepInfer线上数据2026-12-01；单卡规格取自公开评测。</text>
+</svg>
+<figcaption>图6｜算子级98%与系统级33%至42%并不冲突，二者分母不同。从硬件峰值到在线收入，隔着单卡算力比、带宽比与集群调度三层折损。</figcaption>
+</figure>
+<p>实盘复算对这组落差做了一次分解。以950DT密集FP8算力约为对标平台20.7%、显存带宽为50%计，乘上算子利用率98.5%与98.1%。Prefill的理论上限约20.39%，实际33.48%，残差＋13.09个百分点。Decode的理论上限约49.05%，实际41.53%，残差−7.52个百分点。两个残差方向相反，都在十几个百分点量级。它说明单卡算力比不是唯一决定项：缓存命中率97.2%、PD分离、异步组批与算子融合能把Prefill拉到理论值之上，而互联与排队损耗又把Decode压到带宽比之下。</p>
+<p>另一组反向基准方向相反。2026年12月23日，智子芯元公开基于KernelCAT的特化推理方案，在同一块950DT上跑同一个V4.1-Flash模型：以90%请求达标率为门槛，在线有效吞吐达12.22条／秒，为DeepInfer开源基线3.64条／秒的3.36倍。单卡峰值输出188.30对149.21token／秒，提升26.2%。在线承载力13.1对5.1QPS，提升2.57倍。高负载P90排队时间降84%。预填充与解码状态交接由约7毫秒压到0.75毫秒，降89.29%。</p>
+<p>差异来自工程取舍。DeepInfer要兼顾Flash与Pro多系列统一接入，特化方案放弃Pro兼容，专攻Flash「前20层生成全局缓存、后20层复用」的分段结构，把189GB记忆表移到主机内存供八卡共享，并把PD物理隔离到两组卡上。这组数字不否定DeepInfer，恰恰说明「通用可用」与「榨干硬件」之间还留着2至3倍的工程空间。软件栈的距离不是一道闸门，而是一段可以持续压缩的斜坡。</p>
+<h3>7.1第三方横评：同一块芯片，三套尺子量出三个高度</h3>
+<p>CANN自己的数据与DeepSeek的线上数据都是「当事人口径」。要判断这些数字稳不稳，需要第三方的尺子。十二月有两组独立测量可以拿来对撞。</p>
+<p>第一组是券商对DeepSeek离线测试曲线的拆解。在官方低并发离线测试中，昇腾与对照平台单路输出速度分别约332与352token／秒，昇腾达到对照平台的94.32%。这与线上口径的57.72%差得很远，原因不在芯片，在并发与缓存：线上是97.2%缓存命中、批量调度下的混合负载，离线低并发则是单路极限。并发一加，差距立刻拉开：双方同样64卡、每个数据并行副本8路请求时，昇腾与对照平台分别约332与282token／秒——昇腾反超；并发加到64路，昇腾降至约131，对照平台维持约282，比值落到46.45%。按固定单路速度约240token／秒插值估算，两者单卡Decode吞吐分别约6300与20600token／秒，比值30.58%。长上下文一档同理：约131K上下文下，昇腾每卡每秒处理约2.6万至2.9万个未缓存输入token，对照平台约7.8万至8.6万，比值30.23%至37.18%，中值33.54%。</p>
+<p>这组数字的方法学含义比数字本身更重要。它说明「昇腾是竞品的百分之几」这句话只有在写清三件事之后才有意义：并发多少、缓存命中多少、谁的单卡配置。低并发下94%，高并发下46%，线上混合流量下33%到42%，四个数字都是真的。任何引用其中某一个而不写条件的行为，都是把尺子当成了物体。</p>
+<p>第二组是第三方对「每卡小时收入」的横评。按相同闲时token价格，第三方基准对四个海外平台的卡时收入估算分别为：GB300 NVL72约41.30美元、GB200 NVL72约21.64美元、B300约15.28美元、B200约10.56美元。DeepSeek披露的昇腾950DT为17.60美元，落在B300与GB200 NVL72之间：相当于GB300 NVL72的42.62%、GB200 NVL72的81.33%，高于B300的15.28美元与B200的10.56美元。而DeepSeek给「对照平台」的47.50美元，相当于GB300 NVL72的115.01%、GB200 NVL72的219.50%，只与最顶一档的GB300 NVL72同量级。</p>
+<figure>
+<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="290" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f" fill-opacity="1">图7｜每卡小时收入的镜像参照（美元／卡·小时）</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">同一闲时token价格下的第三方估算；蓝条为昇腾950DT与DeepSeek对照平台，红条为InferenceX对海外四平台的估算</text>
+<line x1="150" y1="62" x2="150" y2="244" stroke="#151a1f" stroke-width="1"/>
+<rect x="150" y="70" width="41" height="20" fill="#6d7f8f"/>
+<text x="198" y="85" font-family="Arial" font-size="10.5" fill="#151a1f">B200　10.56</text>
+<rect x="150" y="96" width="60" height="20" fill="#6d7f8f"/>
+<text x="218" y="111" font-family="Arial" font-size="10.5" fill="#151a1f">B300　15.28</text>
+<rect x="150" y="122" width="69" height="20" fill="#23415f"/>
+<text x="227" y="137" font-family="Arial" font-size="10.5" font-weight="700" fill="#23415f">昇腾950DT　17.60（DeepSeek披露）</text>
+<rect x="150" y="148" width="85" height="20" fill="#6d7f8f"/>
+<text x="243" y="163" font-family="Arial" font-size="10.5" fill="#151a1f">GB200 NVL72　21.64</text>
+<rect x="150" y="174" width="162" height="20" fill="#6d7f8f"/>
+<text x="320" y="189" font-family="Arial" font-size="10.5" fill="#151a1f">GB300 NVL72　41.30</text>
+<rect x="150" y="200" width="186" height="20" fill="#a3312a"/>
+<text x="344" y="215" font-family="Arial" font-size="10.5" font-weight="700" fill="#a3312a">对照平台　47.50（DeepSeek披露）</text>
+<line x1="240" y1="62" x2="240" y2="226" stroke="#a98545" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="244" y="252" font-family="Arial" font-size="9.5" fill="#a98545">黄线＝17.60美元：对应GB300 NVL72的42.6%</text>
+<text x="18" y="278" font-family="Arial" font-size="9.5" fill="#8c9199">来源：DeepSeek 2026-12-01；华泰证券2026-12-02；SemiAnalysis／InferenceX第三方测算（60%利用率、P90单路138token／秒假设）。</text>
+</svg>
+<figcaption>图7｜收入口径是最容易被单边引用的一个数。放进第三方的四平台坐标后，17.60美元落在B300与GB200 NVL72之间；而对照平台的47.50美元只与最强一档同量级，意味着33%至42%的吞吐差是在对标最顶配平台时得到的。</figcaption>
+</figure>
+<p>这张图纠正了一个流传甚广的错觉。把117.9元对318.1元读成「国产卡只值竞品四成」，暗含的前提是对照平台属于同一价位。但第三方的横评显示，47.50美元的对照平台只与GB300 NVL72同档，而GB300 NVL72的卡时收入是B200的四倍。若换成同一价格带的平台来比，昇腾950DT的17.60美元已经高于B300、逼近GB200 NVL72。真正该记的结论有两条：对最顶配平台，差距是真实的2.5倍左右；对上一代或次旗舰平台，差距缩到两成上下。买方的实际选项从来不是「最顶配」或「没有」，而是「最顶配拿不到许可」与「次旗舰能排队」。</p>
+<table>
+<thead><tr><th>指标</th><th>DeepInfer开源基线</th><th>KernelCAT特化方案</th><th>变化</th></tr></thead>
+<tbody>
+<tr><td>在线有效吞吐（90%达标）</td><td class="n">3.64条／秒</td><td class="n">12.22条／秒</td><td class="n red">3.36倍</td></tr>
+<tr><td>单卡峰值输出吞吐</td><td class="n">149.21token／秒</td><td class="n">188.30token／秒</td><td class="n">＋26.2%</td></tr>
+<tr><td>单机稳定在线承载</td><td class="n">约5.1QPS</td><td class="n">约13.1QPS</td><td class="n">2.57倍</td></tr>
+<tr><td>高负载P90排队时间</td><td class="n">基准</td><td class="n">下降84%</td><td class="n">−84%</td></tr>
+<tr><td>PD状态交接耗时</td><td class="n">约7毫秒</td><td class="n">0.75毫秒</td><td class="n">−89.29%</td></tr>
+</tbody>
+</table>
+<p class="tcap">表7｜同一芯片、同一模型下的框架差异。两组数字口径不同：3.36倍为在线达标请求吞吐，26.2%为峰值输出吞吐，不可混用。</p>
+<p>把表7与第四节折算比并置，会得到一条更冷静的判断：1.8至2.2倍的替代比不是硬件常数，它包含当下框架与调度水平的快照。特化方案在同一硬件上多挤出26%至236%的在线产出，意味着折算比有下移空间；但特化要付出放弃通用性的代价，只有流量结构足够稳定的头部场景才付得起。对多数行业客户，通用框架的33%至42%仍是现实起点。</p>
+<h3>7.2横向对照：多栈并存与统一底座的两条路</h3>
+<p>昇腾之外，国产算力还有几条不同的软件路线。把它们并排看，才能判断「可切换」到底是单家厂商的能力，还是整个供给体系正在形成的性质。</p>
+<p>沐曦走的是兼容优先。其MXMACA软件栈在2025年2月开源，到2026年三季度，公司迁移测试显示4490个主流GPU开源项目中4173个直接可用、260个修改后可用，直接适配成功率92.94%。MXMACA同时支持40余种AI框架、1000多款模型与6000多个开源项目，代码被合入LMCache主线，llm-d官方加速器名单里第一次出现国产GPU。对客户来说，评估换卡的时间成本被压到「改多少行代码」这个可以计数的量上。</p>
+<p>寒武纪靠自研NeuWare软件栈、融合算子库与BangC编程语言，连续两代在DeepSeek发布首日完成适配。华为则在开源社区侧铺得更宽：在PyTorch、vLLM、SGLang、verl、Triton五大核心社区累计贡献代码超800万行，其中1000多名外部开发者贡献超300万行。三条路线的共同点是都把「模型发布当天能跑」当成硬指标，而不是等半年后再补适配。</p>
+<p>另一条路是统一底座。北京智源研究院牵头的众智FlagOS做统一、开源的AI系统软件栈，目标是「一次开发，多芯运行」，已适配18家厂商的32款芯片，寒武纪也已加入。中国移动2022年提出算力原生理念，打造产品化异构超融合基础软件栈「芯合」，统一纳管x86与ARM架构CPU以及十余款国产AI芯片，已接入全国一体化算力网调度试验平台与互联互通节点，落地医疗、政务、交通、金融等场景。</p>
+<p>为什么需要这两条路并存？因为单家厂商的软件栈再厚，也扛不住多芯异构的现实。IDC跟踪的11家中国芯片企业中有9家上半年出货增长，平头哥7%、寒武纪5%、昆仑芯4%、海光3%，加上华为与其他厂商，买方机房里必然是多栈混部。统一底座解决的是跨架构调度与复用，单厂商栈解决的是把单款硬件压到极限。前者省的是适配费，后者省的是算力费，谁也替不了谁。</p>
+<p>这层对照也给「供应确定性」加了注脚。买方之所以敢把一部分负载迁到国产卡上，不只因为有一家昇腾可以选，更因为背后已经有六家以上实现规模出货、三套以上可验证的软件路线、两个跨厂商统一底座在分担迁移风险。单一供应商的交付延误不再等于整条路线的中断。这种供给侧的厚度，比任何单款芯片的峰值参数都更难在一夜之间被复制。</p>
+<table>
+<thead><tr><th>路线</th><th>代表</th><th>2026年可核验进展</th><th>分摊的成本</th></tr></thead>
+<tbody>
+<tr><td>兼容优先</td><td>沐曦MXMACA</td><td>4490个开源项目92.94%直接适配；支持40余种框架、6000多个项目</td><td>单客户评估与改码工期</td></tr>
+<tr><td>自研算子</td><td>寒武纪NeuWare／BangC</td><td>连续两代在DeepSeek发布首日完成适配</td><td>模型首发窗口的等待</td></tr>
+<tr><td>社区原生</td><td>昇腾CANN与开源社区</td><td>五大社区贡献超800万行；PyTorch官网首个官方支持中国硬件</td><td>算子深度与排障存量</td></tr>
+<tr><td>统一底座</td><td>智源FlagOS／移动「芯合」</td><td>FlagOS适配18家32款芯片；「芯合」纳管十余款国产AI芯片</td><td>跨架构调度与复用</td></tr>
+</tbody>
+</table>
+<p class="tcap">附表｜四类软件路线对照。单厂商栈与跨厂商底座互补，共同降低买方的切换摩擦。</p>
+<h2 id="s8"><span class="num">SECTION 08</span>规则边界：法案未签，风险已传导</h2>
+<p>把采购函数改写的那只手，来自规则文本。但文本本身截至发稿还未完成最后一道程序，这个状态必须说准。</p>
+<p>《2026年出口管制现代化法案》（S.6088）于12月20日在参议院以一致同意通过，12月21日众议院以331票赞成、0票反对通过（166名共和党人、165名民主党人赞成，101人未投票），同日送交总统。截至12月24日尚未签署，也未见否决公告。按国会程序，法案送交后总统有10天（不含周日）决定签署与否；若既不签也不退且国会未休会，期限届满即自动成法。国会通过不等于成法，这一点不能含糊。</p>
+<table>
+<thead><tr><th>条款维度</th><th>门槛或规定</th><th>对采购的含义</th></tr></thead>
+<tbody>
+<tr><td>硬禁红线</td><td>TPP≥21000或内存速度≥6500GB/s，须拒发许可</td><td>最高端两款产品触及，不设许可通道</td></tr>
+<tr><td>覆盖区间</td><td>TPP≥4800或内存速度≥1400GB/s，逐案许可</td><td>H200约15832，距硬禁线24.61%，位于覆盖带68.10%分位</td></tr>
+<tr><td>数量上限</td><td>对华及澳门出货不超过同类产品美国本土供应量50%</td><td>把两地产能分配绑进同一张许可表</td></tr>
+<tr><td>程序约束</td><td>许可文件须至少提前15天报送国会；商务部原则上90天内决定</td><td>知会与报备，非逐案否决权；增加交付时点不确定性</td></tr>
+<tr><td>海外主体</td><td>列名企业境外子公司原则上拒发；总部在受关注国家的境外企业推定拒绝</td><td>从物理流向延伸到股权归属</td></tr>
+<tr><td>远程访问</td><td>生效后60天内出最终规则；现行EAR第744.24条门槛为1200万合计TPP</td><td>云端租算路径纳入许可范围</td></tr>
+<tr><td>设备与维保</td><td>浸没式DUV在列，干式DUV排除；存量设备维修、软件更新与远程支持纳入许可</td><td>存量产能的维护成本与停摆风险上升</td></tr>
+<tr><td>盟友匹配</td><td>成法后90天磋商，150天未对齐则可域外适用</td><td>设备端规则向第三国供应链外溢</td></tr>
+<tr><td>罚则与执法</td><td>民事罚金上限由30万美元提至120万美元，或交易额4倍取高；追诉期10年；五年派驻不少于30名出口管制官员</td><td>合规成本从「可能被查」变成「持续可见」</td></tr>
+</tbody>
+</table>
+<p class="tcap">表8｜S.6088已通过文本的核心门槛与距离测算。法案未签署，表中条款为待生效约束，不按现行法引用。</p>
+<p>即便法案停在签署前，风险也已经沿供应链传导。2026年11月生效的临时最终规则新增EAR第744.24条，把合计1200万TPP以上的远程算力访问纳入许可；同月生效的规则还把巴西、印尼、马来西亚、新加坡、泰国列入需要许可的芯片目的地。英伟达通知合作伙伴暂停向部分东南亚国家发运搭载其芯片的AI服务器，理由是客户身份、最终用途与再出口路径无法完全核清。有机构估算，远程访问新规可能约束2027年440亿至620亿美元数据中心收入，中值530亿美元相当于英伟达前三季度年化营收3915.75亿美元的13.54%。这是需求风险估算，不是已确认损失。</p>
+<p>规则写的是芯片流向与算力使用，落到买方却变成一个更朴素的问题：任何依赖外部技术栈的路径，都附带一个不可由自己续期的条款。六年下来，中国形成了一代以「海外产品随时可能不可得」为默认假设来做采购规划的技术管理者。这一代人的存在，比任何一颗芯片的跑分都更能解释份额为什么在性能未追平的情况下持续移动。</p>
+<h3>8.1供给侧的硬约束：内存才是那颗不快的芯片</h3>
+<p>供应确定性同样是双侧概念，不能只算一边。徐直军在12月12日直言供应不足是主要短板，「有供应才有格局」。这句话在今年有了非常具体的形状：内存。</p>
+<p>机构测算，中芯国际约400平方毫米AI裸片良率超40%，但要警惕下一代裸片更大后良率下行；长鑫存储11月量产HBM3E，良率约40%，预计2027年国产HBM3E仅能支撑约80万颗AI加速器。对照供应侧200万颗的规划指引，缺口120万颗，覆盖率仅40%，指引是支撑能力的2.5倍；即便按可证伪指标设定的年化160万颗交付，缺口仍有80万颗，覆盖率50%。HBM占昇腾950整体物料清单近45%，已有客户被要求自备HBM，并有提示内存短缺可能迫使部分产品回用HBM2、HBM2E甚至LPDDR5。后者的潜台词很清楚：LPDDR5能服务已训练好的模型的推理，却撑不起大模型的训练。</p>
+<p>库存层面有一层缓冲，但这个缓冲正在到期。机构估算，2024年12月管制收紧前，中国AI数据中心囤了1000万至1300万组海外HBM堆栈，预计在2026年内用尽。从2027年起，最先进的内存只能来自国产产线、更早的世代或非官方渠道。把这条时间线与上面的覆盖率放在一起，2027年的国产算力供给就有了一个非常硬的顶：不是订单不够，是内存不够。</p>
+<p>把账再算细一层，可以看到约束的性质。按每颗950DT配144GB自研内存、2027年HBM平均价约每GB 17美元计，200万颗对应的内存成本约48.96亿美元，只占机构预测的2027年近2000亿美元HBM市场的2.45%。这说明卡住国产算力的不是全球HBM总产量，而是能分到中国的那一份份额，与中国自己能量产的那一份良率。全球市场上HBM依然紧俏，只要进不来、造不快，价格与产能的全球宽松就与国产供给无关。</p>
+<table>
+<thead><tr><th>供给约束项</th><th class="n">读数</th><th>核验含义</th></tr></thead>
+<tbody>
+<tr><td>2027年供应商规划指引</td><td class="n">200万颗</td><td>路透引三名知情人士，非官方交付预测</td></tr>
+<tr><td>2027年国产HBM3E可支撑</td><td class="n">约80万颗</td><td>机构测算，覆盖率40%，缺口120万颗</td></tr>
+<tr><td>指引／支撑倍数</td><td class="n red">2.50倍</td><td>目标要求2.5倍于国产HBM的承载能力</td></tr>
+<tr><td>可证伪阈值（年化160万颗）</td><td class="n">缺口80万颗</td><td>覆盖率50%，自备HBM要求或延续</td></tr>
+<tr><td>HBM占950物料清单</td><td class="n">近45%</td><td>内存是产能第一约束</td></tr>
+<tr><td>200万颗对应HBM成本</td><td class="n">约48.96亿美元</td><td>占2027年全球HBM市场约2.45%，约束在份额不在总量</td></tr>
+<tr><td>950PR／910C／950DT涨价</td><td class="n">33.33%／22.22%／20%–50%</td><td>三款均值30.19%，与排队并存</td></tr>
+</tbody>
+</table>
+<p class="tcap">表9｜供给侧的硬约束。规划指引、机构测算与报价分属不同口径，不合并为单一交付预测。</p>
+<p>三款主力产品年内涨价幅度也指向同一约束。950PR从约6万元涨至8万元以上，涨幅33.33%；910C从9万元涨至11万元以上，涨幅22.22%；950DT自9月以来涨20%至50%，中值35%。三款算术均值约30.19%。价格上行与排产到2027年并存，这不是买方市场。华为的确定性来自规则边界之外，而买方面对的交付节奏仍受产能与内存约束。把前者说成「随买随有」，是这篇叙事最容易被滑过去的一处。</p>
+<h3>8.2历史对照：确定性溢价不是第一次出现</h3>
+<p>把「不求最快、求不断」放进更长的产业史，会发现它并不新鲜。新鲜的是这次发生在算力这种带强网络效应的投入品上。</p>
+<p>液晶面板与光伏都出现过近似剧本。产能扩张期，买方按交付确定性与账期选供应商，技术代差让位于「谁能在约定季度把货交齐」；等到供给宽松，价格与效率重新夺回话语权。锂电的三元与磷酸铁锂之争也提供过一层对照：安全、成本与供应链韧性一度压过单能量密度，把一条原本不被看好的化学路线推上主位。这些案例的共同机制是，当某一段供给的续期存在外部不确定性，采购函数会临时把确定性权重抬到性能之上。</p>
+<p>但直接套用会犯错，有三处差异必须写明。第一，算力芯片有软件栈与开发者惯性，切换摩擦远大于面板或电芯。面板换供应商基本不改产线工艺，模型换底座却要重写算子、重调并行策略、重跑长稳验证。闭源模型半年以上的迁移工期，决定了确定性溢价必须足够高才能覆盖成本。第二，芯片性能仍在快速迭代，一年一代、算力翻倍，买方推迟切换也有收益；这与成熟制程产品的静态替代不同。第三，算力需求本身在高速扩张，2026年上半年全市场总出货仍增5.43%、智能算力规模同比增177%。需求扩张给所有供给方留了位置，份额转移不需要以总盘萎缩为代价。</p>
+<p>由此可以提炼出确定性溢价成立的三个前提，用来检验这次会不会重演「供给一宽松就回摆」：一是外部许可持续制造不可续期风险，且不是一次性冲击。二是需求侧存在足够宽的非对称场景，让「够用就好」的那一半先独立跑起来，推理恰是这一半。三是本土供给要有可爬坡的产能与内存配套，否则确定性只停留在纸面。2026年的数据里，前两条已经成立，第三条正卡在HBM与先进产能上。三条同时成立的窗口有多长，决定这轮份额位移是阶段性避险，还是长期重排。</p>
+<p>还有一个反向问题值得摆出来：如果许可环境某天恢复稳定，会发生什么？答案不是「一切复原」。已经写进招标文件的CANN软件栈、已经投入的迁移工程师、已经调到NPU上的核心算子与已经建好的集群运维队伍，都是沉没成本，也是存量资产。它们不会随一纸许可消失。但边际上新采购的计算会重新计入迁移成本：开源模型约1个月、闭源模型半年以上的工期，以及1.8至2.2倍的等效算力折算，会重新压低国产卡的性价比。份额未必大幅回吐，扩张斜率却会明显放缓。把这层不可逆与可逆分清楚，比简单断言「回不去了」或「都是暂时」更贴近合同层面的事实。</p><h2 id="s9"><span class="num">SECTION 09</span>实盘核验：Sheppard协议G0至G4重跑</h2>
+<p>以上判断全部来自公开数据。为避免「挑几个数就下结论」，本篇按Sheppard实证协议的十项纪律与五道闸门，在面板计量环境中重跑了一轮实盘复算。所有输入均为外部可溯源读数，不含模拟观测，不静默填补缺失，派生量逐项标注。本版把核验模块由九个扩充至十四个，新增的五项全部针对十二月新刊数据。</p>
+<p>G0数据契约先行。八组输入分别是：第三方机构2026年上半年中国数据中心AI加速器出货与份额、全年出货指引。公司季报与业绩披露中的中国区收入、产品口径收入、库存计提与全球定价表述。运营商超节点集采中标公示与上市公司中标公告。厂商公开讲话、社区开源进度与开发者口径数据。DeepSeek线上生产数据、券商离线曲线拆解、第三方卡时收入基准。机构对替代比、良率、产能与HBM支撑量的测算。美国国会法案文本、表决记录与出口管制临时最终规则。全国智能算力规模、超节点建设周期与市场规模测算。口径冲突处不做强行对齐，按来源分层保留。</p>
+<p>G1代码生成与G2日志解读在同一次批处理中完成，十四个模块逐段输出恒等式、弹性、分解残差与稳健性边界。G3结果审计检查分母一致性、四舍五入残差与跨季度混用。G4外部一致性比对是硬闸门：每条方向性判断必须与同期另一组独立公开读数对撞，找不到参照就写「无法外部验证」，隔离出结论链。</p>
+<table>
+<thead><tr><th>模块</th><th>核验对象</th><th>核心输出</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td>2026H1出货结构与集中度</td><td>总量200.800万颗；HHI＝2402.93；英伟达33.765%、昇腾28.486%，差5.279pp；前两家62.251%</td><td>通过，与一位小数口径的HHI差0.88</td></tr>
+<tr><td>M2</td><td>非GPU需求拐点</td><td>非GPU占比29.651%→50.623%，抬升20.972pp；替代比0.7711；总量＋5.43%</td><td>通过，九组增速边界下交叉均成立</td></tr>
+<tr><td>M3</td><td>颗数折回有效算力</td><td>综合2.0倍下等效份额42.83%，较颗数份额低7.79pp；五档区间36.56%–48.36%</td><td>通过，全区间均低于50.62%</td></tr>
+<tr><td>M4</td><td>运营商集采规模经济</td><td>量＋154.69%、单价−10.20%、对数弹性−0.11503；两批72640卡／382.98亿元；四批82688卡／416.48亿元</td><td>通过，对数回归R²＝1.0000但残差自由度0，只作弧弹性</td></tr>
+<tr><td>M5</td><td>供给缺口与价格</td><td>200万颗指引对80万颗HBM支撑，缺口120万颗、覆盖率40%、倍数2.50；三款涨价均值30.19%</td><td>通过，与供应不足表态、自备HBM要求同向</td></tr>
+<tr><td>M6</td><td>公司中国收入两口径</td><td>Q3中国总部110.50亿美元占9.54%、同比＋271.7%；Hopper 24亿占数据中心2.23%；9M中国占7.995%；计提4亿占0.1362%</td><td>通过，Q2不足1%与Q3 2.23%不矛盾</td></tr>
+<tr><td>M7</td><td>软件栈衰减分解</td><td>Prefill理论20.39%对33.48%（＋13.09pp）；Decode 49.05%对41.53%（−7.52pp）；单流57.72%、收入37.06%</td><td>通过，KernelCAT交接耗时−89.29%、吞吐3.36倍</td></tr>
+<tr><td>M8</td><td>规则门槛距离</td><td>H200距硬禁线24.61%、覆盖带68.10%分位；远程访问风险中值占年化营收13.54%（区间11.2%–15.8%）</td><td>通过，法案未签署已标注</td></tr>
+<tr><td>M9</td><td>G0至G4汇总审计</td><td>六条方向对撞通过；四类流传数字隔离出结论链；模块数14</td><td>通过，零异常中断</td></tr>
+<tr><td>M10</td><td>全年19%指引的隐含节奏</td><td>2025H1反推190.36万颗；下半年需252.26万颗，同比＋32.52%；旺季节奏调整后＋31.29%</td><td>通过，属检验题不属预测</td></tr>
+<tr><td>M11</td><td>内存约束的量级核算</td><td>200万颗×144GB×17美元／GB≈48.96亿美元，占2000亿美元HBM市场2.45%</td><td>通过，约束在可获份额不在全球总量</td></tr>
+<tr><td>M12</td><td>第三方卡时收入横评</td><td>17.60美元＝GB300 NVL72的42.62%、GB200 NVL72的81.33%、B300的115.18%；对照平台47.50美元＝GB300 NVL72的115.01%</td><td>通过，对照平台属最顶档</td></tr>
+<tr><td>M13</td><td>份额降幅与算力当量</td><td>英伟达份额55%→33.76%，降21.24pp、相对降幅38.62%；Epoch AI当量比3.83%、约26.1倍差</td><td>通过，两把尺子方向一致</td></tr>
+<tr><td>M14</td><td>算力规模与超节点外推</td><td>2185EFLOPS（＋177%）→2030年10524.3EFLOPS，4.82倍、CAGR 48.1%；889亿元／341%倒推2025年基数201.6亿元</td><td>通过，外推值仅作数量级</td></tr>
+</tbody>
+</table>
+<p class="tcap">表10｜十四模块实盘核验结果。全部派生量由公开输入直接计算，无插补值、无随机数、无模拟序列。</p>
+<p>把G4单独摊开，更能看出这套纪律的价值。它不证明「我们是对的」，只证明「每个判断在另一组独立数据上没有撞墙」。</p>
+<table>
+<thead><tr><th>#</th><th>方向性判断</th><th>外部参照</th><th>对撞结果</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>两家份额差录得5.28个百分点</td><td>媒体口径「6个百分点」</td><td>一致，残差0.72pp，源于一位小数四舍五入</td></tr>
+<tr><td>2</td><td>非GPU占比50.62%，首次越过GPU</td><td>IDC「非GPU首次超过GPU」；全年＋19%、GPU −9%指引</td><td>一致，需下半年＋32.5%才够，属可验证的紧张</td></tr>
+<tr><td>3</td><td>等效算力份额42.83%低于颗数份额</td><td>券商「核心指标约为海外竞品三分之一至六成」；华泰离线高并发46.45%</td><td>一致，线上33.5%至41.5%落在该区间</td></tr>
+<tr><td>4</td><td>两批集采单价降10.20%</td><td>报道「单卡价降约10%」；电信同档报价约253亿元</td><td>一致，残差0.20pp</td></tr>
+<tr><td>5</td><td>HBM口径下存在120万颗缺口</td><td>厂商「供应不足是主要短板」；自备HBM要求；二级市场溢价超30%</td><td>一致，且涨价与溢价同步验证</td></tr>
+<tr><td>6</td><td>算子98%与线上33%至42%并置成立</td><td>特化框架在同一硬件上提升26.2%至236%；第三方卡时收入落在B300与GB200 NVL72之间</td><td>一致，软件栈仍有可压缩空间，且差距集中在最顶档</td></tr>
+</tbody>
+</table>
+<p class="tcap">表11｜G4外部一致性六条方向对撞。二级市场在政策窗口的区间收益因无授权行情源，标注「无法外部验证」，隔离出结论链。</p>
+<p>隔离清单同样要写明。字节35万颗、阿里20万颗、中国移动470亿元、约60万颗滞留香港、CANN开发者40万、「百万颗」与IDC口径的差额、国产搭配具体百分比，这七项或者使用互相冲突的转述，或者属于过期口径，或者没有官方数字。它们可以进入背景叙述，不能进入任何可复算的比值、弹性或份额结论。把隔离清单放在报告里，比悄悄删掉更有用：后来者知道哪些坑已经踩过。</p>
+<div class="call">方法学保留：替代比1.8至2.2倍、2027年HBM支撑80万颗、Epoch AI的算力当量换算，均为第三方测算，不是厂商交付承诺；它们的误差会传导到M3、M5与M13的绝对水平，但不改变「有效算力份额低于颗数份额」「供给封顶先于需求」「当量表上仍不足4%」三条方向判断。</div>
+<h3>9.1数据边界、失真来源与可复算清单</h3>
+<p>一份用公开数据拼起来的报告，最该交代的不是结论，是哪些数字不能直接相除。以下把派生公式与失真来源逐项列明，方便后来者复算或推翻。</p>
+<p>第一类是四舍五入失真。IDC总量200.8万颗，而GPU 99.1万与非GPU 101.6万相加为200.7万，差0.1万颗。两家份额精确值33.76494%与28.48606%，差5.279个百分点，媒体报道为6个百分点，残差0.721个百分点。本篇正文在有精确分母时统一用200.7万作非GPU占比分母，得50.62%；在对比厂商份额时用200.8万作分母。两个分母差0.05%，不交叉混算。赫芬达尔指数同理：用未舍入份额算为2402.93，用一位小数份额算为2402.05，差0.88，不改变「高度集中」的判定。</p>
+<p>第二类是反推失真。2025年上半年的GPU与非GPU出货量，由2026年数值与同比增速反推得到133.92万颗与56.44万颗。这不是原始公告数，只能用于同期结构比较，不能拿去与任何2025年财报口径直接相减。九组增速边界检验给出的2025H1非GPU占比为28.52%至30.81%，交叉点在全部组合下成立，说明结论对反推误差不敏感。</p>
+<p>第三类是折算失真。1.8至2.2倍的替代比是机构对「等效海外高端卡」的估算，不是标准计量单位。训练2.6倍与推理1.6倍的跨度达到62.5%，反映负载结构差异而不是测量噪声。按综合2.0倍算出的42.83%有效算力份额，误差区间大致为40.52%至45.43%，但全区间都低于50.62%的颗数份额，方向稳固。</p>
+<p>第四类是口径混用失真。最常见的是把英伟达按客户总部所在地统计的中国收入，与按产品统计的对华数据中心芯片收入互换。前者2027财年第三季度110.50亿美元含游戏、网通、车用与许可加速产品；后者同季24亿美元。两者相除得21.72%，只是粗算占比，不能解读为「Hopper占中国区收入两成」的精确结论。计提4亿美元的归期在「上半年」与「前三季度」两种转述间并存，本篇按10-Q的前三季度累计口径引用，并注明归期文字差异。</p>
+<p>第五类是不同分母的并列失真。FlashMLA的98.5%与98.1%以本芯片硬件峰值为分母，DeepInfer的33.48%与41.53%以未具名竞品线上吞吐为分母，券商离线拆解的94.32%与46.45%以同卡数同并发为分母，KernelCAT的3.36倍以自家开源基线为分母。五个分母互不相同，只能按层级并置，不能连乘成一个「总效率」。</p>
+<table>
+<thead><tr><th>派生量</th><th>公式</th><th>输入来源</th><th>失真边界</th></tr></thead>
+<tbody>
+<tr><td>HHI＝2402.93</td><td>七家未舍入份额平方和</td><td>IDC 2026H1出货数</td><td>用一位小数份额得2402.05</td></tr>
+<tr><td>非GPU占比50.62%</td><td>101.6／(99.1＋101.6)</td><td>IDC 2026H1分项</td><td>与总量口径差0.1万颗</td></tr>
+<tr><td>替代比0.7711</td><td>−ΔGPU／Δ非GPU</td><td>2025H1反推值</td><td>随增速假设浮动</td></tr>
+<tr><td>有效份额42.83%</td><td>(101.6／2.0)／(101.6／2.0＋67.8)</td><td>IDC出货＋机构替代比</td><td>替代比1.8–2.2给出40.52%–45.43%</td></tr>
+<tr><td>规模弹性−0.11503</td><td>ln(51.0870／56.8872)／ln(52160／20480)</td><td>中国移动两批公示</td><td>仅两点，回归残差自由度0，非连续需求曲线</td></tr>
+<tr><td>计提占比0.1362%</td><td>4.0／2936.81</td><td>10-Q</td><td>归期表述有上半年／前三季之别</td></tr>
+<tr><td>理论上限20.39%／49.05%</td><td>算力比20.7%×98.5%；带宽比50%×98.1%</td><td>公开规格＋FlashMLA</td><td>对标平台推定，非官方确认</td></tr>
+<tr><td>下半年隐含增速32.52%</td><td>(380.73×1.19−200.8／190.36)−1</td><td>IDC H1读数＋全年指引</td><td>依赖2025年下半年与上半年持平假设</td></tr>
+</tbody>
+</table>
+<p class="tcap">附表｜八项派生量的可复算清单。所有公式只用公开输入，未使用插补值或模拟序列。</p>
+<h2 id="s10"><span class="num">SECTION 10</span>可证伪指标与判断边界</h2>
+<p>结论给得再顺，也要留下被证伪的口子。以下六条按季度跟踪，任何一条反向兑现，本篇的判断都要收窄或重写。</p>
+<p>第一，2027年上半年昇腾实际交付是否达到年化160万颗以上。若低于此，规划指引与交付能力之间的缺口须计入判断，供应确定性溢价也要相应打折。第二，国产HBM3E良率是否从约40%抬升，以及客户自备HBM的要求是否延续到2027年下半年。若自备延续，产能约束的优先级高于需求，国产份额上限由供给而非采购意愿决定。第三，IDC对2026年全年「增长19%」的指引是否兑现，换言之，下半年是否跑出32%上下的同比。若全年落在个位数增长，则「非GPU加速替代」的斜率要下修，而不仅是被推迟一年。</p>
+<p>第四，S.6088是否签署生效，以及远程访问最终规则的合计算力门槛落在何处。若签署且门槛贴近现行规则的1200万TPP，海外算力租赁路径会同步收窄，供应确定性溢价反而扩大。第五，公司是否在下一份年报中恢复中国数据中心收入指引。若恢复且许可产品实际放量，可获得性折价会收窄，迁移成本重新成为阻力。第六，是否有头部模型公司公开披露在国产平台完成全流程预训练的算力占比与效率对齐数据。出现可复现披露之前，训练侧边界维持不动。</p>
+<p>三条边界也要说在前面。份额扩张受产能封顶，200万颗是规划指引而非交付预测。份额可逆的前提是管制持续制造不确定性，一旦许可稳定、进口约束同步放松，开源模型约1个月、闭源模型半年以上的迁移工期会立刻重新成为阻力。训练侧尚未形成独立全链，12月14日的联合训练是混合方案，未披露分工与占比，不能用一次联合署名替代可复现的训练效率证据。</p>
+<h3>10.1三个情景与各自的观察清单</h3>
+<p>把六条可证伪指标合起来，可以搭出三个互斥情景。它们不是预测，是给后续季度读数预留的挂钩位置。</p>
+<p>基准情景是「管制持续、供给缓爬」。许可环境维持逐案审查与高关税，海外产品交付不恢复稳定；国产HBM良率从约40%缓慢抬升，2027年实际交付落在年化130万至160万颗区间，自备HBM的要求延续到下半年。在这一情景下，国产出货份额继续上行，但受产能封顶，等效算力份额与颗数份额之间仍保持5至10个百分点以上的折价。价格维持紧平衡，950系列不出现明显回落。买方把CANN与至少一条兼容栈并列写进招标，整机份额继续分散，底层路线不动。</p>
+<p>第二种情景是「规则进一步收紧、远程访问落地」。S.6088签署生效，远程算力最终规则的合计算力门槛贴近现行1200万TPP，海外云租算与第三国转口同步收窄。英伟达在中国数据中心计算市场的收入指引继续保持零假设，甚至扩大到更多原合规型号。此时供应确定性溢价进一步抬升，买方提前锁2027年甚至2028年排产，预付款规模扩大，二线国产厂商获得溢出订单。代价是总算力供给偏紧，部分行业客户的智能化项目被迫延后，算力价格上行会侵蚀下游模型公司的毛利。</p>
+<p>第三个情景是「许可稳定化、进口约束松动」。如果许可审批恢复可预期、关税与检测条件放宽，且中方同步取消国产搭配要求，供应确定性折价会收窄。按第七节给出的迁移工期，开源模型约1个月、闭源模型半年以上，边际新采购会重新把海外高端卡纳入比较。国产份额不会大幅回吐，因为已投入的软件栈、集群运维与算子改造是存量资产，但扩张斜率明显放缓，价格从卖方市场回到可竞争区间。这一情景对下游模型公司最友好，对2026年高位锁产能的买方则形成账面压力。</p>
+<p>三情景各自对应一组可盯的公开读数，不需要猜测意图，只需要盯住数字。基准情景盯交付年化与HBM良率；收紧情景盯法案签署、远程访问最终规则门槛与英伟达指引；稳定化情景盯许可发放节奏、H200或后继产品实际通关量、中国区数据中心收入指引是否恢复。再补一条贯穿三情景的「总量校准尺」：每季度拿IDC的累计出货，对一下3.2节算出的隐含节奏，对不上就把全年数往下修。把这十项放在一张季度表上，判断就能随时间自我修正，而不是在年末重写一遍叙事。</p>
+<table>
+<thead><tr><th>情景</th><th>核心触发</th><th>份额与价格</th><th>软件栈与买方</th></tr></thead>
+<tbody>
+<tr><td>基准：管制持续、供给缓爬</td><td>年化130万至160万颗；HBM良率缓升；自备延续</td><td>份额上行受产能封顶；紧平衡，价格难回落</td><td>CANN与兼容栈并列，整机分散</td></tr>
+<tr><td>收紧：规则外溢、租算收窄</td><td>法案签署；远程门槛贴近1200万TPP；停供扩围</td><td>确定性溢价再抬升；预付款与排队加长</td><td>二线厂商获溢出订单，行业项目延后</td></tr>
+<tr><td>稳定化：许可可预期、约束松动</td><td>许可节奏稳定；搭配取消；数据中心收入指引恢复</td><td>份额不大幅回吐，扩张斜率放缓，价格回落</td><td>边际采购重算迁移成本，高位锁产能承压</td></tr>
+</tbody>
+</table>
+<p class="tcap">附表｜三情景的触发条件与可观测后果。情景互斥，用于季度校验，不作为单点预测。</p>
+<p>回看本库前序系列，这一篇补的是最容易被跳过的一环。第240篇算的是扩散管制的政治经济学，第241篇拆的是规则如何外溢到盟友设备与云端算力，第242篇看到的是DeepInfer与950DT在软件栈上撕开的裂口。到第247篇，三件事终于在采购表上合流：外部不确定性抬高确定性权重，需求结构把权重落在推理侧，国产供给用开源社区与多栈并存把切换摩擦压到可承受区间。份额位移不是这三件事里任何一件单独造成的，而是它们同时出现的那一个季度的产物。</p>
+<h3>10.2三类读者各自该带走什么</h3>
+<p>同一份账本，坐在不同位置上的人该抄下的行不一样。把读数按用途拆开，比给一个笼统结论更有用。</p>
+<p>做产业研究的人，带走的是口径纪律。看见「国产份额过半」先问分母是颗数还是金额，再问折算比取了几倍。看见「算子利用率98%」先问分母是本芯片峰值还是竞品吞吐。看见「营收翻倍」先看数量增长多少、单价涨了多少。2026年这组数据里，集成电路出口额增102.6%而数量只增3.1%，昇腾与英伟达份额差5.28个百分点而媒体写6个百分点，两批集采量增154.69%而单价降10.20%，线上吞吐33%而离线低并发94%。每一组都是「先看分母」的练习。把这些口径固定下来，下一轮季度数据出来时，判断可以直接接在原表上，不必重新搭框架。</p>
+<p>做算力采购的人，带走的是排序。先做三年续期预判，再切一小股在线推理试跑，用首字时延、单流输出与每卡小时收入验证真实产出，然后才谈框架选型与预付款。把可用性测试放在价格谈判之前，把软件栈锁定与整机份额拆开处理。互联网头部愿意付排队溢价，是因为迁移成本在资本开支里可吸收；行业客户没有这个缓冲，就不该照抄头部的签字顺序。字节56亿美元锁产能是它的账，不是每家公司的账。运营商两批集采把七家整机份额压到平缓梯度，给后来者留了一个可复制的招标模板。还有一条容易被忽略的谈判线索：本版披露的第三方卡时收入显示，国产卡的性价比短板主要是在对标最顶配平台时出现；如果采购的负载是上一代平台能承接的，那么溢价的合理性会明显不同。谈判桌上把对标机型写清楚，比争论「国产卡是几成」有用得多。</p>
+<p>做二级市场观察的人，带走的是约束条件。份额上行的斜率不由需求决定，由HBM与先进产能决定。2027年200万颗是供应商规划指引，80万颗是国产HBM3E可支撑上限，120万颗缺口是供需之间最硬的一行数字。任何关于国产算力收入弹性的测算，都要先过这行约束。另一头，英伟达的中国区总部口径收入与对华数据中心产品收入是两套数，第三季度110.50亿美元与24亿美元不能混用；4亿美元计提占前三季度营收0.1362%，量级远小于2025年H20的45亿美元，说明这一次不是一次性减值冲击，而是需求与许可双重作用下的持续收缩。把这两端同时放进模型，才不会把一边写成无限增长，把另一边写成归零。</p>
+<h2 id="s11"><span class="num">SECTION 11</span>结语：采购函数换了自变量</h2>
+<p>这场替代最容易被讲错的地方，是把它讲成一场迟来的追赶。昇腾没有在单卡性能上赢。910C的推理效率约为两代前产品的六成，950DT的密集算力与显存带宽仍只有对标高端产品的一半上下。把这些事实抹掉，才能写出「反超」两个字。</p>
+<p>真实发生的是另一件事：采购函数里多了一个权重极高的新变量。当许可、检测、关税、停供与规则续期共同把海外产品的可获得性变成不可预测项，买方开始为「明年还在」付钱。这笔钱先付给了迁移工程师，再付给了排队溢价，最后体现在非GPU占比越过50%的那条交叉线上。</p>
+<p>它也不是一张没有期限的支票。国产供给自己卡在HBM与先进产能上，120万颗的缺口摆在2027年的规划表上。折算比1.8至2.2倍意味着颗数过半与有效算力过半之间还隔着7.79个百分点。软件栈把算子利用率压到98.5%，也还没把线上吞吐从33.5%拉到与最顶配平台齐平；放到全球算力当量表上，差距是26倍，而不是5个百分点。供应确定性换来了入场券，没有换来自由。</p>
+<div class="pull">规则能决定谁被挡在门外，不能决定谁把门内的活干好。2026年的订单证明前一半，往后四年的交付与算子表将证明后一半。</div>
+<p>对研究而言，本篇留下的不是一句看多或看空，而是一套可以反复记账的口径：颗数要折成有效算力，98%要问清分母，集采要拆开量价，许可要区分资格与交付，传闻要单列隔离，推理能力要标明并发与缓存条件。把这六件事做扎实，再谈谁赢了，才不至于把一份采购表读成一场胜利宣言。</p>
+<h3 id="src">主要数据来源</h3>
+<ul class="src">
+<li>IDC《2026年上半年中国数据中心AI加速器市场统计》：总出货200.8万颗，其中GPU 99.1万颗（同比−26%）、非GPU 101.6万颗（同比+80%）；英伟达67.8万颗、华为57.2万颗，平头哥14.1万颗、寒武纪10.0万颗、昆仑芯8.0万颗、海光6.0万颗；全年指引总量+19%、GPU −9%。经路透社（2026-10-13）及国内媒体转引。</li>
+<li>华为心声社区（2026-12-12）轮值董事长徐直军在2026全球核心供应伙伴大会讲话：昇腾2026年发货超100万颗、未来五年增长10倍、供应不足是主要短板。路透社（2026-12-18）引三名知情人士：2027年供应商规划指引超200万颗。</li>
+<li>摩根士丹利经路透社转引的测算：中芯国际约400平方毫米AI裸片良率超40%；长鑫存储HBM3E于2026年11月量产、良率约40%，2027年国产HBM3E可支撑约80万颗AI加速器；客户被要求自备HBM、部分产品或回用HBM2/HBM2E/LPDDR5。HBM库存与价格测算来自Epoch AI、AInvest等第三方整理。</li>
+<li>华为昇腾官网（2025-08-05）CANN全面开源开放公告；新华社（2026-12-15）昇腾与90余个主流开源社区合作报道；昇腾开源软件大会（2026-12-12）社区数据与厂商表态。</li>
+<li>英伟达2027财年第二季度业绩披露、2027财年第三季度10-Q（2026-12-09，季度截至2026-10-25）与业绩会记录：季度营收1158.44亿美元、数据中心1076.10亿美元；中国客户总部口径110.50亿美元、对华Hopper数据中心产品24亿美元；前三季度营收2936.81亿美元、中国总部口径234.80亿美元；4亿美元H200库存与采购承诺费用；25%关税未能转嫁；停止向中国市场交付H200且不为后继产品申请许可；Hopper合约价最高为原价两倍、B300合约价涨逾60%。</li>
+<li>中国移动通信集团采购与招标网：2026—2027年新一代AI超节点设备第一批（20480卡、115.99亿至117.02亿元）、第二批（52160卡、约266.47亿元、交货期30天）中标公示；首期6208卡20.6亿元、补充3840卡约12.9亿元。财新网（2026-12-16）、每日经济新闻（2026-12-17）、证券日报（2026-12-23）：中国电信智算超节点（N系列）六家候选、平均报价约253亿元、五家中标份额30/25/20/15/10；大华股份（2026-12-22）公告华启智慧中标12.28%、约36.94亿元含税。国海证券：2026年国产超节点市场规模约889亿元、2025—2028年复合增速341%。</li>
+<li>DeepSeek GitHub DeepInfer仓库、2026-12-01线上生产数据说明、2026-12-14 V4.1-Flash-1214联合训练更新说明；华泰证券（2026-12-02）DeepInfer离线曲线拆解与线上实测表；SemiAnalysis／InferenceX第三方卡时收入测算；智子芯元KernelCAT（2026-12-23）生产级实测公开数据。</li>
+<li>美国国会S.6088《2026年出口管制现代化法案》参议院（2026-12-20一致同意）与众议院（2026-12-21，331票赞成、0票反对，第382号表决记录）通过文本；BIS 2026-11生效的临时最终规则（EAR第744.24条）与许可记录。</li>
+<li>国家先进计算产业创新中心（2026-12-15）新一代全国产超节点发布；全国智能算力规模2185EFLOPS（截至2026年6月，同比+177%）、万卡以上智算设施52个、韶关智算集群（2026-07-09）公开报道；机构对2030年智能算力规模的测算。</li>
+<li>路透社、彭博社、《证券时报》《科技日报》《财经》《每日经济新闻》《财新》相关报道；Epoch AI（2026-09）华为与英伟达算力当量估算。</li>
+</ul>
+<div class="disc">免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。文中订单、份额与产能数据多来自公司披露、第三方机构与媒体转述，部分为知情人士口径，实际交付与收入确认以正式公告为准。</div>
+<div class="foot"><span>张德鸿投研团队 · 系列报告第247篇 · ZDHTY-2026-247 · 第二版定稿</span><span>研究材料，非投资建议</span></div>
+</main>
+</body>
+</html>
