@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第248篇 · 回旋镖的账本：MATCH法案、盟友现金流与北京的材料阀门</title>
+<meta name="author" content="张德鸿投研团队">
+<meta name="description" content="张德鸿投研团队系列报告第248篇（第二版定稿）：以2025—2026年公司财报、公开规则文本、机构条件测算与十六模块实盘复算，重估MATCH法案对盟友售后年金、AI资本开支融资结构与上游材料阀门的定价冲击，并对第二日反弹作出解释。">
+<meta name="keywords" content="MATCH法案,S.6088,ASML,东京威力科创,售后年金,AI资本开支,氧化钇,磷化铟,Sheppard实证协议">
+<style>
+:root{--ink:#151a1f;--muted:#5b626b;--red:#a3312a;--blue:#23415f;--gold:#a98545;--line:#d9d3c7;--paper:#fbfaf6;}
+*{box-sizing:border-box;}
+html{background:#e9e5dc;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Times New Roman","Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-align:justify;text-justify:inter-ideograph;text-align-last:left;line-break:strict;hyphens:none;}
+.cover{min-height:100vh;background:#141b22;color:#f3efe6;padding:58px 56px 40px;position:relative;overflow:hidden;page-break-after:always;}
+.cover:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(163,49,42,.35),rgba(163,49,42,0) 68%);}
+.cover:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;background:#a3312a;}
+.kicker{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11px;letter-spacing:.18em;color:#c8b99d;margin-bottom:44px;position:relative;}
+.cover h1{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:56px;line-height:1.16;margin:0 0 20px;font-weight:900;letter-spacing:-1px;max-width:820px;position:relative;}
+.cover .sub{font-size:18px;line-height:1.66;color:#d9d0c1;max-width:780px;margin:0 0 22px;position:relative;}
+.cover .en{font-family:Georgia,serif;font-style:italic;font-size:14px;color:#a9a296;margin:0 0 22px;position:relative;}
+.tag{display:inline-block;border:1px solid rgba(243,239,230,.32);border-radius:999px;padding:5px 12px;margin:0 7px 8px 0;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#e6ddce;position:relative;}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:34px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#bfb5a3;border-top:1px solid rgba(243,239,230,.18);padding-top:16px;max-width:760px;position:relative;}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:24px 46px 4px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12.5px;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #bdb5a5;padding:5px 0;}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 46px 4px;}
+.kpi>div{background:#f2eee5;border-top:3px solid var(--ink);padding:12px 12px 10px;min-height:108px;}
+.kpi .v{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:27px;line-height:1.05;font-weight:800;color:var(--blue);letter-spacing:-.5px;}
+.kpi .v.red{color:var(--red);}
+.kpi .l{font-size:12.5px;font-weight:700;margin-top:7px;line-height:1.4;}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+main{max-width:900px;margin:0 auto;padding:16px 46px 34px;}
+h2{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:25px;line-height:1.32;margin:44px 0 14px;padding-top:13px;border-top:3px solid var(--ink);font-weight:900;letter-spacing:-.3px;break-after:avoid;page-break-after:avoid;}
+h2 .num{display:block;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10px;letter-spacing:.18em;color:var(--red);margin-bottom:5px;font-weight:700;}
+h3{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.45;margin:24px 0 8px;color:var(--blue);font-weight:800;break-after:avoid;page-break-after:avoid;}
+p{margin:0 0 11px;text-align:justify;text-justify:inter-ideograph;}
+.lead:first-letter{float:left;font-size:52px;line-height:.92;padding:6px 8px 0 0;color:var(--red);font-weight:900;}
+b{font-weight:800;}
+.pull{margin:18px 0;padding:14px 20px;border-left:5px solid var(--red);background:#f3eee4;font-size:17px;line-height:1.64;color:#2b3036;break-inside:avoid;}
+.call{margin:14px 0;padding:11px 15px;border-left:4px solid var(--blue);background:#f1f3f5;font-size:14px;line-height:1.6;break-inside:avoid;}
+figure{margin:16px 0 18px;padding:11px 11px 8px;background:#fff;border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.8px;line-height:1.52;color:#4f5660;margin-top:6px;padding-top:6px;border-top:1px solid #e7e1d6;}
+table{width:100%;border-collapse:collapse;margin:12px 0 5px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11.2px;line-height:1.46;background:#fff;break-inside:avoid;page-break-inside:avoid;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid #d8d1c4;padding:5px 7px;vertical-align:top;text-align:left;}
+th{background:#1f2b36;color:#fff;font-weight:700;}
+td.n,th.n{text-align:right;white-space:nowrap;}
+td.red{color:var(--red);font-weight:700;}
+tr:nth-child(even) td{background:#faf8f2;}
+.tcap{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.2px;line-height:1.5;color:#5d646d;margin:2px 0 13px;}
+.src{padding-left:18px;font-size:13.5px;}
+.src li{margin-bottom:5px;}
+.disc{font-size:11.8px;line-height:1.58;color:#4f5660;background:#f1ede4;border:1px solid #d9d3c7;padding:10px 13px;margin-top:16px;break-inside:avoid;}
+.foot{margin-top:24px;padding-top:11px;border-top:1px solid var(--line);font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.5px;color:#6b7280;display:flex;justify-content:space-between;gap:12px;}
+@media (max-width:760px){
+  body{font-size:15px;}
+  .cover{padding:36px 22px;}
+  .cover h1{font-size:36px;}
+  .cover .sub{font-size:15.5px;}
+  .meta,.toc,.kpi{grid-template-columns:1fr;}
+  .toc,.kpi{padding-left:22px;padding-right:22px;}
+  main{padding:12px 20px 28px;}
+  h2{font-size:22px;}
+}
+@page{size:A4;margin:10mm 11mm 12mm 11mm;}
+@media print{
+  html,body{background:#fff;}
+  body{font-size:9.6pt;line-height:1.42;}
+  .cover{min-height:262mm;height:auto;padding:32mm 13mm 14mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .cover:before{display:none;}
+  .cover h1{font-size:34pt;}
+  .cover .sub{font-size:11.5pt;}
+  .cover .en{font-size:9.5pt;}
+  .kicker{margin-bottom:24mm;}
+  .toc,.kpi{padding-left:0;padding-right:0;}
+  .toc{font-size:8.2pt;gap:3px 16px;}
+  .kpi .v{font-size:19pt;}
+  .kpi>div{min-height:0;padding:2mm 2.6mm;}
+  main{max-width:none;padding:0;}
+  h2{font-size:16pt;margin-top:5mm;padding-top:4mm;break-before:auto;}
+  h3{font-size:11pt;margin-top:4mm;margin-bottom:1.6mm;}
+  p{margin-bottom:2.1mm;}
+  .pull{font-size:10.5pt;padding:2.6mm 3.6mm;margin:3.2mm 0;}
+  .call{font-size:9pt;padding:2.2mm 3mm;margin:2.6mm 0;}
+  figure{margin:2.2mm 0 2.6mm;padding:1.6mm;break-inside:avoid;}
+  figcaption{font-size:7.4pt;line-height:1.4;}
+  table{font-size:7.8pt;margin:2mm 0 1mm;}
+  th,td{padding:.85mm 1.3mm;}
+  .tcap{font-size:7.2pt;margin:1mm 0 2mm;}
+  .src{font-size:8.4pt;}
+  .disc{font-size:7.8pt;padding:1.8mm 2.6mm;}
+  .foot{font-size:7.2pt;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="kicker">张德鸿投研团队 · 系列报告 · ZDHTY-2026-248 · 最终完成稿（第二版）</div>
+<h1>回旋镖的账本</h1>
+<p class="sub">谁在为失去中国现金流买单。一份关于售后年金、AI资本开支久期与材料阀门时间常数的会计学，以及一次把未经核验的异常收益表彻底作废、再用十六个模块重新算过一遍的实盘复核。</p>
+<p class="en">Who Pays for the Missing Cash Flow</p>
+<div>
+<span class="tag">MATCH法案</span><span class="tag">售后年金</span><span class="tag">盟友现金流</span><span class="tag">AI资本开支</span><span class="tag">氧化钇</span><span class="tag">磷化铟</span><span class="tag">Sheppard实证协议</span>
+</div>
+<div class="meta">
+<div>发布日期：2026年12月25日</div><div>系列编号：第248篇 · ZDHTY-2026-248</div>
+<div>数据窗口：2025年1月至2026年12月24日</div><div>版本：第二版（新增表决记录、程序时钟、十二月二十三日反弹）</div>
+<div>署名：张德鸿投研团队</div><div>性质：研究材料，非投资建议</div>
+</div>
+</div>
+<div class="toc">
+<a href="#s1">一、先把账本翻过来：谁在付账单</a>
+<a href="#s2">二、底稿校勘：十五处必须改写的口径</a>
+<a href="#s3">三、法案的解剖学：六合一、四道闸门与真实时钟</a>
+<a href="#s4">四、盟友的账单：年金、窗口与条件测算</a>
+<a href="#s5">五、硅谷的现金流：7325亿美元与自由现金流审判</a>
+<a href="#s6">六、卖铲人的信贷账簿：应收、账期与担保</a>
+<a href="#s7">七、北京的材料阀门：氧化钇、磷化铟与十六天倒计时</a>
+<a href="#s8">八、事件日那一跌，与第二天的反弹</a>
+<a href="#s9">九、实盘核验：Sheppard协议G0至G4重跑（十六模块）</a>
+<a href="#s10">十、三种情景：把否决、推翻与国会换手放回桌面</a>
+<a href="#s11">十一、可证伪指标与判断边界</a>
+<a href="#s12">十二、结语：封锁的会计学与替代的复利</a>
+<a href="#src">主要数据来源与免责声明</a>
+</div>
+<div class="kpi">
+<div><div class="v">28.20<span style="font-size:15px">%</span></div><div class="l">ASML安装基础管理收入占比</div><div class="s">2026Q3为32.89亿欧元，同比增67.6%，是毛利率57.5%的主推手</div></div>
+<div><div class="v red">7325<span style="font-size:15px">亿美元</span></div><div class="l">四家云厂商资本开支中值</div><div class="s">较2025年约4100亿美元增78.66%；当季三家自由现金流为负</div></div>
+<div><div class="v">3900<span style="font-size:15px">亿美元</span></div><div class="l">英伟达供应与产能承诺</div><div class="s">1050亿美元是俄亥俄项目担保上限，不是供应承诺；DSO由51天升至64天</div></div>
+<div><div class="v red">64.7<span style="font-size:15px">%</span></div><div class="l">英伟达收复跌幅的比例</div><div class="s">12月23日；其余十二家仅收复约6%，十三家合计仍少3220亿美元</div></div>
+</div>
+<main>
+<h2 id="s1"><span class="num">SECTION 01</span>先把账本翻过来：谁在付账单</h2>
+<p class="lead">一份以「卡住对手」为目标的法案，最先打穿的往往是起草者自家的损益表。区别只在于，这张账单不是当天寄到，而是分几年、按季度、以折现率的方式慢慢送达。</p>
+<p>2026年12月20日至21日，美国参议院以一致同意、众议院以331票赞成0票反对通过《2026年出口管制现代化法案》（S.6088）。这份长达98页的文本把六项此前各自独立的立法打包成一部：要求先进芯片对华许可前通知国会的《人工智能监督法案》、堵住「买不到卡就租卡」这条路径的《远程访问安全法案》、要求追踪已售芯片最终流向的《芯片安全法案》、真正改变产业会计科目的《硬件技术管制多边协调法案》即MATCH、针对大规模模型蒸馏的《BLADE法案》，再加上一道提高罚则与许可效率的执法条款。12月22日，费城半导体指数收跌4.57%至9662.64点，失守万点；英伟达跌4.60%至134.93美元；阿斯麦跌4.16%，东京威力科创次日再跌。</p>
+<p>市场的直觉读法很顺：中国拿不到设备，所以中国受损。但把当天的涨幅按公司拆开，顺序反过来了。中国营收占比最高、售后年金最重的盟友设备商，跌得比美国同行更整齐；美国AI芯片设计公司同样承压，压它的却不是中国订单归零——英伟达在2027财年第四季度指引里本就假定来自中国的数据中心计算收入为零。真正压它的是内控缺陷、监管调查与融资循环叠在一起之后，信用利差被重新定价。</p>
+<p>第二天的走势把这张账本摊得更平。12月23日，英伟达反弹4.36%至140.81美元，收复了前一日1560亿美元市值损失中的约1010亿，换算下来是64.7%；其余十二家芯片与设备公司只收复了各自跌幅的约6.2%，十三家合计仍比众议院表决前一日少3220亿美元。同一份法案、同一个交易日的故事，一家收复近三分之二，同业只收回零头。如果这只是一次「对华管制冲击」，没有理由出现这样的分叉；只有当市场在分别给两类风险定价时，分叉才会如此整齐——一类是治理与信用，另一类是年金与许可。</p>
+<p>这就是本篇的核心命题：MATCH法案的定价冲击，不在「中国能否获得设备」，而在「谁为失去中国现金流买单」。新机销售是一次性收入，售后服务是年金。一台浸没式DUV的经济寿命超过十年，原厂在交付之后的每一年都从备件、校准、软件升级和工艺支持里收钱。法案第三层把维修、翻新、诊断、固件更新与培训纳入许可要求，等于把盟友设备商最可预测、毛利率最高的那条现金流，从稳定资产改写成政治风险资产。现金流没有立刻消失，折现率先动了。</p>
+<div class="pull">被封锁的一方损失的是可获得性，封锁的一方损失的是现金流；前者可以按天数和良率计量，后者要按折现率和年金久期计量。</div>
+<p>北京的回应没有选对称关税，而是选了三类上游材料：氧化钇卡干法刻蚀腔体涂层与设备交付周期，磷化铟卡800G及以上光模块与AI集群互联，稀土永磁卡电机与动力系统。三者不追求永久断供，追求的是把对方的交付时间成本与合规不确定性抬高，为国产浸没式DUV的产线验证争取窗口。摩根士丹利在12月21日闭门会上给出的时间判断恰好是这层意思：现有DUV库存可支撑2027年，提前备货可覆盖2028年，瓶颈落在2029年；在此之前，稀土牌至少还有两到三年的有效期。</p>
+<p>但第二版必须把这件事写得更准一层。12月23日路透社引述两名知情人士的报道称，北京正在评估的选项不只是「许可慢一点」，而是包括全面禁运在内的更大范围稀土出口限制，并把管制延伸到「含有中国稀土的外国产设备」；同日傍晚，华盛顿宣布把经贸休战再延六个月至2027年7月10日，而被暂停的那条「外国产品含中国稀土0.1%即需许可」的规则，原定2027年1月10日到期——距本篇截稿只有十六天。一边是法案的150天认定时钟，一边是0.1%规则的十六天倒计时，这才是「时间常数」这四个字的真实含义：真正的杠杆不是断供，而是把对方企业的合规日历、备货周期与并购尽调表全部改成按周计。</p>
+<p>把两边放在一起，这场博弈的性质就清楚了。它不是「谁的技术更先进」的辩论，而是现金流久期与替代时间常数之间的会计学战争。一边是十年期售后年金被政治风险缩短久期，一边是两到三年的材料窗口被拿来换产线验证时间。谁先跑完自己的时钟，谁就拿到下一轮定价权。</p>
+<h2 id="s2"><span class="num">SECTION 02</span>底稿校勘：十五处必须改写的口径</h2>
+<p>这份底稿的骨架扎实，判断方向也站得住。问题出在它把不同日期、不同主体、不同统计边界的读数缝得太顺。投研里最危险的错往往不是数字造假，而是把三句真话接成一条假因果。下表逐项摊开，后文所有推演只使用订正后的口径；其中标「二版新增」的三条，是本版重跑时新发现或新发生的。</p>
+<table>
+<thead><tr><th>原稿表述</th><th>核证结论</th><th>性质</th></tr></thead>
+<tbody>
+<tr><td>ASML 12月22日声明称法案「没有必要且不明智」</td><td>主体错。该措辞出自荷兰政府12月21日声明；ASML 12月22日官网原文为「concerned…weaken servicing obligations in China…potentially accelerate the development of alternatives」，并声明国会投票本身不立即影响运营、2027年浸没式DUV产能提升30%</td><td>硬伤</td></tr>
+<tr><td>CEO傅恪礼称法案「可能加速中国发展rival technology」</td><td>出处错。出自CFO戴厚杰（Roger Dassen）10月14日三季度电话会的路透转述；傅恪礼可核表述为5月20日「沙漠菜园」与11月25日「维持技术代差」</td><td>硬伤</td></tr>
+<tr><td>ASML 2025年仍向中国销售约131台浸没式DUV</td><td>131台为2025年全球ArFi出货；对华约89台NXT:1980i（CTS估算，占全球约68%），中国存量浸没式DUV约343台（CTS）</td><td>硬伤</td></tr>
+<tr><td>ASML中国营收占比2024年41%→2025年约27%→2026Q3 23%</td><td>口径混用。41%、33%为净系统销售额占比；2025年总净销售额口径约29.1%（约95亿欧元）；23%是2026Q3净系统销售额按发货地占比，不含安装基础管理；全年指引约20%为总净销售额口径</td><td>口径</td></tr>
+<tr><td>安装基础管理收入占28%、以68%速度增长</td><td>属实须补精确值。2026Q3为32.89亿欧元，占总净销售额28.203%，同比增67.6%、环比增19.1%，直接推高当季毛利率至57.5%</td><td>已核实</td></tr>
+<tr><td>东京电子「2025财年中国占34%」</td><td>财年归属错。34.1%为FY2026（截至2026年3月）；FY2025为41%至42%；36.4%为FY2027Q2（2026年7至9月）；Field Solutions占当季净销售20.428%，其中零配件与服务占15.43%，但中国占比未披露</td><td>硬伤</td></tr>
+<tr><td>彭博行业研究预计日本设备商营业利益减20%至25%</td><td>属实但为12月15日条件性年化敏感度（若杉正弘），发布于最终表决之前，以FY2027营业利润指引1.169万亿日元为基数，对应减少2338亿至2922.5亿日元、吃掉指引增量5441亿日元的42.97%至53.71%；不是公司盈利预测</td><td>分层</td></tr>
+<tr><td>英伟达2026年累计跌幅36%（12月22日）</td><td>日期错。-35.82%对应12月15日低点119.22美元；12月22日收盘134.93美元对应年内-27.36%（以2025年末185.75美元计）；12月24日收142.95美元对应-23.04%</td><td>口径</td></tr>
+<tr><td>标普下调英伟达至AA-是法案冲击的直接定价</td><td>因果需拆。标普12月22日降级主因是12月4日披露的财务报告内控重大缺陷、高管监督不足与持续调查，管理与治理修饰因子由中性下调至中度负面；出口管制规避与亚洲敞口披露列为未来下调情形</td><td>硬伤</td></tr>
+<tr><td>四大科技巨头自由现金流「集体转负」；亚马逊TTM-334.56亿美元</td><td>两处错。微软2026Q3自由现金流为正186.33亿美元，四家中仅三家为负；-334.56亿美元是亚马逊公司口径Q3单季，按经营现金流减资本开支库内为-348.37亿美元</td><td>硬伤</td></tr>
+<tr><td>英伟达供应承诺1050亿美元、自由现金流630亿美元</td><td>两处均不符披露。供应与产能承诺为3900亿美元（其中2030亿美元集中FY2028）；1050亿美元是俄亥俄SB Energy／OpenAI项目的担保上限，担保总上限1180亿美元；自由现金流FY2027Q3单季437.8亿美元、前三季约1138亿美元</td><td>硬伤</td></tr>
+<tr><td>贸易休战2027年1月10日到期，制约特朗普签署空间</td><td>状态已更新。12月23日美方宣布将相关安排延长至2027年7月10日；但被休战暂停的「0.1%稀土含量」规则仍在2027年1月10日到期（十六天后），须分两句写</td><td>状态更新</td></tr>
+<tr><td>第五节表5-1／5-2事件研究CAAR与B-M-P显著性</td><td>无逐日行情输入，无估计窗口回归，无授权数据源，整表作废并隔离；仅保留12月22日与23日公开收盘价的方向性对撞，不作异常收益或因果推断</td><td>隔离</td></tr>
+<tr><td>「否决后推翻窗口只剩一至两天」，情景B据此给25%</td><td>第二版新增。程序上，第119届国会2027年1月3日届满，但新一届国会由民主党同时掌控两院，参议院多数党领袖、参议院银行委员会主席与众议院外交委员会主席均已公开表态要「更进一步」；否决案在新国会仍可被三分之二多数推翻。参议院一致同意、众议院331比0的表决基础，恰恰是推翻门槛的两倍有余。「否决」因此更接近「延迟生效」，而非「法案失效」</td><td>二版新增</td></tr>
+<tr><td>「Yole供需缺口70%至77.5%，中值75.89%」</td><td>第二版新增。两端点简单平均为73.75%，75.89%不可复算；以需求260至300万片、有效产能60至75万片的四个角点重建，缺口区间为71.15%至80.00%，四角均值75.77%。正文改用区间与四角均值，机构原区间仍照录</td><td>二版新增</td></tr>
+</tbody>
+</table>
+<p class="tcap">表1｜底稿十五处口径校勘。标「硬伤」者不得沿用原文；标「分层」者须标明出处与条件；标「隔离」者不进入结论链；标「二版新增」者是第二版重跑时补入的三条。</p>
+<p>另有五处材料口径须在正文里随时标注，不放在表里挤占篇幅。氧化钇850美元／公斤是2026年2月26日Argus欧洲现货峰值，12月已升至1100至1350美元／公斤，国内约8.8至9美元／公斤。日本2026年上半年氧化钇进口204吨、同比减74%系对2024年同期，日经原始口径中「6月为零」对应的是镝铁合金，信越化学175亿日元补贴面向镝与铽而非钇。磷化铟6英寸晶圆1400至5000美元为东吴证券2025年初至2026年4月口径。2025年第10号公告管制的是钨、碲、铋、钼、铟（含磷化铟3C004.a），钇归2025年第18号公告。预测市场四项概率原值合计103%，须归一化后才能加权。</p>
+<p>这十五处改的不是结论，是可信度。把一条「ASML自己说没必要」改成「荷兰政府说没必要、ASML说担忧替代方案加速并扩产30%」，叙事一点不弱，反而更接近真实决策现场：政府算的是主权与产业，公司算的是订单与知识产权，两本账本来就不同。同样，把「否决即失效」改成「否决只是延迟」，结论反而更硬——因为法案的条文已经写进了法律史，2027年换一届国会接着写只是时间问题。</p>
+<h2 id="s3"><span class="num">SECTION 03</span>法案的解剖学：六合一、四道闸门与真实时钟</h2>
+<p>把S.6088当成一纸「禁止卖芯片」的禁令，会漏掉它真正有牙齿的部分。法案的杀伤力不在清单的长度，而在它把管辖边界从「美国制造」推到「美国技术含量」，再推到「已经卖出去的机器还能不能继续运转」，最后推到「租来的算力算不算出口」。</p>
+<p><strong>第一道闸门是芯片本身。</strong>参议院文本在《2018年出口管制改革法》第1758条之后插入新的1758A条，要求对「受涵盖集成电路」（3A090、4A090及相关编码）与「受限集成电路」一律实行法定许可，并明确禁止用通用许可打包放行。受限的门槛写进了法条：总算力21000以上，或总DRAM带宽6500GB/s以上——这与本库第247篇测算的「硬禁线21000」是同一个数字，只是那一篇里它还是机构口径，这一版已经是法条。对受限芯片，凡实体位于、总部设在或最终母公司在受关注国家，一律拒发许可；设在第三国但母公司在前者境内的，按推定拒绝审查。对受涵盖芯片，每一份许可在批准前至少提前15天送交国会，并须附一项硬性认证：对华及中国澳门地区的合计出货，不得超过该芯片在美国境内终端出货的50%。</p>
+<p><strong>第二道闸门是远程访问。</strong>商务部长须在成法后60天内出台最终规则，把「通过互联网或云服务访问受控芯片」纳入许可，门槛是按「合计算力」设定的一个阈值——这个阈值是留给BIS的旋钮，也是2027年上半年最大的未知数。法案同时堵住一条歧义：不为数据中心设计、也不以数据中心为营销对象的消费级芯片，以及非GPU的通用微处理器，不在此列。</p>
+<p><strong>第三道闸门是制造设备与它的售后。</strong>这是MATCH条款，也是本篇的主角。商务部会同国务院，在90天内识别「关键卡点设备」与「受涵盖设施」，并连续五年每年复核；识别清单直指浸没式DUV光刻机与先进键合设备。此后走两条轨：一条是单边的——150天内，BIS对美产设备自行实施国别、逐厂与售后服务的管制；另一条是多边的——向「盟友供应国」逐个索取对等，若某国被认定未完成协调，则对该国设备直接行使美国域外管辖，包括美国成分「高于零」的外国产成品。零，不是25%，也不是10%。一个原本只在反倾销里出现的「微不足道含量」概念，被改成了「任何一点」。同时，法案留了一道国家安全豁免，但须向国会报告并受限。</p>
+<p><strong>第四道闸门是执法。</strong>民事罚则的固定部分由30万美元（通胀调整后374474美元）升至120万美元，交易金额罚倍数由2倍升至4倍，取较高者；追诉时效由5年延长至10年；BIS「应」在90天内作出许可决定，若120天仍未决定，须书面告知申请人申请状态、延迟原因与补正材料。按「4倍×10年」对「2倍×5年」计算，单笔交易的理论敞口是原来的四倍。对一家在中国有十年期售后合约的设备商来说，这不是罚款问题，是合规部门的入口条件。</p>
+<p>还有几条容易被略过的：芯片安全条款要求一年内建立「防转运验证机制」，但不强制装开关；蒸馏条款要求在90天内识别「模型窃取者」、210天内决定是否列入实体清单；芬太尼制裁法顺延至2033年。它们与半导体没有直接关系，却共同构成了这部法案的政治价格——它是一次打包交易，每个条款背后都有一票。</p>
+<table>
+<thead><tr><th>条款／节点</th><th>文本内容</th><th>产业含义</th></tr></thead>
+<tbody>
+<tr><td>第二条第1758A（芯片）</td><td>对受限集成电路（TPP≥21000或DRAM带宽≥6500GB/s）一律拒发许可；受涵盖芯片许可批准前15天报国会，并认证对华及澳门出货≤对美终端出货的50%；禁止通用许可</td><td>把行政裁量锁进法条，压缩总统谈判弹性</td></tr>
+<tr><td>第二条远程访问</td><td>成法后60天内出最终规则，以「合计算力」设门槛，经网络或云访问受控芯片须许可；消费级与通用CPU除外</td><td>堵住「买不到卡就租卡」的替代路径</td></tr>
+<tr><td>第三条设备与盟友对齐</td><td>90天内识别卡点设备（含浸没式DUV、先进键合）；150天内单边实施国别、逐厂及售后管制；不协调的盟友设备适用「美国成分高于零」；设备条款五年有效；可发国安豁免</td><td>实际落地窗口指向2027年5月底至8月底；零含量门槛把盟国设备商全部纳入射程</td></tr>
+<tr><td>第三条存量设施豁免</td><td>成法时已存在、且由受关注国家以外总部企业持有并运营的制造设施不受国别管制；SK海力士无锡、大连在列</td><td>精确卡住「本土先进制程扩产」与「存量设备自主维护」，而非一刀切</td></tr>
+<tr><td>第四条芯片安全</td><td>一年内建立防转运验证机制（现场审计、第三方证明、软件位置验证），不强制装开关</td><td>合规成本前移到出货环节</td></tr>
+<tr><td>第五条罚则与时效</td><td>固定罚款30万→120万美元；交易金额罚倍数2→4倍；追诉时效5→10年；BIS应90天内决许可，120天未决须书面说明</td><td>合规成本量级跃迁；许可仍可在「90天内」堆压</td></tr>
+<tr><td>第六条蒸馏与第七条</td><td>90天内识别模型窃取者、210天内决定实体清单；芬太尼制裁法延至2033年</td><td>打包交易的政治价格</td></tr>
+<tr><td>立法状态（截至12月24日）</td><td>参院12月20日一致同意、众院12月21日331比0（166名共和党、165名民主党赞成，101人未投票），送交白宫；特朗普12月22日拒绝表明是否签署</td><td>尚未签署；2027年1月3日新一届国会就职，1月3日前为第119届会期结束</td></tr>
+</tbody>
+</table>
+<p class="tcap">表2｜S.6088六合一条款与执行时钟。条款以参议院公报刊载文本与Steptoe等律所12月23日解读为准；表决记录取自众议院书记官办公室第382号卷宗。</p>
+<p>白宫与国会之间的分歧，本质不是对中国强硬与否，而是谁掌握调节旋钮。特朗普12月22日拒绝表明是否签署；白宫备忘录主张现有法律已足够；他在竞选语境里反复讲的，是法案可能压低股价。众议院外交委员会首席民主党议员米克斯在院会发言里说得更直白：这些法案本来没有必要出台，是「行政部门手握方向盘却睡着了」，国会才必须接手。参议员里克茨已致函贸易代表，提议若中国反制，就给日本、荷兰等盟友关税减免作为补偿。国会把旋钮锁进法律，连总统也很难单方面拧松；而2027年1月之后，握旋钮的那只手还要换人。</p>
+<p>预测市场12月24日给出的路径分布是：否决65%、签署21%、不签署即生效15%、口袋否决2%。四项原值合计103%，来自不同平台合约口径的叠加，不能直接加权；归一化后为否决63.11%、签署20.39%、不签署即生效14.56%、口袋否决1.94%。原稿给「口袋否决」留的分量偏重：参院年末已安排形式会议，把绝对口袋否决的路堵上。但第二版要补一句更要紧的：否决之后还有推翻，而推翻它的将是一届由民主党同时掌控两院的国会——「否决65%」不等于「法案35%概率成法」。</p>
+<h2 id="s4"><span class="num">SECTION 04</span>盟友的账单：年金、窗口与条件测算</h2>
+<p>要理解为什么盟友设备商跌得最重，只需看一张收入结构表。新设备是一次性买卖，安装基础管理是十年期年金；MATCH的第三层，恰好对着年金下手；而「美国成分高于零」这一句，又把原本留给盟友的缓冲带整个抽走。</p>
+<p>ASML 2026年第三季度总净销售额116.62亿欧元，同比增55.2%、环比增25.0%，毛利率57.5%，均超指引上限。其中系统销售83.73亿欧元占71.80%，安装基础管理（含净服务与现场可选件）32.89亿欧元，占总净销售额28.203%，同比增67.6%、环比增19.1%。按32.89亿欧元与67.6%的同比反推，去年同期约19.62亿欧元，一年之间多了13.27亿欧元的年金收入。公司把毛利率超预期直接归因于客户对EUV与DUV生产效率升级的强劲需求；净利润49.60亿欧元中有约5亿欧元来自Mistral AI股权估值重估，剔除后经营超预期的幅度收窄，但年金驱动毛利这一点没有争议。</p>
+<p>中国敞口必须分口径。2026Q3中国大陆占净系统销售额23%，按83.73亿欧元折算约19.26亿欧元，不含软件与安装基础管理；2025年全年净系统销售额占比33%，总净销售额口径约29.1%（约95亿欧元）；2026全年指引约20%则是总净销售额口径，对应440亿至450亿欧元指引中值约89亿欧元的收入基线。把23%与28.203%相乘去估中国售后收入，是底稿最容易犯的错——两者分母不同，一个是当期系统发货，一个是全年总收入。</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="300" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图1｜盟友设备商的中国敞口与售后年金占比（%）</text>
+<rect x="60" y="44" width="580" height="1" fill="#d9d3c7"/>
+<rect x="60" y="84" width="580" height="1" fill="#d9d3c7"/>
+<rect x="60" y="124" width="580" height="1" fill="#d9d3c7"/>
+<rect x="60" y="164" width="580" height="1" fill="#d9d3c7"/>
+<line x1="60" y1="44" x2="60" y2="204" stroke="#151a1f" stroke-width="1.2"/>
+<line x1="60" y1="204" x2="640" y2="204" stroke="#151a1f" stroke-width="1.2"/>
+<text x="52" y="208" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">0</text>
+<text x="52" y="168" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">10</text>
+<text x="52" y="128" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">20</text>
+<text x="52" y="88" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">30</text>
+<text x="52" y="48" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">40</text>
+<rect x="80" y="112" width="70" height="92" fill="#a3312a"/>
+<rect x="175" y="124" width="70" height="80" fill="#a3312a"/>
+<rect x="270" y="91.2" width="70" height="112.8" fill="#23415f"/>
+<rect x="365" y="58.4" width="70" height="145.6" fill="#a3312a"/>
+<rect x="460" y="122.3" width="70" height="81.7" fill="#23415f"/>
+<rect x="555" y="124" width="70" height="80" fill="#a98545"/>
+<text x="115" y="105" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a3312a">23.0</text>
+<text x="210" y="117" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a3312a">20.0</text>
+<text x="305" y="84" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">28.20</text>
+<text x="400" y="51" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a3312a">36.4</text>
+<text x="495" y="115" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#23415f">20.43</text>
+<text x="590" y="117" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a98545">20–25</text>
+<text x="115" y="222" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">ASML 中国</text>
+<text x="115" y="234" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">系统销售 26Q3</text>
+<text x="210" y="222" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">ASML 中国</text>
+<text x="210" y="234" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">总销售 26全年指引</text>
+<text x="305" y="222" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">ASML 安装基础</text>
+<text x="305" y="234" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">管理／总净销售</text>
+<text x="400" y="222" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">东京电子 中国</text>
+<text x="400" y="234" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">FY27Q2 净销售</text>
+<text x="495" y="222" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">东京电子 Field</text>
+<text x="495" y="234" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">Solutions 占比</text>
+<text x="590" y="222" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">BI 情景营业</text>
+<text x="590" y="234" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">利润减幅</text>
+<text x="18" y="258" font-family="Arial" font-size="10" fill="#151a1f">红条＝中国收入敞口；蓝条＝售后服务类收入占比；金条＝机构条件性利润敏感区间。三者分母不同，不可相加，也不可相乘。</text>
+<text x="18" y="276" font-family="Arial" font-size="9.5" fill="#8c9199">来源：ASML 2026Q3业绩公告（2026-10-14）；东京电子FY2027Q2演示材料（2026-10-30）；Bloomberg Intelligence（2026-12-15，条件性年化）。</text>
+<text x="18" y="292" font-family="Arial" font-size="9.5" fill="#8c9199">注：东京电子Field Solutions中国占比未披露，不能以36.4%直接相乘。</text>
+</svg>
+<figcaption>图1｜敞口比较。两条红条是「中国收入」，而且一个是单季系统发货、一个是全年总收入指引；两条蓝条是「售后类收入占总收入」；金条是分析师的利润敏感区间，不是公司指引。</figcaption>
+</figure>
+<p>真正可引用的风险测算全部来自机构情景，不是公司指引。摩根大通判断，若法案全面落地，ASML 2028年营收可能比原先预期低约10%，其中中国现有浸没式DUV设备维保收入可能损失约一半；把这条话翻成算式，就是20%的中国收入基线乘以50%的维保损失，恰好等于总营收的10%——标题数字与算式在数量级上闭合，这是本篇最愿意相信的一条机构口径。伯恩斯坦给出最坏情景约16%总销售额面临风险；美银拆得更细，浸没式DUV约占ASML预估营收10%至15%，中国维修服务约占总营收4%，两者相加16.5%，与伯恩斯坦最坏值几乎重合。高盛估2028年营收损失5%至10%，巴克莱估2027与2028年营收及每股收益各约减10%，汇丰最坏情景下2027年每股收益约减19.6%。</p>
+<p>这些数字里，最容易被念错的是那个「10%」。它是营收的10%，不是利润的10%，更不是市值的10%。但恰恰因为它落在年金上，它对估值的影响远大于对当期营收的影响。把一条年金放进戈登增长模型：折现率8%、永续增长2%，每1欧元年金对应16.67欧元价值；若政治风险溢价抬升3个百分点至11%，同样的1欧元只值11.11欧元，价值缩水三分之一，而现金流一分未少。这正是12月22日设备商股价先跌的原因——市场不是把2028年的收入划掉，而是把折现率调高了3档。</p>
+<figure>
+<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="250" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图2｜年金久期：现金流一分没少，折现率一动，价值少三分之一</text>
+<rect x="70" y="60" width="560" height="1" fill="#d9d3c7"/>
+<rect x="70" y="100" width="560" height="1" fill="#d9d3c7"/>
+<rect x="70" y="140" width="560" height="1" fill="#d9d3c7"/>
+<rect x="70" y="180" width="560" height="1" fill="#d9d3c7"/>
+<line x1="70" y1="40" x2="70" y2="200" stroke="#151a1f" stroke-width="1.2"/>
+<line x1="70" y1="200" x2="640" y2="200" stroke="#151a1f" stroke-width="1.2"/>
+<text x="60" y="204" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">0</text>
+<text x="60" y="144" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">5</text>
+<text x="60" y="84" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">10</text>
+<text x="60" y="44" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">15</text>
+<rect x="110" y="66.7" width="80" height="133.3" fill="#23415f"/>
+<rect x="215" y="85.7" width="80" height="114.3" fill="#23415f"/>
+<rect x="320" y="100" width="80" height="100" fill="#23415f"/>
+<rect x="425" y="111.1" width="80" height="88.9" fill="#a3312a"/>
+<rect x="530" y="127.3" width="80" height="72.7" fill="#a3312a"/>
+<text x="150" y="59" font-family="Arial" font-size="11.5" font-weight="700" text-anchor="middle" fill="#23415f">16.67</text>
+<text x="255" y="78" font-family="Arial" font-size="11.5" font-weight="700" text-anchor="middle" fill="#23415f">14.29</text>
+<text x="360" y="93" font-family="Arial" font-size="11.5" font-weight="700" text-anchor="middle" fill="#23415f">12.50</text>
+<text x="465" y="104" font-family="Arial" font-size="11.5" font-weight="700" text-anchor="middle" fill="#a3312a">11.11</text>
+<text x="570" y="120" font-family="Arial" font-size="11.5" font-weight="700" text-anchor="middle" fill="#a3312a">9.09</text>
+<text x="150" y="218" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">r=8%（基准）</text>
+<text x="255" y="218" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">r=9%</text>
+<text x="360" y="218" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">r=10%</text>
+<text x="465" y="218" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">r=11%（+3pp）</text>
+<text x="570" y="218" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">r=13%（+5pp）</text>
+<text x="18" y="240" font-family="Arial" font-size="9.5" fill="#8c9199">纵轴：每1欧元永续年金对应的价值（欧元），g=2%。8%→11%：16.67→11.11，−33.3%；8%→13%：−45.5%。</text>
+</svg>
+<figcaption>图2｜年金久期的算术。蓝条为基准与温和抬升，红条为政治风险溢价抬升3至5个百分点后的价值。现金流一个季度都没有少，少的只是「这份年金还能收多久」所对应的倍数。</figcaption>
+</figure>
+<p>ASML自己的动作是两手并进。12月22日声明说国会投票本身不会立即改变运营，同时确认2027年浸没式DUV产能提升30%，并在研究2028年进一步提升的方案。这不是矛盾，而是保险：全球AI驱动的先进逻辑与存储扩产足够强劲，非中国区需求可以填一部分缺口，但扩产同时也是为「中国需求被政治重新绘制」之后的市场再配置买一份产能期权。它担忧的不只是收入，还有技术可见性——一旦无法接触在华设备，就无法排除这些设备被研究、被拆解、被第三方接手维护。ASML在2026年指引里给出的「中国占比约20%」，与它同时宣布「2027年产能提升30%」，是同一个决策的两面：承认中国比重的下台阶，同时把非中国区的份额提前占住。</p>
+<p>东京威力科创的账更直白。FY2027第二季度（2026年7至9月）净销售额9350亿日元，其中中国占比36.4%，环比抬升6个百分点，折算约3403亿日元；管理层称当季中国增量贡献了约57.7%的环比营收增长。Field Solutions（备件与服务、二手设备及改造）当季1910亿日元，占净销售20.428%，其中零配件与服务1443亿日元占15.433%，连续六个季度增长。公司没有披露Field Solutions的中国占比，因此不能把36.4%直接乘到1910亿日元上——这是底稿初版里另一处容易顺手犯的错。</p>
+<p>财年归属务必说清：34.1%是FY2026（截至2026年3月）全年占比，FY2025为41%至42%，36.4%是FY2027Q2单季，公司维持截至2027年3月全年「低30%区间」的指引。彭博行业研究12月15日的测算是一个条件性年化敏感度：若日本供应商对华限制变得与美欧同业大体可比，年化营业利润可能下降20%至25%。以FY2027营业利润指引1.169万亿日元为基数，对应减少2338亿至2922.5亿日元，剩余9352亿至8767.5亿日元，仍高于FY2026的6249亿日元（高出49.66%至40.30%），但会吃掉管理层指引中5441亿日元利润增量的42.97%至53.71%；若改用FY2026实际数6249亿日元作基数，减幅为1250亿至1562亿日元，公司仍有盈利。两种基数都指向同一个判断：这不是「复苏被打断」，而是「复苏的增量被提前预支」。</p>
+<h3>4.1 跟与不跟：一道被写成闭环的选择题</h3>
+<p>荷兰与日本面对的算术题，两边都不宽松。跟，就要接受中国营收占比三成上下的现实收缩，并承受存量维保许可化带来的服务收入衰减；不跟，则面临外国直接产品规则的域外管辖，以及美国零部件、软件与技术供给被卡断的风险。第二版还要加一行：由于法案把「不协调」的标准写成了「美国成分高于零」，留给盟友的第三条路——即维持现有安排、用时间换空间——已被文本封死。ASML的光源、东京电子的部分零部件与镀膜环节都深度嵌在全球分工里，所谓「完全不配合」在供应链上并不存在。</p>
+<p>资本市场的定价比外交辞令更早给出答案。华泰证券统计，2026年6月30日至12月11日，九家日本半导体设备商股价平均下跌43.9%，跑输日经225指数26.1个百分点；同一时期这九家公司三季度合计收入1.98万亿日元，同比增长48%。收入在涨，股价在跌，中间隔着的正是对2027至2028年售后许可的预期折价。东京电子12月22日收跌3.22%、23日再跌约2.1%，国际电气跌6.6%，Screen跌近5%，与ASML当日跌4.16%构成同一张风险地图。</p>
+<p>欧盟一侧的反弹也不只是姿态。12月21日荷兰政府称法案「没有必要且不明智」，欧盟委员会主席冯德莱恩表示遗憾，要求在MATCH生效前由欧美主管机关展开协商。欧盟委员会此前声明强调域外出口管制措施不适合亲密伙伴之间，并援引《欧盟两用物项条例》主张成员国自主决策。欧盟手握《反胁迫工具》与《阻断法案》，截至12月24日均未启用，但存在本身就是谈判筹码。当美国企业（应用材料、泛林、科磊）同样承受中国营收损失时，盟友的问题很朴素：为什么我们要为一份由美国国会单方面写就、且把「任何一点美国成分」都算作美国管辖的法案，承担更高的相对损失。</p>
+<p>把美国同行摆进来，损失分配的不对称更清楚。应用材料、泛林、科磊的中国营收占比在20%至30%之间，服务与备件收入占比分别为约18%、约三分之一与较高水平；东京电子36.4%的中国占比明显高于美国同行，ASML则是售后年金占比最高、服务毛利贡献最重的一家。第三层条款对ASML的边际杀伤最大，因为它的商业模式最像「卖设备加卖升级」，而华盛顿现在要给升级包发许可。</p>
+<div class="pull">华盛顿写规则，东京与埃因霍温付现金。盟友体系里最贵的东西，从来不是立场，是账期。</div>
+<h2 id="s5"><span class="num">SECTION 05</span>硅谷的现金流：7325亿美元与自由现金流审判</h2>
+<p>12月22日的抛售，表面由芯片管制触发，底下压着另一本更沉的账：美国AI资本开支已经跑到了经营现金流前面，任何额外的营收或融资扰动，都会被杠杆放大。第二天的反弹之所以只属于英伟达一家，也是因为这本账在十三家公司里的分布极不均匀。</p>
+<p>按各公司三季度给出的2026年资本开支指引中值相加，亚马逊2200亿美元、Alphabet2000亿美元、微软1700亿美元、Meta1425亿美元，合计7325亿美元，落在外部机构7200亿至7450亿美元的区间内，较2025年约4100亿美元增长78.66%；用指引下限7200亿与上限7400亿计算，增幅落在75.61%至80.49%之间。口径须注明：微软为日历年并含融资租赁，与财年纯现金口径不可直接相加；若再计入甲骨文900亿至950亿美元，五家合计超过8600亿美元。微软是四家中唯一在Q3后下调指引的公司，由1750亿降至1700亿美元，理由是第三方算力交付延迟，不是主动收缩。</p>
+<p>钱花出去之后，自由现金流开始露出真实形状。Alphabet 2026Q3经营现金流422.90亿美元、资本开支513.55亿美元，自由现金流-90.65亿美元，连续第二个季度为负。管理层把压力归因于TPU交付前库存占用与52亿美元欧盟罚款。亚马逊Q1、Q2、Q3按同一数据库口径的自由现金流分别为-181.71亿、-88.21亿、-348.37亿美元，按公司披露口径Q3约-334.56亿美元。Meta Q3转为-11.57亿美元。微软当季仍为正186.33亿美元，是四家里唯一守住正数的一家。四家合计，按数据库口径为-264.26亿美元，按亚马逊公司口径为-250.45亿美元；剔除微软，三家的净流出为450.59亿美元。原稿「集体转负」四个字，须收窄成「三家转负、一家仍为正」，但结论的方向并未削弱：一家为正，是因为它把资本开支压在了1.7万亿的年内下限，而不是因为它没有在扩张。</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="300" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图3｜四家云厂商2026年资本开支指引（亿美元）与2026Q3自由现金流（亿美元）</text>
+<rect x="60" y="76" width="600" height="1" fill="#d9d3c7"/>
+<rect x="60" y="46" width="600" height="1" fill="#d9d3c7"/>
+<line x1="60" y1="46" x2="60" y2="230" stroke="#151a1f" stroke-width="1.2"/>
+<line x1="60" y1="230" x2="660" y2="230" stroke="#151a1f" stroke-width="1.2"/>
+<text x="52" y="234" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">0</text>
+<text x="52" y="106" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">1000</text>
+<text x="52" y="76" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">1500</text>
+<text x="52" y="46" font-family="Arial" font-size="10" text-anchor="end" fill="#5d646d">2000</text>
+<rect x="90" y="164" width="60" height="66" fill="#23415f"/>
+<rect x="160" y="170" width="60" height="60" fill="#23415f"/>
+<rect x="230" y="179" width="60" height="51" fill="#23415f"/>
+<rect x="300" y="187.3" width="60" height="42.7" fill="#23415f"/>
+<rect x="90" y="230" width="60" height="0" fill="#a3312a"/>
+<rect x="370" y="230" width="56" height="46" fill="#a3312a"/>
+<rect x="440" y="230" width="56" height="12" fill="#a3312a"/>
+<rect x="510" y="205.1" width="56" height="24.9" fill="#6d9a92"/>
+<rect x="580" y="230" width="56" height="9" fill="#a3312a"/>
+<text x="120" y="157" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#23415f">2200</text>
+<text x="190" y="163" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#23415f">2000</text>
+<text x="260" y="172" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#23415f">1700</text>
+<text x="330" y="180" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#23415f">1425</text>
+<text x="398" y="224" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#a3312a">−348.4</text>
+<text x="468" y="224" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#a3312a">−90.7</text>
+<text x="538" y="198" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f6b62">+186.3</text>
+<text x="608" y="224" font-family="Arial" font-size="10.5" font-weight="700" text-anchor="middle" fill="#a3312a">−11.6</text>
+<text x="120" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">亚马逊</text>
+<text x="190" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">Alphabet</text>
+<text x="260" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">微软</text>
+<text x="330" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">Meta</text>
+<text x="398" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">亚马逊</text>
+<text x="468" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">Alphabet</text>
+<text x="538" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">微软</text>
+<text x="608" y="248" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">Meta</text>
+<text x="18" y="270" font-family="Arial" font-size="10" fill="#151a1f">深蓝＝2026年资本开支指引中值；右侧四柱＝2026Q3自由现金流（红为负，绿为正）。四家合计资本开支7325亿，Q3自由现金流合计−264.26亿。</text>
+<text x="18" y="288" font-family="Arial" font-size="9.5" fill="#8c9199">来源：各公司2026年三季度财报与现金流公告；微软为日历年含融资租赁口径；亚马逊公司口径Q3约−334.56亿。甲骨文另计：FY27Q2自由现金流−244.18亿。</text>
+</svg>
+<figcaption>图3｜资本开支与自由现金流的剪刀差。左侧四柱是「花多少」，右侧四柱是「剩多少」；两家在一张图上，比例尺相同，读者可以自己看出剪刀张开的速度。</figcaption>
+</figure>
+<p>甲骨文的曲线更陡。FY2027Q1（截至2026年8月31日）经营现金流231.03亿美元、资本开支284.99亿美元，自由现金流-53.96亿美元，资本开支为经营现金流的1.23倍；到FY2027Q2（截至11月30日），经营现金流降至64.07亿美元、资本开支升至308.25亿美元，自由现金流扩大至-244.18亿美元，资本开支达到经营现金流的4.81倍。公司维持FY2027资本开支900亿至950亿美元指引，靠供应商融资、客户自带硬件与客户预付款筹资，已披露的RPO达6640亿美元。</p>
+<p>融资结构正在换底座。据标普全球市场情报，微软、Alphabet、亚马逊、Meta、甲骨文本年度合计发债约3260亿美元，约为2025年的三倍——按三倍反推，2025年约1087亿美元。3260亿相当于四家资本开支中值7325亿美元的44.51%，是四家Q3自由现金流净流出绝对值的1.23倍。当原本靠主业稳定产现金的公司开始大额举债支撑资本开支，估值锚会从「成长股」悄悄挪到「重资产、看回报」的坐标上。云收入确实在高速增长：Azure同比约增48%、谷歌云增103%至约307亿美元、AWS增39%至约460亿美元。问题不在需求，在久期错配——AI基础设施的投资回收期以年计，GPU架构迭代以18至24个月计，今天装上去的机器，成本尚未摊完就面临下一代替代。</p>
+<p>这就是MATCH法案真正撞上的那面墙。设备商的中国售后年金被政治风险缩短久期，云厂商的自由现金流已经为负并开始举债，芯片供应商则用延长账期和担保替客户垫资。三条现金流在同一时刻变紧，任何一根稻草都会被杠杆放大。12月22日芯片股的下跌，定价的不是「中国需求消失」，而是这套融资结构对额外冲击的敏感度；而12月23日的分化则说明，当恐慌退去、市场重新分开给三类风险定价时，第一类先被买回来——因为它的风险是治理，可以靠一份补交的季报去讨论；后两类是结构，无法靠一份季报解决。</p><h2 id="s6"><span class="num">SECTION 06</span>卖铲人的信贷账簿：应收、账期与担保</h2>
+<p>英伟达在这一轮周期里的角色，已经不只是卖铲子的人。它开始给挖金矿的人垫货款、延账期、做信用支持，贷方与卖方的边界正在消失。这也解释了为什么12月22日它的跌幅与设备商相当，12月23日却独自反弹——市场给「治理折价」的定价随时可改，给「年金折价」的定价却改不动。</p>
+<p>先把三组被原稿混错的数字归位。截至2026年10月25日的2027财年第三季度，英伟达供应与产能承诺从上一季的2790亿美元升至3900亿美元，主要为多年期存储器采购，其中2030亿美元集中在FY2028。1050亿美元不是供应承诺，而是8月为俄亥俄州SB Energy的PORTS-Pike园区提供的担保上限。该园区约4.25吉瓦、九栋建筑、20年租约租给OpenAI，担保按楼逐栋生效、首栋预计FY2029，随租金支付逐年递减。担保总上限1180亿美元，另含95亿美元电力与35亿美元新云服务商支持，截至披露日实际赔付为零。加上320亿美元或有云协议，广义承诺与担保合计约6680亿美元，为现金及有价证券535亿美元的12.49倍。</p>
+<p>自由现金流同样要按正确口径读：FY2027Q3经营现金流482.54亿美元，资本支出及设备本金偿付后自由现金流约437.8亿美元，占当季营收1158.44亿美元的37.79%；前三季累计约1138亿美元。真正值得盯的不是自由现金流规模，而是利润与现金之间的距离：当季GAAP净利润652.87亿美元，经营现金流482.54亿美元，覆盖率73.91%；前三季经营现金流覆盖净利润约67%，低于上年同期的86%。到2027年，只要这个比率再掉5个百分点，公司就得在「少回购」与「多举债」之间二选一。</p>
+<p>缺口去了哪里，财报写得明明白白。应收账款从1月末的384.66亿美元升至10月末的810.33亿美元，增幅110.66%，相当于当季营收的69.95%；应收账款周转天数由51天升至64天，多了13天，相当于周转效率下降约四分之一。英国《金融时报》12月15日披露，英伟达今年与亚马逊签署的协议给予最长364天付款期、与Meta的协议给予90天，覆盖数百亿美元先进GPU交货。标准条款原本是交付后不久付款。公司CFO已确认对特定投资级大客户的大型多季度协议给予延长付款期。同日Semafor报道，甲骨文季报中一笔157亿美元、五年期、固定利率5.5%、以设备抵押的供应商融资额度，供应方疑为英伟达。甲骨文未公开名称、双方均未确认，须标为媒体口径。</p>
+<p>账期延长本身不是罪。亚马逊、Meta、甲骨文都是投资级借款人，违约概率不高。它改变的是收入质量：当一家公司的营收增长越来越依赖「先确认收入、后收回现金」，应收账款与担保敞口就取代利润表，成了下一份季报最关键的读数。伯恩斯坦分析师斯泰西·拉斯贡的判断很直白：云厂商自由现金流已接近支应资本开支的极限，因此开始转向增资、表外融资与举债，供应商融资只是让投资计划继续推进的润滑剂。</p>
+<p>12月22日标普把英伟达长期发行人信用评级由AA下调至AA-、展望负面，短期评级维持A-1+。降级理由必须说准。12月4日公司向SEC披露财务报告内部控制存在重大缺陷，包括高级管理层未建立适当合规基调、未确保内部报告逐级上报。12月9日补交季报并称未导致财务错报。叠加董事会独立调查、高管监督不足与监管问询，标普把管理与治理修饰因子由中性下调至中度负面。潜在出口管制违规与亚洲敞口披露则是标普列出的未来进一步下调情形，不是本次降级的直接触发因素。降级当日英伟达五年期CDS成本上升147个基点至约126.85，2031年到期、票息4.5%的债券收益率升近8个基点至5.71%。</p>
+<table>
+<thead><tr><th>指标</th><th>原稿口径</th><th>核证口径（FY2027Q3／截至2026-12-24）</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>供应与产能承诺</td><td>1050亿美元</td><td>3900亿美元</td><td>其中2030亿美元集中FY2028，主要为多年期存储器采购；为单季自由现金流的8.91倍</td></tr>
+<tr><td>1050亿美元的真实含义</td><td>误作供应承诺</td><td>俄亥俄SB Energy／OpenAI项目担保上限</td><td>担保总上限1180亿美元，为单季自由现金流2.70倍；按楼生效，截至披露日赔付为零</td></tr>
+<tr><td>单季自由现金流</td><td>630亿美元</td><td>437.8亿美元</td><td>占营收37.79%；前三季累计约1138亿美元</td></tr>
+<tr><td>应收账款／DSO</td><td>未列</td><td>810.33亿美元／64天</td><td>1月末384.66亿美元、DSO51天；增幅110.66%；应收为单季营收69.95%</td></tr>
+<tr><td>经营现金流／净利润</td><td>未列</td><td>73.91%</td><td>前三季约67%，上年同期86%</td></tr>
+<tr><td>广义承诺与担保／现金证券</td><td>未列</td><td>约12.49倍</td><td>承诺5180亿＋担保1180亿＋或有320亿，对现金证券535亿</td></tr>
+<tr><td>信用评级</td><td>归因于法案</td><td>AA→AA-，展望负面</td><td>主因内控重大缺陷与治理调查；出口管制为下行触发情形</td></tr>
+</tbody>
+</table>
+<p class="tcap">表3｜英伟达信贷账簿归位。所有金额单位为美元；数据来自公司FY2027Q3业绩公告、CFO说明与补交的10-Q。</p>
+<div class="pull">当卖方开始替买方安排付款，利润表上的收入就不再是终点，而是信用链条的第一环。</div>
+<h2 id="s7"><span class="num">SECTION 07</span>北京的材料阀门：氧化钇、磷化铟与十六天倒计时</h2>
+<p>反制没有选关税，选了三只阀门。原因不复杂：关税打的是价格，材料阀门打的是交付时间与良率，而后者正好卡在对方扩产节奏最紧的地方。第二版还要补上第四只阀门——「含有中国稀土的境外设备」，以及一个具体到天的截止日。</p>
+<h3>7.1 氧化钇：不显眼，却几乎没有现成替代</h3>
+<p>稀土新闻的头条通常属于钕、镝、铽，氧化钇不在其中。但它在干法刻蚀里的位置比多数明星元素更单点。反应腔体注入氯、氟等卤素气体刻出纳米图形，腔壁会被迅速侵蚀；设备商在内壁喷涂氧化钇陶瓷涂层，防止微粒脱落造成电路缺陷。没有这层涂层，维护间隔急剧缩短，晶圆厂设备可用率下降，先进逻辑与高带宽存储器的良率一起受损。氧化锆与氧化铝涂层在氟等离子体轰击下的降解速度约为氧化钇的四倍，不是随手可换的替代品。</p>
+<p>价格说明了稀缺程度。Argus欧洲基准价在2025年初约为6美元／公斤，2026年2月26日触及850美元／公斤，为2012年有可比记录以来最高，涨幅141.67倍；到2026年12月3日，鹿特丹与伦敦99.999%氧化钇现货已升至1100至1350美元／公斤，相对6美元基准为183.33至225.00倍。同期中国国内报价约8.8至9美元／公斤，中外价差122.22至153.41倍。850美元是2月峰值而非全年均价，引用时必须标日期——这句话在初版里写在表外，第二版把它写进正文，因为它是所有「倍数」的地基。</p>
+<p>供应依赖同样要分版本。美国地质调查局《矿产品概要2026》给出美国钇净进口依赖度100%（2021至2025年连续），2021至2024年直接进口来源为中国70%、德国11%、奥地利8%、韩国4%、其他7%；USGS 2025年版图表另将中国占美国钇消费的估计份额列为93%，依据是德国、奥地利、韩国等加工原料多源自中国精矿。70%与93%不是同一张表的同一指标，不能写成「直接70%加间接93%」。至于「中国控制全球99%钇分离精炼产能」，该数字见于个别英文产业媒体，主流口径为约90%以上，本报告采用后者。</p>
+<p>日本的动作提供了侧证。财务省贸易统计显示，2026年1至6月日本进口氧化钇204吨，较2024年同期减少74%，为2013年以来同期最低；日经原始口径中「来自中国为零」对应的是镝铁合金在1、2、5、6月四个月，不宜直接安到氧化钇头上。信越化学获175亿日元政府补贴、总投资至少350亿日元在福井县新建稀土冶炼厂，项目目标是镝与铽，不是钇，商业化出货要到2028年才爬坡。澳大利亚Lynas等替代矿源同样无法在短期内填补高纯氧化钇缺口。</p>
+<h3>7.2 磷化铟：卡住算力集群的神经</h3>
+<p>如果说氧化钇卡设备，磷化铟卡的是AI数据中心的光互联。GPU之间从400G向800G、1.6T演进，硅电子学在800Gbps以上热阻与信号损耗过大，磷化铟是光模块中激光器、调制器与探测器不可替代的衬底材料。</p>
+<p>6英寸高端磷化铟衬底价格从2025年初约1400美元／片升至2026年4月约5000美元／片，涨幅257.14%（东吴证券口径）；2英寸光通信级由约800美元升至2300至2500美元，涨幅187.50%至212.50%，急单突破3000美元，涨幅275%。按Yole口径，2026年全球需求260万至300万片（2英寸当量），有效产能仅60万至75万片，机构给出的供需缺口区间为70.0%至77.5%。本版做了四项角点重建：需求取下限260、产能取上限75，缺口71.15%；需求取上限300、产能取下限60，缺口80.00%；四角均值75.77%。原稿照抄的「75.89%」既非四角均值、也非两端点均值（73.75%），属不可复算的中间数，第二版改为区间与四角均值并行，机构原区间照录。无论用哪一版，原稿「缺口超过30%」都严重低估了。</p>
+<p>法规链条可以精确回溯。商务部、海关总署2025年第10号公告（2025年2月4日）对钨、碲、铋、钼、铟相关物项实施出口管制。其中铟相关物项下的3C004.a明确列入磷化铟，另含三甲基铟、三乙基铟及生产技术与资料。钇则归2025年第18号公告（2025年4月4日）对钐、钆、铽、镝、镥、钪、钇七类中重稀土实施许可管理。2025年第62号公告进一步禁止重稀土溶剂萃取分离技术转移，2026年第1号公告强化对日两用物项管制。把磷化铟写成「稀土管制」是错的，它是铟相关物项。</p>
+<p>传导节点已经出现在企业口径里。英国外延晶圆制造商IQE首席执行官梅耶尔在2026年9月7日接受彭博采访，同日半年报称中国出口许可带来的供应不确定性使获取磷化铟衬底成为行业关键风险，并称出现部分供应瓶颈。AXT高管7月30日在电话会上称，磷化铟晶圆出货持续受中国出口许可限制，无法预测特定订单的获批时点。链条由此闭合：许可延迟→外延片原料短缺→光模块交付延后→AI集群建设进度受阻→GPU无法按时形成有效算力。</p>
+<figure>
+<svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="265" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图4｜材料阀门的价格跃迁与三层传导</text>
+<text x="18" y="45" font-family="Arial" font-size="10" fill="#5d646d">左：相对基准倍数；右：材料→环节→受影响资产</text>
+<text x="18" y="76" font-family="Arial" font-size="11" font-weight="700" fill="#151a1f">氧化钇（欧洲）</text>
+<rect x="148" y="62" width="4" height="20" fill="#a98545"/><text x="158" y="77" font-family="Arial" font-size="10" fill="#5d646d">基准6美元／公斤</text>
+<rect x="148" y="88" width="285" height="20" fill="#a3312a"/><text x="440" y="103" font-family="Arial" font-size="11" font-weight="700" fill="#a3312a">141.67倍（2月峰值850）</text>
+<text x="18" y="130" font-family="Arial" font-size="11" font-weight="700" fill="#151a1f">氧化钇（12月现货）</text>
+<rect x="148" y="116" width="360" height="20" fill="#a3312a"/><text x="515" y="131" font-family="Arial" font-size="10.5" font-weight="700" fill="#a3312a">183—225倍</text>
+<text x="18" y="162" font-family="Arial" font-size="11" font-weight="700" fill="#151a1f">磷化铟6英寸</text>
+<rect x="148" y="148" width="160" height="20" fill="#23415f"/><text x="315" y="163" font-family="Arial" font-size="11" font-weight="700" fill="#23415f">+257.14%（1400→5000美元）</text>
+<line x1="18" y1="184" x2="662" y2="184" stroke="#d9d3c7" stroke-width="1"/>
+<text x="18" y="205" font-family="Arial" font-size="10.5" fill="#151a1f">设备层：氧化钇陶瓷涂层 → 干法刻蚀腔体维护周期 → ASML／东京电子／泛林客户产线可用率</text>
+<text x="18" y="225" font-family="Arial" font-size="10.5" fill="#151a1f">互联层：磷化铟衬底 → IQE外延片 → Coherent／Lumentum光模块 → 800G／1.6T AI集群</text>
+<text x="18" y="245" font-family="Arial" font-size="10.5" fill="#151a1f">动力层：稀土永磁 → 电机与执行机构 → 电动车、工业自动化与军工供应链</text>
+</svg>
+<figcaption>图4｜三只材料阀门的传导层级。氧化钇与磷化铟的价格均为公开现货或券商口径，非长期合约价。</figcaption>
+</figure>
+<h3>7.3 时间常数：为什么是两到三年，不是永久</h3>
+<p>摩根士丹利12月21日闭门会上，邢自强给出的判断可以拆成两条时间轴。设备侧：若不再卖新的浸没式DUV，中国现有DUV库存可支撑2027年，法案生效前多下订单与提前备货甚至可覆盖2028年所需库存，真正瓶颈落在2029年。反制侧：在2027至2028年窗口内，中国的「稀土牌」至少在未来两到三年仍然有效。</p>
+<p>把两条时间轴一对照，策略含义就出来了：光刻替代时间常数约三年，材料控制有效期约两到三年，两者在2029年前后交叉。中国用材料许可的行政摩擦换取产线验证时间，目标不是永久卡死对手，而是在替代矿源与回收产能投产之前，把对方的时间成本抬高到足以改变谈判均衡。替代矿源建设周期通常三到五年，信越福井厂2028年才爬坡，氧化钇回收在USGS口径下「微不足道」，这就是窗口的现实边界。</p>
+<p>反过来，窗口也有硬约束。如果国产浸没式DUV在2029年前后达不到可接受的良率与批量交付，库存耗尽与稀土牌失效会同时到来，谈判地位将迅速削弱。原稿把这一点写成「不是中国芯片崩溃的预言」是对的，但必须补上后半句：它同样不是国产替代必然成功的预言。窗口只提供时间，不提供良率。</p>
+<h3>7.4 十六天与第四只阀门：比禁令更难对冲的是什么</h3>
+<p>12月23日路透社的报道，把北京的反制选项从「行政摩擦」推到了「明文禁止」的门口：两名知情人士称，北京正在评估包括全面禁运在内的更大范围稀土出口限制，并考虑把管制延伸至「含有中国稀土的外国产设备」。同一天傍晚，贝森特与格里尔在收盘前十分钟宣布将经贸休战延长至2027年7月10日；而从2025年10月起实施、后被休战暂停的那条「境外产品含中国稀土价值0.1%以上即需许可」的规则，仍将在2027年1月10日到期。距本篇截稿，还有十六天。</p>
+<figure>
+<svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="280" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图5｜稀土：进口量的塌陷与规则的倒计时</text>
+<text x="18" y="46" font-family="Arial" font-size="10.5" fill="#151a1f">左：美国自中国进口稀土化合物与金属，月均（吨）</text>
+<rect x="70" y="70" width="260" height="80" fill="#f2eee5"/>
+<line x1="70" y1="70" x2="330" y2="70" stroke="#d9d3c7"/>
+<line x1="70" y1="150" x2="330" y2="150" stroke="#151a1f"/>
+<rect x="110" y="70.5" width="70" height="79.5" fill="#8c9aa6"/>
+<rect x="220" y="130.1" width="70" height="19.9" fill="#a3312a"/>
+<text x="145" y="63" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#5d646d">77.2</text>
+<text x="255" y="123" font-family="Arial" font-size="11" font-weight="700" text-anchor="middle" fill="#a3312a">19.3</text>
+<text x="145" y="166" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">限制前</text>
+<text x="255" y="166" font-family="Arial" font-size="10" text-anchor="middle" fill="#151a1f">休战期月均</text>
+<text x="145" y="182" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#8c9199">（反推）</text>
+<text x="255" y="182" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#8c9199">−75%</text>
+<text x="380" y="46" font-family="Arial" font-size="10.5" fill="#151a1f">右：三把规则时钟（以2026-12-25为今天）</text>
+<line x1="390" y1="120" x2="660" y2="120" stroke="#151a1f" stroke-width="1.2"/>
+<circle cx="410" cy="120" r="5" fill="#a3312a"/>
+<circle cx="500" cy="120" r="5" fill="#a98545"/>
+<circle cx="590" cy="120" r="5" fill="#23415f"/>
+<text x="410" y="108" font-family="Arial" font-size="10" text-anchor="middle" fill="#a3312a">1/10</text>
+<text x="410" y="140" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">0.1%规则</text>
+<text x="410" y="152" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">到期（16天）</text>
+<text x="500" y="108" font-family="Arial" font-size="10" text-anchor="middle" fill="#a98545">5/31</text>
+<text x="500" y="140" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">150天对齐</text>
+<text x="500" y="152" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">＋90天至8/29</text>
+<text x="590" y="108" font-family="Arial" font-size="10" text-anchor="middle" fill="#23415f">7/10</text>
+<text x="590" y="140" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">休战到期</text>
+<text x="590" y="152" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">再谈或再加</text>
+<text x="18" y="216" font-family="Arial" font-size="10" fill="#151a1f">0.1%规则若恢复：以境外产品价值中含中国稀土0.1%为门槛，按25%旧标准的覆盖范围作比，受管辖工具数量约放大10倍；</text>
+<text x="18" y="234" font-family="Arial" font-size="10" fill="#151a1f">若按「高于零」口径，理论覆盖再放大至全部含稀土的境外设备。豁免、许可节奏与执法资源决定实际收敛。</text>
+<text x="18" y="256" font-family="Arial" font-size="9" fill="#8c9199">来源：路透社2026-12-23（两名知情人士）；战略与国际研究中心（CSIS）测算；国务院关税税则委员会与商务部公告。</text>
+<text x="18" y="270" font-family="Arial" font-size="9" fill="#8c9199">注：进口量为化合物与金属合计，限制前为反推值；规则时点据公开报道整理。</text>
+</svg>
+<figcaption>图5｜左：稀土进口量在休战期仍未回升，月均19.3吨，较限制前约77.2吨低四分之三；右：三条时钟并排，最近的一根只剩十六天。三个日期中任何一个被提前或推迟，成本都会落在2027年上半年的设备交付表与合规预算上。</figcaption>
+</figure>
+<p>多数人会把这理解为「禁运的前奏」，但从会计的角度看，真正难对冲的是另外四件事。其一，规则有明确到期日，企业必须在十六天内重做一次采购合同与保险合同的风险假设；其二，一旦管制延伸到境外产设备，欧洲与日本设备商在第三国销售的机器也可能需要中国许可——这才是真正意义上的「对等回旋镖」；其三，0.1%的门槛若恢复，覆盖范围按数量级放大约十倍（相对25%的旧标准），而「高于零」的版本等于全部覆盖；其四，休战延长到7月10日，只是把同一场谈判推到了2027年下半年，恰好与法案的150天对齐窗口重叠。</p>
+<p>这种摩擦直接落到会计科目上。设备商要备更多安全库存，晶圆厂要拉长维修前的备件采购周期，光模块厂要提前锁衬底，云厂商要推迟集群上架时间。每一项都占用现金，却没有一项会被记成「关税」或「禁运损失」。它们分散在存货周转天数、在途物料、交付延期罚则与产能利用率里，直到某一个季度集中显形。氧化钇的中外价差122至153倍，也正是这种摩擦被市场充分定价后的结果：货并非完全买不到，而是买到的时间、产地与合规成本都变了。</p>
+<div class="pull">行政摩擦买到的不是断供权，是谈判桌上的时钟。时钟可以被读取、被定价，也可以在某个清晨被重新拨一次。</div>
+<h2 id="s8"><span class="num">SECTION 08</span>事件日那一跌，与第二天的反弹</h2>
+<p>12月22日美股半导体板块全线重挫，但把所有下跌装进「MATCH法案冲击」一个筐里，会产生两类错误：把公司特有事件误认成政策冲击，以及把没有算出来的异常收益写成精确数字。第二天的反弹提供了第三类信息：市场愿意买回哪一种风险，不愿意买回哪一种。</p>
+<p>先看可核验的公开收盘方向。费城半导体指数收跌4.57%报9662.64点，失守万点；英伟达跌4.60%至134.93美元，单日市值蒸发约1560亿美元；阿斯麦跌4.16%；AMD跌5.80%，泛林与应用材料均跌超5%，高意跌12.67%；东京威力科创12月22日收跌3.22%至8270日元，23日再跌约2.1%。八只标的中，以跌逾5%按5.0%计入下界，当日均值-5.63%，剔除指数为-5.78%。同日纳指跌1.08%、标普500跌0.42%、道指跌0.04%，科技七巨头涨跌互现，Meta涨1.32%、亚马逊涨1.19%。板块跌幅显著大于大盘，方向集中在半导体设备与AI算力链。</p>
+<figure>
+<svg viewBox="0 0 680 292" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="292" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图6｜两日对照：12月22日普跌，23日只有英伟达被买回（%）</text>
+<text x="18" y="44" font-family="Arial" font-size="10" fill="#5d646d">左：12月22日公开收盘涨跌幅（%）；右：12月23日反弹幅度与收复比例（%）</text>
+<!-- left panel -->
+<rect x="18" y="64" width="360" height="150" fill="#faf8f4"/>
+<line x1="40" y1="80" x2="370" y2="80" stroke="#151a1f" stroke-width="1"/>
+<line x1="40" y1="120" x2="370" y2="120" stroke="#d9d3c7" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="40" y1="160" x2="370" y2="160" stroke="#d9d3c7" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="34" y="84" font-family="Arial" font-size="9.5" text-anchor="end" fill="#5d646d">0</text>
+<text x="34" y="124" font-family="Arial" font-size="9.5" text-anchor="end" fill="#5d646d">−5</text>
+<text x="34" y="164" font-family="Arial" font-size="9.5" text-anchor="end" fill="#5d646d">−10</text>
+<rect x="46" y="80" width="28" height="36.6" fill="#a3312a"/><text x="60" y="128" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−4.57</text>
+<rect x="86" y="80" width="28" height="36.8" fill="#a3312a"/><text x="100" y="128" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−4.60</text>
+<rect x="126" y="80" width="28" height="33.3" fill="#a3312a"/><text x="140" y="128" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−4.16</text>
+<rect x="166" y="80" width="28" height="25.8" fill="#a3312a"/><text x="180" y="128" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−3.22</text>
+<rect x="206" y="80" width="28" height="46.4" fill="#a3312a"/><text x="220" y="138" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−5.80</text>
+<rect x="246" y="80" width="28" height="40" fill="#a3312a"/><text x="260" y="132" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−5.0</text>
+<rect x="286" y="80" width="28" height="40" fill="#a3312a"/><text x="300" y="132" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−5.0</text>
+<rect x="326" y="80" width="28" height="101.4" fill="#a3312a"/><text x="340" y="193" font-family="Arial" font-size="9" text-anchor="middle" fill="#a3312a">−12.67</text>
+<text x="60" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">SOX</text>
+<text x="100" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">英伟达</text>
+<text x="140" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">ASML</text>
+<text x="180" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">东京电子</text>
+<text x="220" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">AMD</text>
+<text x="260" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">泛林</text>
+<text x="300" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">应材</text>
+<text x="340" y="206" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">高意</text>
+<!-- right panel -->
+<rect x="410" y="64" width="252" height="150" fill="#eef1f5"/>
+<line x1="430" y1="150" x2="652" y2="150" stroke="#151a1f" stroke-width="1"/>
+<line x1="430" y1="126" x2="652" y2="126" stroke="#d9d3c7" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="430" y1="102" x2="652" y2="102" stroke="#d9d3c7" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="424" y="153" font-family="Arial" font-size="9.5" text-anchor="end" fill="#5d646d">0</text>
+<text x="424" y="129" font-family="Arial" font-size="9.5" text-anchor="end" fill="#5d646d">+2</text>
+<text x="424" y="105" font-family="Arial" font-size="9.5" text-anchor="end" fill="#5d646d">+4</text>
+<rect x="444" y="129.6" width="44" height="20.4" fill="#23415f"/><text x="466" y="123" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#23415f">+1.70</text>
+<rect x="504" y="97.7" width="44" height="52.3" fill="#23415f"/><text x="526" y="91" font-family="Arial" font-size="9.5" font-weight="700" text-anchor="middle" fill="#23415f">+4.36</text>
+<text x="564" y="178" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#5d646d">收复比例</text>
+<text x="564" y="192" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#23415f">英伟达64.7%</text>
+<text x="564" y="206" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#a3312a">其余12家约6.2%</text>
+<text x="466" y="222" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">SOX</text>
+<text x="526" y="222" font-family="Arial" font-size="9" text-anchor="middle" fill="#151a1f">英伟达</text>
+<text x="18" y="234" font-family="Arial" font-size="9.5" fill="#8c9199">红柱＝12月22日涨跌幅；蓝柱＝12月23日涨跌幅。右栏文字为次日「收复各自跌幅的比例」：英伟达1010亿／1560亿＝64.7%，其余12家约6.2%。</text>
+<text x="18" y="252" font-family="Arial" font-size="9.5" fill="#8c9199">泛林与应用材料当日官方口径为「跌逾5%」，图示取下界5.0%；13家公司次日合计仍少3220亿美元。</text>
+<text x="18" y="276" font-family="Arial" font-size="9.5" fill="#8c9199">来源：公开收盘与公司公告（2026-12-22、12-23）；收复比例据FourWeekMBA与公开数据估算。仅作方向检验，不作异常收益与因果归因。</text>
+</svg>
+<figcaption>图6｜两日对照。前八根是12月22日公开收盘涨跌幅，右栏是12月23日反弹；英伟达收复自身跌幅的64.7%，其余12家合计仅约6.2%，13家仍少3220亿美元。此图用于说明「可逆的治理折价先被买回、不可逆的年金折价留在原地」，不估计异常收益，不作因果归因。</figcaption>
+</figure>
+<p>方向对撞的结果，与「售后现金流被重新定价」的假设相容：中国营收占比最高的东京电子与售后年金最重的阿斯麦同步下挫，光通信高意跌幅最大，与磷化铟互联瓶颈的叙事同向。而23日的修复把假设往前推了一步：英伟达单日反弹4.36%至140.81美元，市值收复约1010亿美元，占其前一日损失的64.74%；其余十二家只收复约6.2%，十三家合计仍比表决前一日少3220亿美元，英伟达一家占了十三家当日损失池的35.21%。若下跌只是「对华收入风险」，那么中国占比更高的设备商理应反弹更多；事实相反——反弹最多的是中国占比已被打到个位数的那一家。</p>
+<p>这一分化说明三件事同时成立。第一，22日的下跌中，英伟达那一份里有相当比例是「治理与信用」的折价，而这类折价可以用一份补交季报、一次评级行动被重新讨论，属可逆；设备商那一份是「许可年金」的折价，属不可逆，因为条文写在法案里。第二，光通信与设备商没有被买回，说明市场认可「交付时间与良率」这条传导，而不是把它当作情绪。第三，13家仍少3220亿美元这个数字比「谁反弹了」更重要——它意味着这场冲击的净损失并没有随指数回升而消失，只是从「普跌」变成了「结构性折价」。</p>
+<p>但相容不等于证实。这一天至少有三股力量同时作用：法案两院通过、标普下调英伟达评级、以及12月中旬以来AI股票估值与融资结构的持续重估。没有逐日行情序列与估计窗口回归，就无法把4.57%拆成三份归因。</p>
+<p>因此本报告作一条硬隔离声明。原底稿给出的分组CAAR（盟友设备商[-1,+1]为-8.14%、[-5,+5]为-13.26%，B-M-P检验显著）以及中国替代代理为正但不显著等结论，全部无逐日行情输入、无估计窗口系数、无授权数据源支撑。它们整表作废，不作为证据引用，也不进入任何投资判断链。原底稿所附代码片段中，predict在估计窗口外直接取残差、car_按全局累积而非按公司分组累积，本身就是不可运行的伪代码。把这样的输出标上「***」，比没有表更危险。</p>
+<p>那么，市场到底在定价什么？把三家公司放在一起看，答案比「中国受损」更精确。设备商定价的是中国售后年金的折现率上升；云厂商定价的是举债扩产与负自由现金流的久期错配；芯片设计公司定价的是内控治理折价与供应商信贷循环。三者共同指向同一件事：全球半导体产业链的现金流久期，被政治风险与融资成本同时缩短。MATCH是压在已经发紧的信用结构上的一根稻草，不是现金流断裂的直接原因。</p>
+<div class="pull">12月22日的计票板上，投的不是「谁更先进」，而是「哪一条现金流先变短」；23日再投一次，答案是谁的现金流可以被一份季报解释。</div><h2 id="s9"><span class="num">SECTION 09</span>实盘核验：Sheppard协议G0至G4重跑（十六模块）</h2>
+<p>按实证纪律，本节把底稿与第二版新增的全部可核验数字重新锁进数据契约，逐模块在面板计量环境中复算，并与同期公开来源做方向对撞。全部输入为2025至2026年公开披露数据，无模拟观测、无插补缺失值；派生指标均标明计算式。版本与文件路径一律脱敏，只报告可复现的口径与结果。</p>
+<h3>9.1 G0数据契约与预设方向</h3>
+<p>数据来源分三层。一手公司披露包括ASML 2026Q3业绩公告、东京电子FY2027Q2资料、亚马逊／Alphabet／Meta／微软／甲骨文／英伟达现金流与业绩公告、英伟达CFO说明及补交的10-Q。一手规则与政府文本包括S.6088参议院公报刊载文本与众议院第382号表决卷宗、众议院书记官办公室投票明细、Steptoe与LexBlog对六合一结构的逐条解读、商务部与海关总署2025年第10号及第18号公告、2025年10月「0.1%」规则与被暂停的记录、商务部2026年12月23日休战延期表述、USGS《矿产品概要2026》、日本财务省贸易统计。机构条件测算与媒体转述包括摩根大通、伯恩斯坦、美银、高盛、巴克莱、汇丰、摩根士丹利、彭博行业研究、Argus、Fastmarkets、东吴证券、Yole、FT、Semafor、路透12月23日稀土报道、CSIS稀土进口测算，全部标注为情景或媒体口径，不作硬结论。</p>
+<p>事前写下的方向预期有五条。一，盟友设备商的售后年金暴露应高于美国同行，因而对第三层条款更敏感。二，云厂商资本开支增速高于经营现金流增速，自由现金流承压。三，英伟达应收账款与周转天数上升，与延长账期的媒体报道同向。四，材料阀门的价差扩大伴随交付周期拉长。五（本版新增），同一冲击对不同公司的久期不同，因而第二日反弹幅度应出现系统性分化，可逆风险先回、结构风险后回。样本口径为季度或年度公开财务数据，以公司级横截面为准，无个体面板与逐日行情，因此不涉及聚类标准误与横截面回归。凡不能估计的，明确写「不适用＋理由」。</p>
+<h3>9.2 G1至G3复算结果</h3>
+<table>
+<thead><tr><th>模块</th><th>复算内容</th><th>复算结果</th><th>对撞与判定</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td>ASML 2026Q3收入结构与中国基线</td><td>安装基础管理占比28.203%（32.89／116.62），同比67.600%；系统销售占71.797%；Q3中国系统销售19.2579亿欧元；FY26中国基线89亿欧元</td><td>20%×50%＝10.000%，与摩根大通2028营收−10%闭合；中国较33%口径的缺口为57.85亿欧元／年</td></tr>
+<tr><td>M2</td><td>东京电子敞口与BI情景</td><td>Q2中国销售340.34（十亿日元）；Field Solutions占20.428%、零配件与服务占15.433%；FY27营业利润指引1,169，增量544.1；−20%／−25%对应减233.8／292.25，占增量42.97%／53.71%；剩余935.2／876.75，较FY26高49.66%／40.30%</td><td>以FY26实际624.9为基数的替代设定：减124.98／156.22，仍留正利润；「冲击指向增量而非存量」对基数选择稳健</td></tr>
+<tr><td>M3</td><td>四家云厂商资本开支与自由现金流</td><td>指引中值合计7325亿美元，较2025年4100亿增78.659%（下限75.61%、上限80.49%）；Q3自由现金流合计−264.26亿美元（公司口径−250.45亿），3家为负，微软+186.33亿；剔除微软为−450.59亿</td><td>落在7200至7450亿外部区间；「集体转负」被微软正现金流证伪</td></tr>
+<tr><td>M4</td><td>英伟达信贷账簿</td><td>自由现金流率37.792%；经营现金流／净利润73.911%；应收／单季营收69.950%；应收增110.661%；DSO 51→64天（+25.5%）；供应承诺／单季FCF 8.91倍；担保上限／单季FCF 2.70倍；广义承诺担保合计668／现金证券53.5＝12.486倍</td><td>与FT 364天／90天账期及DSO上升同向；原稿1050亿与630亿两项被拒</td></tr>
+<tr><td>M5</td><td>事件日与次日价格反应</td><td>12月22日八标的均值−5.6275%，剔除指数−5.7786%；12月23日英伟达+4.3578%、SOX+1.70%（约9826.90点）；英伟达收复64.74%，其余12家约6.21%，13家仍少3220亿，英伟达占损失池35.21%</td><td>方向一致，但不作CAR与因果推断；分化支持预设方向五</td></tr>
+<tr><td>M6</td><td>材料阀门价格与缺口</td><td>氧化钇：2月峰值141.667倍、12月183.333至225.000倍；中外价差122.222至153.409倍。磷化铟：6英寸+257.143%；2英寸+187.5%至+212.5%，急单+275%。缺口四角重建71.154%至80.000%，四角均值75.769%；机构区间中值73.750%</td><td>与Argus、东吴证券同向；原稿「缺口超过30%」严重低估；「75.89%」不可复算，已弃用</td></tr>
+<tr><td>M7</td><td>预测市场概率归一化与推翻算术</td><td>原值合计103%；归一化否决63.107%、签署20.388%、不签即生效14.563%、口袋否决1.942%；若否决后推翻概率取70%，2027年成法概率64.56%，未成法35.44%</td><td>参议院一致同意、众议院331比0，构成推翻基础；「否决即失效」被程序事实拒绝</td></tr>
+<tr><td>M8</td><td>四条法定时钟（两锚点）</td><td>以2027-01-01为锚：+60日=3月2日、+90日=4月1日、+150日=5月31日、+240日=8月29日、+365日=2028年1月1日、+210日=7月30日；以2026-12-25为锚：分别为2月23日、3月25日、5月24日、8月22日、12月25日、7月23日</td><td>两锚点差一周，实质落地仍在2027年中后期至2028年；休战到期2027-07-10落在两锚点的150天之后、240天之前</td></tr>
+<tr><td>M9</td><td>零含量门槛的覆盖倍数</td><td>以「美国成分高于零」对比25%旧标准，覆盖倍数4.000倍；对比10%标准为10.000倍；「高于零」对「0.1%稀土」规则的10倍放大同理</td><td>量级判断，不是逐台设备的精算；方向：管辖范围按倍数而非百分比扩张</td></tr>
+<tr><td>M10</td><td>年金久期与价值敏感度</td><td>g=2%时，r=8%／9%／10%／11%／13%对应16.667／14.286／12.500／11.111／9.091倍；8%→11%价值降33.333%，8%→13%降45.45%；中国服务约占营收4%即17.8亿欧元</td><td>与ASML第三季度年金占毛利主推力的表述同向；说明「折现率先动」的机制</td></tr>
+<tr><td>M11</td><td>ASML中国收入走廊</td><td>系统销售占比33%→23%→指引20%，累计降10至13个百分点，相对降幅39.39%（33%→20%）；较33%口径的年化收入缺口57.85亿欧元，按Q3节奏年化33.49亿欧元</td><td>与全年445亿指引中值及28.203%的年金占比不冲突，分母各自独立</td></tr>
+<tr><td>M12</td><td>融资结构：发债对资本开支</td><td>五家公司本年发债约3260亿美元，相当于四家资本开支中值的44.51%，是Q3自由现金流净流出绝对值的1.23倍；按三倍反推2025年约1087亿美元</td><td>与标普全球市场情报「约三倍」表述同向；不改变「举债替代经营现金流」的判断</td></tr>
+<tr><td>M13</td><td>稀土进口量与规则倒计时</td><td>休战期月均19.3吨，较限制前反推77.2吨低75.000%；「0.1%」规则到期日2027-01-10距截稿16天</td><td>与CSIS「近75%低于限制前」同向；与路透12月23日报道的禁运评估同向</td></tr>
+<tr><td>M14</td><td>法定罚则敞口倍数</td><td>交易金额罚倍数2→4、时效5→10年，理论敞口(4×10)／(2×5)＝4.000倍；固定罚款30万→120万美元为4.000倍（按通胀调整基数为3.204倍）</td><td>与Steptoe逐条解读一致；量级判断，不含个案裁量</td></tr>
+<tr><td>M15</td><td>否决与推翻的临界概率</td><td>在归一化概率下，推翻概率每提高10个百分点，成法概率上升6.31个百分点；推翻概率需超过约36%才使「成法」概率与「未成法」概率相等</td><td>情景配重的敏感性基准；不构成对国会投票的预测</td></tr>
+<tr><td>M16</td><td>G4损失池与修复结构</td><td>13家两日损失池4430亿，英伟达占1560亿（35.21%）；次日全部修复1210亿（27.31%），其中英伟达1010亿（占其自身损失64.74%），其余12家约200亿（占其损失6.21%）</td><td>与FourWeekMBA「英伟达收复约65%、其余12家约7%」同向；按「约7%」四舍五入差异在0.8个百分点内</td></tr>
+</tbody>
+</table>
+<p class="tcap">表4｜十六个复算模块的结果与外部对撞。所有数值来自公开披露口径，派生值保留三位小数；无模拟数据进入结论链；未展示软件版本与文件路径。</p>
+<h3>9.3 G4证伪与隔离清单</h3>
+<p>九条方向对撞通过。ASML安装基础管理与毛利率互相印证年金驱动，20%×50%与摩根大通−10%数量级闭合；东京电子BI减幅仍留正增长的条件测算自洽；四家资本开支中值落在外部区间；英伟达应收与DSO印证供应商账期；氧化钇与磷化铟价格印证材料紧张；事件日盟友设备商、光通信与大盘分化同向；次日英伟达64.7%对12家6.2%的修复比，与「可逆风险先回、结构风险后回」的预设完全同向；稀土进口量−75%与路透报道同向；罚则四倍敞口与律所解读同向。</p>
+<table>
+<thead><tr><th>#</th><th>方向性判断</th><th>外部参照</th><th>对撞结果</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ASML年金占总收入28.2%，毛利率主推手</td><td>公司归因于EUV与DUV效率升级需求；卖方一致称服务收入为毛利支撑</td><td>一致</td></tr>
+<tr><td>2</td><td>中国基线20%×维保损失50%＝营收−10%</td><td>摩根大通2028营收−10%；美银拆分DUV 10–15%＋服务4%＝16.5%</td><td>一致，量级闭合</td></tr>
+<tr><td>3</td><td>四家资本开支中值7325亿，三家FCF为负</td><td>外部机构7200–7450亿区间；微软为正186.33亿</td><td>一致，「集体转负」被否</td></tr>
+<tr><td>4</td><td>英伟达DSO 51→64天，应收增110.66%</td><td>FT 12月15日：与亚马逊最长364天、与Meta 90天账期</td><td>一致</td></tr>
+<tr><td>5</td><td>氧化钇峰值141.67倍、12月183–225倍</td><td>Argus 2026-02-26、Fastmarkets 2026-12-03</td><td>一致</td></tr>
+<tr><td>6</td><td>磷化铟6英寸+257.14%，缺口七成以上</td><td>东吴证券、Yole；IQE与AXT管理层表述</td><td>一致</td></tr>
+<tr><td>7</td><td>12月22日板块普跌、设备与光通信领跌</td><td>公开收盘与Wind；同日TEL再跌2.1%</td><td>一致</td></tr>
+<tr><td>8</td><td>12月23日「可逆风险先回、结构风险后回」</td><td>英伟达+4.36%至140.81美元，收复64.7%；其余12家仅约6.2%；13家仍少3220亿</td><td>一致，差异0.8pp内</td></tr>
+<tr><td>9</td><td>稀土实际进口仍紧缩（−75%）</td><td>CSIS 19.3吨/月，较限制前低近75%；路透12月23日禁运评估报道</td><td>一致</td></tr>
+</tbody>
+</table>
+<p class="tcap">表5｜G4外部一致性九条方向对撞。二级市场异常收益（CAR）与因果归因因缺授权逐日行情，标注「无法外部验证」，隔离出结论链；日度涨跌仅作方向对撞。</p>
+<p>六项原稿断言被拒绝或降级：事件研究CAAR整表隔离；「四家集体转负」被微软正现金流证伪；「供应承诺1050亿／自由现金流630亿」与公司披露不符；「亚马逊TTM−334.56亿」实为Q3单季；「贸易休战1月10日到期」已被12月23日延期更新；「否决即法案失效」被程序约束否证。另有三项明确写「无法外部验证」：12月22日跌幅中MATCH与标普降级的各自贡献；推翻表决的具体票数；稀土全面禁运是否真正启动。</p>
+<h3>9.4 替代设定与稳健性</h3>
+<p>为避免单一口径决定结论，对五组关键计算做了替代设定。第一组，ASML中国敞口同时用三种分母：2026Q3净系统销售额23%对应约19.26亿欧元，全年总净销售额指引中值445亿欧元乘20%对应89亿欧元基线，美银拆分口径为浸没式DUV占营收10%至15%加中国服务约4%。三者分别回答「单季系统发货」「全年收入基线」「受条款直接命中的业务」，不能互相替换，但共同指向约10%量级的营收风险中枢。</p>
+<p>第二组，东京电子BI减幅分别以FY2026实际营业利润6249亿日元与FY2027指引1.169万亿日元为基数，减幅为1250亿至1562亿与2338亿至2922.5亿，两种设定都保留正利润，差别只在吃掉多少增长增量。</p>
+<p>第三组，四家云厂商资本开支用区间上下界而非中值加总：下限7200亿、上限7400亿、中值7325亿，同比增幅落在75.61%至80.49%；自由现金流对亚马逊口径差异稳健：数据库口径−348.37亿或公司口径−334.56亿，四家合计分别为−264.26亿与−250.45亿，均为三家为负、微软为正。</p>
+<p>第四组，立法时钟按2027年1月1日与2026年12月25日两个锚点分别计算，150天落在5月31日或5月24日，加90天豁免落在8月29日或8月22日，相差一周，不改变「实质落地在2027年中后期至2028年」的判断；若法案在12月31日前签署，各项截止日整体前移约一周。</p>
+<p>第五组，年金久期的价值对g与r同时敏感：g取3%、r取11%时倍数为12.5，g取1%、r取11%时为10.0；结论方向不变——折现率抬升3个百分点，对永续年金价值的影响在27%至40%之间，中枢约三分之一。</p>
+<p>闸门总评：G0数据契约通过；G1至G3以公开财务复算与替代口径敏感性替代回归，通过且已注明回归不适用之理由；G4方向一致性通过九项、拒绝或降级六项、无法验证三项。所有进入结论的数字均已过G4，未过者单列隔离，不参与判断。</p>
+<h2 id="s10"><span class="num">SECTION 10</span>三种情景：把否决、推翻与国会换手放回桌面</h2>
+<p>情景推演要回答的不是「会不会签」，而是「哪一种路径下，哪一方的现金流先松动」。把归一化后的市场概率、程序约束与2027年1月的国会换手放在一起，原稿的三种情景需要重新配重。</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="300" fill="#fff"/>
+<text x="18" y="24" font-family="Arial" font-size="13" font-weight="700" fill="#151a1f">图7｜法案时钟与三条路径（2026年12月至2029年）</text>
+<line x1="40" y1="70" x2="650" y2="70" stroke="#151a1f" stroke-width="1.4"/>
+<circle cx="70" cy="70" r="5" fill="#151a1f"/>
+<circle cx="150" cy="70" r="5" fill="#a3312a"/>
+<circle cx="240" cy="70" r="5" fill="#a98545"/>
+<circle cx="330" cy="70" r="5" fill="#a98545"/>
+<circle cx="430" cy="70" r="5" fill="#23415f"/>
+<circle cx="600" cy="70" r="5" fill="#23415f"/>
+<text x="70" y="56" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">12/20-21</text>
+<text x="70" y="88" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#151a1f">两院通过</text>
+<text x="150" y="56" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#a3312a">1/1-1/3</text>
+<text x="150" y="88" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#a3312a">签署或否决</text>
+<text x="240" y="56" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#a98545">5/24-5/31</text>
+<text x="240" y="88" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#a98545">+150天对齐</text>
+<text x="330" y="56" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#a98545">8/22-8/29</text>
+<text x="330" y="88" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#a98545">+90天豁免</text>
+<text x="430" y="56" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#23415f">2027H2</text>
+<text x="430" y="88" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#23415f">售后许可落地</text>
+<text x="600" y="56" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#23415f">2029</text>
+<text x="600" y="88" font-family="Arial" font-size="9.5" text-anchor="middle" fill="#23415f">DUV库存瓶颈</text>
+<rect x="40" y="112" width="610" height="46" fill="#f5ece9"/>
+<text x="50" y="130" font-family="Arial" font-size="11" font-weight="700" fill="#a3312a">A 签署，或不签即生效（合计约35%）</text>
+<text x="50" y="148" font-family="Arial" font-size="10" fill="#151a1f">售后逐案许可，2027Q4落地；2027H2国产浸没式DUV小批量验证，库存覆盖至2028</text>
+<rect x="40" y="164" width="610" height="46" fill="#eef1f5"/>
+<text x="50" y="182" font-family="Arial" font-size="11" font-weight="700" fill="#23415f">B 否决后被推翻，或2027年重新立法（合计约50%；纯粹「否决且失效」约20%）</text>
+<text x="50" y="200" font-family="Arial" font-size="10" fill="#151a1f">程序上「否决」更接近延迟生效：参院一致同意、众院331比0构成推翻基础；新国会两院易手</text>
+<rect x="40" y="216" width="610" height="46" fill="#f7f2e8"/>
+<text x="50" y="234" font-family="Arial" font-size="11" font-weight="700" fill="#a98545">C 签署并附行政豁免（约15%—20%）</text>
+<text x="50" y="252" font-family="Arial" font-size="10" fill="#151a1f">以90天豁免加逐案审批，换取稀土许可节奏与贸易休战；不确定性转为可续可停的季度变量</text>
+<text x="18" y="284" font-family="Arial" font-size="9.5" fill="#8c9199">来源：S.6088条款、国会记录、商务部与路透社2026-12-23报道、预测市场归一化值（截至2026-12-24）。概率为研究配重，非精确预测。</text>
+</svg>
+<figcaption>图7｜立法时钟与情景路径。三个时间点上的任一变化（签署、推翻、豁免）都会同时改变设备商年金折价与材料阀门有效期，因此三条路径必须并列而非串联读取。</figcaption>
+</figure>
+<p><strong>情景A：签署或不签即生效，150天协调期启动，盟友部分配合、部分拖延。</strong>对应市场归一化签署与不签即生效合计约35%（20.39%＋14.56%）。行政签署声明附加实施灵活性，荷兰与日本在150天内启动协商，但以产业利益与主权为由对售后服务条款提出技术性保留；实际域外管制落地推迟至2027年Q4，覆盖范围由全面禁止收敛为逐案审批。ASML与东京电子的2027财年指引下修有限，估值折价却已经发生。中国在2027年上半年继续备货，DUV库存覆盖到2028年，国产浸没式DUV在2027年下半年进入小批量产线验证。</p>
+<p><strong>情景B：否决，但被推翻，或2027年由新一届国会重新立法。</strong>这是第二版对原稿最大的一处改写。原稿把否决路径归为「法案失效」并给出25%的美妙低概率，理由是会期只剩一两天。但参议院以一致同意通过、众议院以331比0通过，这个票数结构恰恰是推翻门槛（三分之二）的两倍有余；众议院166名共和党人与165名民主党人同投赞成，意味着即便在白宫施压之下，党内也不会为一次否决去冒政治风险。2027年1月3日新一届国会就职后，两院将由民主党同时掌控，参议院领导层、参议院银行委员会与众议院外交委员会的新任主席都已公开说「会更进一步」。按M7与M15的算术：若否决后的推翻概率取70%，2027年成法的概率约为64.56%，未成法约35.44%；要让「成法」与「未成法」各半，推翻概率须低到约36%——这在一致同意与331比0的票型下难以成立。因此本版把「否决且未推翻」的概率从25%下调至约20%，把「否决但最终成法」记为独立的第三条子路径，并把「2027年重新立法」的概率上调。设备与芯片股会出现事件驱动反弹（12月23日已预演过一次），中国晶圆厂获得额外备货窗口；但中期不确定性只是被推迟。休战已延至2027年7月10日，留给特朗普的谈判空间比原稿假设的大，但留给北京的窗口也相应变长。</p>
+<p><strong>情景C：签署并附行政豁免，以换取贸易休战与材料供应上的让步。</strong>这条路径把MATCH从立法工具变成谈判工具：商务部对已售设备的售后服务给予90天豁免加逐案审批，换取中方在稀土许可节奏与农产品采购上的配合。概率约15%至20%。ASML的售后年金获得暂时缓刑，但90天之后可续可停，不确定性没有消失；中国获得时间，同时保留材料阀门作为对等筹码。12月23日贝森特与格里尔在收盘前十分钟宣布休战延长的时点选择，本身就是这条路径的预演：先把谈判桌延长半年，再决定要不要动笔。</p>
+<table>
+<thead><tr><th>情景</th><th>研究配重</th><th>关键触发</th><th>现金流受影响方</th><th>证伪信号</th></tr></thead>
+<tbody>
+<tr><td>A 签署或不签即生效，部分拖延</td><td>约35%</td><td>1月3日前签署，或10日届满未签自动生效；150天认定启动</td><td>ASML与东京电子售后年金折价；中国材料窗口保持有效</td><td>行政声明大幅收窄设备清单；或盟友被认定对等而提前宽松</td></tr>
+<tr><td>B1 否决且未推翻（法案失效）</td><td>约20%</td><td>正式否决，且新国会未在任期内集齐三分之二</td><td>设备商估值修复，AI融资压力成为主矛盾</td><td>新国会迅速启动推翻表决；或2027年上半年提出更严法案</td></tr>
+<tr><td>B2 否决后被推翻，或2027年重新立法</td><td>约25%—30%</td><td>新国会以三分之二推翻；或新一届国会重新提交同类文本</td><td>年金折价照旧，但落地时点后移至2028财年</td><td>新国会明确表示不再优先处理出口管制</td></tr>
+<tr><td>C 签署＋行政豁免</td><td>约15%—20%</td><td>签署同时给已售设备90天豁免加逐案审批，换取稀土许可与采购让步</td><td>售后年金暂缓衰减；材料许可与贸易议题挂钩</td><td>90天到期后不再续期；或中方在稀土上进一步收紧打断交换</td></tr>
+</tbody>
+</table>
+<p class="tcap">表6｜三种情景（B拆为两个子路径）的触发、承伤与证伪。概率为归一化市场读数与程序约束下的研究配重，不构成投资建议。</p>
+<p>四条路径有一个共同点，也是全篇最不该被情景概率冲淡的判断：无论白宫最后怎么决定，ASML与东京电子的中国售后收入都不会回到2024年的水平。许可证制度、合规审查与地缘折现率一旦写入估值模型，就不会因为某一项行政豁免而自动撤回。区别只在下降的斜率与节奏——以及，是2027年落地，还是2028财年落地。</p><h2 id="s11"><span class="num">SECTION 11</span>可证伪指标与判断边界</h2>
+<p>一篇研究到期能否被检验，取决于它是否提前写下了「看到什么就算错」。下面六条指标都对应可公开观察的节点，不与情绪或表态绑定。</p>
+<table>
+<thead><tr><th>指标</th><th>观察口径</th><th>确认方向</th><th>证伪方向</th></tr></thead>
+<tbody>
+<tr><td>总统决定与国会程序</td><td>1月3日前签署、否决、不签生效；否决后新国会是否发起推翻表决</td><td>签署或未被推翻，进入情景A或B2</td><td>新国会放弃推翻且未重提法案，情景B1成立、法案失效</td></tr>
+<tr><td>150天与240天认定</td><td>商务部与国务院对荷兰、日本的对等性认定，及一次性豁免是否启用</td><td>认定宽松或豁免延期，实质冲击推至2028</td><td>认定收紧且不给豁免，售后许可自2027年中收紧</td></tr>
+<tr><td>ASML安装基础管理与指引</td><td>年金季度增速、2027年浸没式DUV产能+30%是否兑现、中国区占比是否守住20%</td><td>年金保持高增且中国占比温和下移，说明非中国区填补</td><td>年金增速骤降且毛利率回落，折价变成现金流损失</td></tr>
+<tr><td>东京电子Field Solutions与指引</td><td>零配件与服务能否延续六个季度的连续增长，FY2027营业利润1.169万亿日元指引是否下修</td><td>FY2027兑现且FY2028指引不下修，BI情景被折扣</td><td>售后停摆叠加新机递延，营业利润逼近BI的−20%至−25%</td></tr>
+<tr><td>AI融资循环</td><td>英伟达应收账款、DSO、供应承诺与担保余额；五家云厂商发债与自由现金流</td><td>应收回落、DSO缩短、自由现金流转正，融资压力缓解</td><td>DSO继续上行或云厂商自由现金流进一步恶化，信用利差扩大</td></tr>
+<tr><td>材料阀门与规则时钟</td><td>氧化钇中外价差、磷化铟6英寸交期、0.1%规则1月10日是否恢复、休战7月10日是否再延</td><td>价差收敛且0.1%规则不恢复，材料牌有效期缩短</td><td>价差维持高位且全面禁运落地，2029年库存风险前移</td></tr>
+</tbody>
+</table>
+<p class="tcap">表7｜六条可证伪指标。观察口径均为公开财报、政府公告或可核验产业数据。</p>
+<p>同时必须划清三条判断边界。第一，本篇不主张「中国芯片产能将停滞」：摩根士丹利的库存测算指向2027与2028年供给基本可用，真正压力测试在2029年。第二，本篇不主张「美国AI资本开支将立刻崩塌」：四家云厂商的需求端依然强劲，微软自由现金流仍为正，负现金流是重资产扩张期的融资结构问题，不是偿债危机。第三，本篇不对任何证券给出买卖意见：所有机构情景测算、市场收盘涨跌与概率读数均为研究材料，不构成投资建议。</p>
+<h3>11.1 与本库三条主线的互证</h3>
+<p>这一篇不是孤立事件研究，它和本库既有底稿构成三组互证。第一组是《供应确定性与英伟达中国份额》（第247篇）：那一篇讲供应确定性如何改写中国算力采购函数，而本周通过的法案把第1758A条的21000算力门槛与6500GB/s带宽门槛直接写进了条文，恰好印证第247篇「硬禁线」的机构口径并非虚设；本篇补上供应端的另一端——当华盛顿把售后许可化，盟友设备商的现金流久期同样被改写。两篇共同指向「可获得性成为定价项」，只是买的一方换成卖的一方。</p>
+<p>第二组是关于ASML封锁加速替代与光刻机国产化窗口的底稿：那一篇完成的是引语校勘、存量343台与分段接通的时间表，本篇把同一条时间轴嵌进现金流与材料阀门的对照里。ASML的「加速替代」警告与2027年扩产30%不是两句互相打架的话，而是垄断者在政治冲击下对两条收入曲线的同时定价。第三组是关于可复用运力经济学的底稿：它的核心是「工程里程碑不等于运营成本里程碑」的节拍校准。把这一节拍搬到半导体设备上，正好对应对本篇的两个提醒：材料阀门是时间工具不是永久武器，替代的第一次成功都不等于成本曲线已经改写了。</p>
+<p>还有一条方法论边界需要留痕。本版与原稿最大的差别，不是把数字改对了，而是把「证据等级」重新排了序。一手公司披露与法规文本可以直接进结论；机构情景测算只能作为条件区间引用；媒体转述与未确认消息必须标主体与日期；没有授权逐日行情支撑的事件研究，再漂亮也要整表隔离。这套纪律比某一个具体结论更值钱，因为它决定了下一篇报告在信息高度拥挤的环境里，还能不能站得住。</p>
+<h3>11.2 未来九十天的三个核对点</h3>
+<p>把判断压到可执行的日程上，未来九十天只需盯三件事。第一件是1月3日前的总统决定与1月10日两条期限：一条是0.1%稀土规则的到期日，一条是第119届国会会期终止。如果特朗普否决、而新国会随后以三分之二推翻，市场将第一次面对「否决无用」的定价日；反过来，若签署被拖到1月10日之后、依不签即生效条款自动成法，情形A的时钟就从1月11日起算，150天落到6月10日。</p>
+<p>第二件是签署或否决之后，荷兰与日本主管部门的表态尺度。若出现对等认定提前放宽、售后许可默认批准或豁免清单扩大，说明盟友议价成功，BI的−20%至−25%情景需要下修；若商务部把受控替换模块与软件升级逐项列进许可清单，ASML与东京电子的服务收入就会从估值折价转为真实下修。观察口径以官方公告和公司业绩会问答为准，不看游说传闻。</p>
+<p>第三件是英伟达下一份季报的应收账款与DSO，以及云厂商新一季资本开支与自由现金流。若DSO从64天继续抬升、担保余额扩大而经营现金流覆盖净利的比率跌破67%，供应商信贷循环就会从「融资润滑剂」变成「信用约束」；反过来，若应收回落、自由现金流改善，12月22日那种由融资结构放大出来的板块跌幅，就很难再重演。三个核对点分别落在法律、产业与会计三条线上，任何一条先动，都会改写另两条的权重。</p>
+<h2 id="s12"><span class="num">SECTION 12</span>结语：封锁的会计学与替代的复利</h2>
+<p>ASML在12月22日做了两件看似矛盾的事：一边表达对被切断在华服务、失去知识产权可见性与加速替代方案的担忧，一边确认2027年浸没式DUV产能提升30%并研究2028年继续提高。看懂这两句话，就看懂了这场博弈的会计结构。它知道中国需求仍在，只是需求的地理分布正在被华盛顿重新绘制；它扩产，既为全球AI先进制程的刚性需求，也为「中国份额重新配置」之后保留产能弹性。</p>
+<p>封锁的会计学并不复杂：被封锁的一方损失可获得性，封锁的一方损失现金流。前者按天数和良率计量，后者按折现率和年金久期计量。ASML的32.89亿欧元安装基础管理收入、东京电子的1910亿日元Field Solutions、亚马逊与Alphabet转负的自由现金流、英伟达810亿美元应收账款，都是同一本账上的不同行。国会的331比0可以一夜写完，市场的计票却要逐美元、逐季度、逐久期慢慢结算。12月23日那场只属于英伟达一家的反弹，是这本账第一次公开对账：可逆的治理折价被买回，不可逆的年金折价留在原地。</p>
+<p>替代的复利则在另一侧静静累积。氧化钇的141.67倍价差不是终点，而是行政摩擦被市场定价后的中段读数；磷化铟257.14%的涨价与七成以上的产能缺口，把材料约束从军工与电动车传到了AI光模块；2029年这道库存与良率的交叉点，才是双方时间常数真正碰头的地方。谁先跑完自己的时钟，谁就拿到下一轮谈判的定价权。在此之前，双方都在用对方的现金流为自己买时间。</p>
+<p>最不该被忽略的是那条被作废的事件研究表。它原本要给这场博弈盖一个「统计显著」的印章，而真实能拿出来的只有公开收盘价、公司财报与法规文本。把没有证据的地方如实标成没有证据，并不会让结论变弱；恰恰相反，它让那些过了G4对撞的判断——售后年金被重新定价、AI融资结构对营收冲击高度敏感、材料阀门的时间常数约两到三年——第一次有了可以反复复算的地基。投研的复利，从来不是靠多写一张漂亮的表，而是靠少认一张不存在的表。</p>
+<div class="pull">国会可以投票331比0，市场却按现金流逐美元计票。回旋镖飞出去的时候不带标签，落回来的时候写着账单。</div>
+<h2 id="appendix">附录：第二版修订台账</h2>
+<table>
+<thead><tr><th>项目</th><th>第一版</th><th>第二版</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>法案结构</td><td>三项打包（AI监督、芯片安全、MATCH）</td><td>六项打包，增列RASA远程访问、BLADE蒸馏、执法条款；98页</td><td>参议院公报文本；Steptoe 12月23日解读</td></tr>
+<tr><td>芯片门槛</td><td>未列具体数值</td><td>受限集成电路＝TPP≥21000或DRAM带宽≥6500GB/s；受涵盖＝3A090／4A090</td><td>第1758A条文本；与第247篇硬禁线一致</td></tr>
+<tr><td>盟友条款</td><td>「域外管辖可能延伸」</td><td>明文「美国成分高于零」；可发国安豁免；存量外资厂豁免</td><td>第3条文本</td></tr>
+<tr><td>否决情景</td><td>否决即失效，配重25%</td><td>拆为「否决且未推翻」约20%与「否决后被推翻或2027重提」约25%—30%</td><td>表决票型；2027年1月两院易手</td></tr>
+<tr><td>稀土反制</td><td>三类材料＋两到三年窗口</td><td>增列「全面禁运在评估中」「延伸至境外产设备」「0.1%规则1月10日到期（16天）」</td><td>路透12月23日；CSIS进口测算</td></tr>
+<tr><td>磷化铟缺口</td><td>70%—77.5%，中值75.89%</td><td>机构区间照录；四角重建71.15%—80.00%、均值75.77%；弃用75.89%</td><td>M6复算</td></tr>
+<tr><td>事件日</td><td>仅12月22日单日收盘</td><td>增列12月23日反弹与分化（英伟达64.7%、其余12家6.2%、13家仍少3220亿）</td><td>M5、M16；FourWeekMBA与公开收盘</td></tr>
+<tr><td>实盘模块</td><td>七个（M1—M7）</td><td>十六个（M1—M16），新增久期、门槛覆盖、时钟、推翻算术、损失池</td><td>G1—G3复算</td></tr>
+</tbody>
+</table>
+<p class="tcap">表8｜第二版修订台账。凡第一版结论被改写者，均在正文对应位置标注；未标注者维持原判。</p>
+<h2 id="src">主要数据来源与免责声明</h2>
+<ul class="src">
+<li>一手公司披露：ASML 2026Q3业绩公告（2026-10-14）及12月22日关于MATCH法案的声明；Tokyo Electron Q2 FY2027演示材料与业绩会实录（2026-10-30）；Amazon、Alphabet、Meta、Microsoft、Oracle、NVIDIA 2026年三季度业绩公告与现金流报表；NVIDIA Q3 FY27 CFO Commentary与补交的Form 10-Q（2026-12-09）；S&amp;P Global Ratings关于NVIDIA评级下调的公告（2026-12-22）。</li>
+<li>规则与政府文本：美国国会S.6088《Export Controls Modernization Act of 2026》参议院公报刊载文本、众议院书记官办公室第382号表决记录（331比0，166名共和党、165名民主党赞成，101人未投票）；美国宪法第一条第七款关于总统审议与否决推翻的规定；中国商务部、海关总署2025年第10号公告（钨、碲、铋、钼、铟相关物项，含磷化铟3C004.a）与2025年第18号公告（七类中重稀土含钇）、2025年第62号公告与2026年第1号公告；商务部关于延长《吉隆坡经贸磋商联合安排》相关安排的发布（2026-12-23）；USGS《Mineral Commodity Summaries 2026》；日本财务省贸易统计。</li>
+<li>机构测算与公开报道：摩根大通、伯恩斯坦、美银、高盛、巴克莱、汇丰对ASML的情景测算；Bloomberg Intelligence若杉正弘2026-12-15条件敏感报告；摩根士丹利邢自强2026-12-21闭门会摘要。Argus Media、Fastmarkets氧化钇价格；东吴证券磷化铟衬底价格与Yole供需测算。路透社2026-12-23关于北京评估扩大稀土管制（两名知情人士）的独家报道；路透社2026-12-22众议院表决报道；Steptoe（2026-12-23）关于六合一法案与执法条款的逐条解读；LexBlog（2026-12-23）关于第119届国会与下届国会立法议程的分析；战略与国际研究中心（CSIS）稀土进口月均19.3吨的测算；Financial Times（2026-12-15供应商账期）、Semafor（157亿美元设备融资）；FourWeekMBA（2026-12-23）与AInvest（2026-12-23）关于12月23日反弹与个股分化的复盘；《每日经济新闻》《21世纪经济报道》《证券时报》《中国证券报》关于12月21日至24日立法与市场的公开报道。</li>
+<li>本库互链：《供应确定性与英伟达中国份额》（第247篇）、《ASML承认封锁加速替代与光刻机国产化窗口》底稿、《Starship完全回收与可复用运力经济学》事实核验底稿。</li>
+</ul>
+<div class="disc"><strong>免责声明：</strong>本报告为张德鸿投研团队系列研究材料，所有数据均来自2025至2026年公开披露与公开报道，经口径校勘与十六模块实盘复算后成文。机构情景测算、预测市场概率与媒体转述均已标明来源与条件，不构成公司指引或盈利预测；未经授权行情源核验的二级市场异常收益已整表隔离，不作因果归因。本篇不提供任何证券买卖建议，读者应独立判断并自担风险。研究材料，非投资建议。</div>
+<div class="foot"><span>张德鸿投研团队 · 第248篇 · ZDHTY-2026-248 · 第二版定稿（2026年12月25日）</span><span>研究材料，非投资建议</span></div>
+</main>
+</body>
+</html>
