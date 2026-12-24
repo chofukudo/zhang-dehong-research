@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第246篇 · 数错了车：欧盟混动配额与德国制造的三成账</title>
+<meta name="author" content="张德鸿投研团队">
+<meta name="description" content="张德鸿投研团队系列报告第246篇：以2025-2026年Eurostat、Destatis、VDA与欧盟实施条例一手数据，核算混动配额、德国制造岗位分解与未来投资缺口，按Sheppard实证协议完成实盘核验。">
+<style>
+:root{--ink:#151a1f;--muted:#5d646d;--red:#a3312a;--blue:#23415f;--gold:#a98545;--line:#d9d3c7;--paper:#fbfaf6;}
+*{box-sizing:border-box;}
+html{background:#e9e5dc;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Times New Roman","Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;text-align:justify;text-justify:inter-ideograph;text-align-last:left;line-break:strict;hyphens:none;}
+.cover{min-height:100vh;background:#141b22;color:#f3efe6;padding:60px 56px 42px;position:relative;overflow:hidden;page-break-after:always;}
+.cover:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(163,49,42,.35),rgba(163,49,42,0) 68%);}
+.cover:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;background:#a3312a;}
+.kicker{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11px;letter-spacing:.18em;color:#c8b99d;margin-bottom:50px;position:relative;}
+.cover h1{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:56px;line-height:1.18;margin:0 0 22px;font-weight:900;letter-spacing:-1px;max-width:820px;position:relative;}
+.cover .sub{font-size:18.5px;line-height:1.68;color:#d9d0c1;max-width:760px;margin:0 0 26px;position:relative;}
+.cover .en{font-family:Georgia,serif;font-style:italic;font-size:14px;color:#a9a296;margin:0 0 26px;position:relative;}
+.tag{display:inline-block;border:1px solid rgba(243,239,230,.32);border-radius:999px;padding:5px 12px;margin:0 7px 8px 0;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#e6ddce;position:relative;}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:40px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px;color:#bfb5a3;border-top:1px solid rgba(243,239,230,.18);padding-top:18px;max-width:760px;position:relative;}
+.yaml{display:none;}
+.toc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:7px 26px;padding:26px 46px 6px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12.5px;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #bdb5a5;padding:5px 0;}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 46px 6px;}
+.kpi>div{background:#f2eee5;border-top:3px solid var(--ink);padding:12px 12px 10px;min-height:110px;}
+.kpi .v{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:28px;line-height:1.05;font-weight:800;color:var(--blue);letter-spacing:-.5px;}
+.kpi .v.red{color:var(--red);}
+.kpi .l{font-size:12.5px;font-weight:700;margin-top:7px;line-height:1.4;}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+main{max-width:900px;margin:0 auto;padding:18px 46px 36px;}
+h2{font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;font-size:26px;line-height:1.32;margin:48px 0 16px;padding-top:14px;border-top:3px solid var(--ink);font-weight:900;letter-spacing:-.3px;break-after:avoid;page-break-after:avoid;}
+h2 .num{display:block;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10px;letter-spacing:.18em;color:var(--red);margin-bottom:5px;font-weight:700;}
+h3{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.45;margin:26px 0 9px;color:var(--blue);font-weight:800;break-after:avoid;page-break-after:avoid;}
+p{margin:0 0 12px;text-align:justify;text-justify:inter-ideograph;}
+.lead:first-letter{float:left;font-size:52px;line-height:.92;padding:6px 8px 0 0;color:var(--red);font-weight:900;}
+b{font-weight:800;}
+.pull{margin:20px 0;padding:15px 20px;border-left:5px solid var(--red);background:#f3eee4;font-size:17px;line-height:1.65;color:#2b3036;break-inside:avoid;}
+.call{margin:16px 0;padding:12px 16px;border-left:4px solid var(--blue);background:#f1f3f5;font-size:14px;line-height:1.62;break-inside:avoid;}
+figure{margin:18px 0 20px;padding:12px 12px 8px;background:#fff;border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.8px;line-height:1.55;color:#4f5660;margin-top:7px;padding-top:7px;border-top:1px solid #e7e1d6;}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-family:Arial,"Microsoft YaHei",sans-serif;font-size:11.2px;line-height:1.48;background:#fff;break-inside:avoid;page-break-inside:avoid;font-variant-numeric:tabular-nums;}
+th,td{border:1px solid #d8d1c4;padding:5.5px 7px;vertical-align:top;text-align:left;}
+th{background:#1f2b36;color:#fff;font-weight:700;}
+td.n,th.n{text-align:right;white-space:nowrap;}
+td.red{color:var(--red);font-weight:700;}
+tr:nth-child(even) td{background:#faf8f2;}
+.tcap{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.2px;line-height:1.5;color:#5d646d;margin:2px 0 14px;}
+.src{padding-left:18px;font-size:13.5px;}
+.src li{margin-bottom:5px;}
+.disc{font-size:11.8px;line-height:1.6;color:#4f5660;background:#f1ede4;border:1px solid #d9d3c7;padding:10px 13px;margin-top:18px;break-inside:avoid;}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-family:Arial,"Microsoft YaHei",sans-serif;font-size:10.5px;color:#6b7280;display:flex;justify-content:space-between;gap:12px;}
+.brief td:first-child{background:#f1ede4;font-family:Arial,"Microsoft YaHei",sans-serif;font-weight:700;}
+@media (max-width:760px){
+  body{font-size:15px;}
+  .cover{padding:36px 22px;}
+  .cover h1{font-size:36px;}
+  .cover .sub{font-size:15.5px;}
+  .meta,.toc,.kpi{grid-template-columns:1fr;}
+  .toc,.kpi{padding-left:22px;padding-right:22px;}
+  main{padding:12px 20px 28px;}
+  h2{font-size:22px;}
+}
+@page{size:A4;margin:11mm 12mm 13mm 12mm;}
+@media print{
+  html,body{background:#fff;}
+  body{font-size:10pt;line-height:1.48;}
+  .cover{min-height:262mm;height:auto;padding:34mm 14mm 16mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+  .cover:before{display:none;}
+  .cover h1{font-size:35pt;}
+  .cover .sub{font-size:12pt;}
+  .cover .en{font-size:10pt;}
+  .kicker{margin-bottom:26mm;}
+  .toc,.kpi{padding-left:0;padding-right:0;}
+  .toc{font-size:8.4pt;gap:4px 18px;}
+  .kpi .v{font-size:20pt;}
+  .kpi>div{min-height:0;padding:2.5mm 3mm;}
+  main{max-width:none;padding:0;}
+  h2{font-size:17pt;margin-top:6mm;padding-top:5mm;break-before:auto;}
+  h3{font-size:11.5pt;margin-top:4.5mm;}
+  p{margin-bottom:2.4mm;}
+  .pull{font-size:11pt;padding:3mm 4mm;margin:4mm 0;}
+  .call{font-size:9.5pt;padding:2.5mm 3.5mm;margin:3mm 0;}
+  figure{margin:2.5mm 0 3mm;padding:2mm;break-inside:avoid;}
+  figcaption{font-size:7.6pt;}
+  table{font-size:8pt;}
+  th,td{padding:1mm 1.5mm;}
+  .tcap{font-size:7.4pt;}
+  .disc{font-size:8pt;padding:2mm 3mm;}
+  .foot{font-size:7.5pt;}
+  .yaml{display:none;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="kicker">ZHANG DEHONG RESEARCH · 产业贸易与政策定价 · NO. 246</div>
+  <h1>数错了车</h1>
+  <p class="sub">欧盟给混动车设下200天数量闸门，布鲁塞尔数的是来自九个来源地的车；真正该数的，是德国丢掉的三成岗位、押在汽车上的三分之一研发，和近三分之一仍留给奶牛的预算</p>
+  <p class="en">Counting the wrong cars: Europe's hybrid quota, Germany's three-tenths, and the budget that never moves</p>
+  <div>
+    <span class="tag">混动配额</span><span class="tag">德国制造</span><span class="tag">研发错配</span><span class="tag">数量工具</span><span class="tag">实盘核验</span>
+  </div>
+  <div class="meta">
+    <div>系列编号：张德鸿投研团队 · 第246篇</div>
+    <div>数据截止：2026年12月24日</div>
+    <div>研究方法：Sheppard实证协议 · 五道闸门G0-G4</div>
+    <div>合规属性：研究材料，非投资建议</div>
+  </div>
+  <pre class="yaml">---
+title: 数错了车：欧盟混动配额、德国制造的三成账与未来投资的缺口
+series: 张德鸿投研团队系列报告
+number: 246
+date: 2026-12-24
+tags: [混动配额, 德国制造, 研发错配, 数量工具, 欧盟预算, 实盘核验]
+data_cutoff: 2026-12-24
+status: 最终完成稿
+---</pre>
+</header>
+
+<div class="toc">
+  <a href="#s0">执行摘要：一次昂贵的数错</a>
+  <a href="#s1">一、12月1日，闸门落下</a>
+  <a href="#s2">二、配额原文：它管住了什么，放过了什么</a>
+  <a href="#s3">三、总量账：占比没动，逆差动了</a>
+  <a href="#s4">四、部门账：增量刚好落在四根柱子上</a>
+  <a href="#s5">五、德国账：三成与七成</a>
+  <a href="#s6">六、钱去哪了：汽车与奶牛</a>
+  <a href="#s7">七、数量工具不等于成本曲线</a>
+  <a href="#s8">八、实盘核验：Sheppard协议与五道闸门</a>
+  <a href="#s9">九、红队压测：五个可能推翻本文的假设</a>
+  <a href="#s10">十、结论与一页纸摘要</a>
+  <a href="#s11">十一、附录：数据口径、双账本与来源</a>
+</div>
+
+<div class="kpi">
+  <div><div class="v">22.2%</div><div class="l">中国占欧盟域外进口比重</div><div class="s">2020年22.4%，五年降0.2个百分点；Eurostat Comext</div></div>
+  <div><div class="v red">1,140亿</div><div class="l">2026Q3欧盟对华单季逆差</div><div class="s">欧元，历史最高；Q1为1,041亿、Q2为1,086亿</div></div>
+  <div><div class="v red">29.35%</div><div class="l">汽车业占德国制造业减员</div><div class="s">2026H1口径；2025年为29.38%，差0.024个百分点</div></div>
+  <div><div class="v">25.24%</div><div class="l">中国在200天总配额中的份额</div><div class="s">191,780辆，居首，但九国共用同一折算系数</div></div>
+</div>
+
+<section id="s0">
+<h2><span class="num">EXECUTIVE SUMMARY</span>执行摘要：一次昂贵的数错</h2>
+<p class="lead">2026年12月1日，欧盟开始给混合动力乘用车数数。200天里，九个来源地共用一张总量表，中国拿到191,780辆，日本拿到170,889辆。配额用完，车就进不了关。布鲁塞尔把这件事叫作保护欧洲产业，柏林的工厂却在继续裁人。把两套账并排放，会发现一件事：布鲁塞尔数错了对象。</p>
+<p>欧盟自中国进口在2020至2025年增长45.5%，同期域外总进口增长46.8%，中国占比从22.4%微降至22.2%。总量上没有异常涌入，这是一句可以用官方数据复算的话。可2026年变了。前三季度欧盟对华逆差依次为1,041亿、1,086亿、1,139亿欧元，第三季度创下季度序列新高。五年静态窗口把这道2026年的台阶挡在门外，配额却恰好落在这个窗口之外。</p>
+<p>再看德国。2026年上半年制造业就业同比少14.41万人，其中汽车业少4.23万人，占29.35%。2025年联邦就业局口径下，制造业少17.7万人，汽车及零部件少5.2万人，占29.38%。两套统计口径、两个时间窗口，汽车业的贡献率只差0.024个百分点。这个数字把「德国的问题就是汽车的问题」劈成两半：汽车确实是伤口，但七成以上的失血发生在非汽车制造业。</p>
+<div class="pull">配额是数量上限，不是关税。它不改变单车成本曲线，只改变交付节奏和产能选址。中国车企不会被挡在欧洲门外，它们会被赶进匈牙利、西班牙和奥地利的工厂；日本车企也被同一把尺子量过。真正没有改动的，是欧盟企业把33%的研发押在汽车上、把近三分之一的预算留给农业补贴的分配结构。</div>
+<p>电梯演讲：欧洲对华贸易的总量曲线平得像一条直尺，部门曲线却精准撞上德国制造业的脊梁。2026年逆差台阶式抬升与200天配额同时发生，说明政策工具正在追一个已经换形的目标。德国丢掉的三成岗位在汽车，七成在别处；研发与预算却仍把筹码压在旧柱子上。数汽车容易，改预算难，这就是问题的全部。</p>
+<p class="tcap">口径提示：全文数据截止2026年12月24日；来源为Eurostat Comext与ext_st_eu27_2020sitc、Destatis、德国联邦就业局、VDA、欧盟实施条例(EU)2026/2614及欧委会DiversifyEU文件。产业与资产含义均属研究材料，非投资建议。</p>
+</section>
+
+<section id="s1">
+<h2><span class="num">SECTION 01</span>一、12月1日，闸门落下</h2>
+<p>五年前在布鲁塞尔说「给中国汽车设进口数量上限」，会被当成关税辩论里的边缘主张。2026年12月1日，它成了生效中的法律。欧盟委员会实施条例(EU)2026/2614于11月23日通过、11月24日刊载官方公报，对进口新型混合动力乘用车实施200天临时保障措施，到2027年6月18日止。覆盖HEV、PHEV以及电动机参与推进的MHEV，对应CN编码8703 40 10、8703 50 00、8703 60 10与8703 70 00。纯电、燃料电池、传统燃油车、二手车和非推进用途微混不在此列。[FACT:欧盟官方公报，2026-11-24]</p>
+<p>工具选得很讲究。配额内维持原有10%最惠国税率，不加征额外税；配额外不能报关入境；未用额度可结转下一期。这不是2024年针对中国纯电的反补贴税，也不是2026年10月发起的全球保障措施调查的延续版本，而是WTO保障措施框架下的国别数量分配。商务部在11月24日回应称保护主义没有出路，同时行业机构被纳入证书环节：中国原产车报关须提交中国机电产品进出口商会签发的《出口配额证书》。[FACT:商务部新闻发布会，2026-11-24；商务部世贸司，2026-12]</p>
+<p>政策转向的刻度不在力度，在工具类别。税可以改变价格，企业能靠分摊、让利、上移配置慢慢消化；数量上限不给缓冲，额度用尽就是一扇关上的门。对习惯用税率模型估值的分析师而言，这是一次需要换坐标系的变化。</p>
+<p>它被讨论的方式另有文章。舆论把它讲成「廉价中国车涌入」与「欧洲企业被中国市场挤出」的双重打击，一个带有强烈情绪的「中国冲击」叙事。叙事有事实底座，但底座的形状与叙事的形状并不一致。接下来三节，把总量、部门和德国三本账逐一摊开。</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">SECTION 02</span>二、配额原文：它管住了什么，放过了什么</h2>
+<p>先看条例的分配表。它不是一张只写给中国的罚单，而是按2025年进口份额划出的九国加一栏名单：份额超过2%的来源地单列，以2025年全年进口为基数上调略超15%，再折算成200天。表1列出全部额度，折算系数的一致性在第八节做实盘核验。</p>
+<table>
+<thead><tr><th>来源地</th><th class="n">200天配额（辆）</th><th class="n">公告年化（辆）</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>中国</td><td class="n red">191,780</td><td class="n">约350,000</td><td>三期86,301／88,219／17,260；较2025年30.2万辆上浮约15.9%</td></tr>
+<tr><td>日本</td><td class="n">170,889</td><td class="n">312,000</td><td>原拟年化25.7万辆，磋商后上调；混动路线长期主角</td></tr>
+<tr><td>土耳其</td><td class="n">126,320</td><td class="n">230,000</td><td>关税同盟关系下的特殊处理</td></tr>
+<tr><td>英国</td><td class="n">105,402</td><td class="n">192,000</td><td>独立贸易政策，本土不设配额</td></tr>
+<tr><td>韩国</td><td class="n">67,924</td><td class="n">124,000</td><td>—</td></tr>
+<tr><td>墨西哥</td><td class="n">34,755</td><td class="n">—</td><td>未公布年化口径</td></tr>
+<tr><td>摩洛哥</td><td class="n">23,954</td><td class="n">—</td><td>—</td></tr>
+<tr><td>塞尔维亚</td><td class="n">19,353</td><td class="n">—</td><td>—</td></tr>
+<tr><td>美国</td><td class="n">18,482</td><td class="n">—</td><td>—</td></tr>
+<tr><td>其他所有国家</td><td class="n">822</td><td class="n">—</td><td>乌克兰、挪威等符合条件者豁免</td></tr>
+<tr><td><b>合计</b></td><td class="n"><b>759,681</b></td><td class="n">—</td><td>中国占25.24%</td></tr>
+</tbody>
+</table>
+<p class="tcap">表1 · 200天临时混动车进口配额分配。来源：欧盟实施条例(EU)2026/2614，2026-11-24刊载；年化值来自欧委会公告口径与行业解读，合计与占比为本文复算。</p>
+
+<figure>
+<svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="各来源地200天混动车配额横向条形图">
+<rect width="680" height="270" fill="#fff"/>
+<text x="16" y="22" font-family="Arial,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#151a1f">图1 · 200天配额按来源地分布（辆，按数值降序）</text>
+<line x1="140" y1="38" x2="140" y2="238" stroke="#d9d3c7"/>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="11" fill="#3d4550">
+<text x="132" y="58" text-anchor="end">中国</text><rect x="140" y="46" width="340" height="14" fill="#a3312a"/><text x="488" y="58" fill="#a3312a" font-weight="700">191,780</text>
+<text x="132" y="78" text-anchor="end">日本</text><rect x="140" y="66" width="303" height="14" fill="#23415f"/><text x="451" y="78">170,889</text>
+<text x="132" y="98" text-anchor="end">土耳其</text><rect x="140" y="86" width="224" height="14" fill="#4a6b88"/><text x="372" y="98">126,320</text>
+<text x="132" y="118" text-anchor="end">英国</text><rect x="140" y="106" width="187" height="14" fill="#4a6b88"/><text x="335" y="118">105,402</text>
+<text x="132" y="138" text-anchor="end">韩国</text><rect x="140" y="126" width="120" height="14" fill="#7d97ab"/><text x="268" y="138">67,924</text>
+<text x="132" y="158" text-anchor="end">墨西哥</text><rect x="140" y="146" width="62" height="14" fill="#7d97ab"/><text x="210" y="158">34,755</text>
+<text x="132" y="178" text-anchor="end">摩洛哥</text><rect x="140" y="166" width="42" height="14" fill="#9aaebc"/><text x="190" y="178">23,954</text>
+<text x="132" y="198" text-anchor="end">塞尔维亚</text><rect x="140" y="186" width="34" height="14" fill="#9aaebc"/><text x="182" y="198">19,353</text>
+<text x="132" y="218" text-anchor="end">美国</text><rect x="140" y="206" width="33" height="14" fill="#9aaebc"/><text x="181" y="218">18,482</text>
+<text x="132" y="238" text-anchor="end">其他合计</text><rect x="140" y="226" width="3" height="14" fill="#c9d3dc"/><text x="150" y="238">822</text>
+</g>
+<text x="140" y="256" font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280">中国居首但仅占25.24%；日本、土耳其、英国、韩国同受数量上限约束。来源：(EU)2026/2614，2026-11-24。</text>
+</svg>
+<figcaption>图1 · 九个单列来源地与其他合计的200天配额。中国份额最大，却不是唯一被限额的来源地；把配额读成单向措施，会在第一步就误判政策方向。</figcaption>
+</figure>
+
+<h3>三期额度与工具比较</h3>
+<p>中国191,780辆并不是一次性放行，而是拆成三期：86,301辆、88,219辆、17,260辆。前两期体量接近，第三期骤降到前两期的约五分之一。按季度管理、未用额度可结转下一期的规则，前两期没用完的额度可以缓冲第三期的紧俏，但缓冲不改变200天总量。真正需要算的是消耗速度：2026年前10个月中国混动车对欧出口75.61万辆，月均约7.56万辆；折合年化35万辆对应月均约2.92万辆，约为前10个月月均水平的39%。[FACT:中国海关数据，经商务部世贸司与行业解读转述，2026-12]</p>
+<p>这组对比把「配额仅覆盖预计出口数量约四成」的说法坐实了一半。2025年自华混动进口30.2万辆，年化35万辆比它高15.9%，看起来宽松；但2025年7月至2026年6月的近12个月进口已达48.66万辆，占欧盟混动进口34%，年化35万辆比这个运行水平低约28%。基数选2025全年还是选近12个月，会得出完全相反的松紧判断。法规采用2025全年基数，企业排产却按近12个月的运行速度，两者之间的落差就是2027年上半年渠道要消化的库存与订单压力。[FACT:欧委会调查期数据与Eurostat近12个月口径，2026-11]</p>
+<p>把配额与三种相邻工具并排，各自的定价含义更清楚。反补贴税是价格工具，中国企业可以通过本地化分摊、产品上移与终端让利消化一部分，利润受损但量未必掉；最低进口价格承诺是价格下限，容易被车型结构绕开；保障措施下的国别配额是数量硬顶，额度用尽即无法报关，未用结转只平滑节奏，不增加总量。三者对企业估值的影响落点不同：税看毛利率，价格承诺看产品结构与合规成本，配额看交付节奏与产能利用率。用其中一种的模型去估另一种，结论会系统偏移。</p>
+<p>四条执行细则，比总额更能说明政策的真实形状。第一，调查期为2025年7月至2026年6月，欧盟混动车进口142.4万辆，较2023年的95.8万辆增长49%；同期自华进口从4.6万辆升至48.7万辆，接近十倍。欧委会在评估材料中给出的核心论据是产能利用率：中国混动年产能约为实际产量的两倍，利用率约43%，单纯加税可能被车企自行吸收。[FACT:欧委会保障措施评估材料，经商务部世贸司与行业解读转述，2026-12]</p>
+<p>第二，原产地按非优惠规则判定，只有欧盟境内完成实质性整车生产才跳出配额。第三国散件简单组装、换口岸转运，仍占中国额度。第三，配额管的是整车跨境，不管欧盟本地生产。第四，临时措施到2027年6月18日到期，是否转为长期仍待最终裁定；中欧磋商口径含首年35万辆、此后每年递增约6%的谅解。</p>
+<p>这四条合起来，推翻了「配额＝保护德国本土车企」的直觉。德国车企在欧盟本土生产，本就不占配额；它们真正被挤压的是在中国市场的份额与对华出口，而那是数量闸门管不到的另一笔账。日本车企被纳入17.1万辆（年化31.2万）的同一把尺子，混动正是它们几十年的护城河。政策挡住的不是某一家公司的车，是「跨境整车」这个形态本身。</p>
+<p>于是结果带着一点反讽：数量上限没有把中国车留在门外，它给中国产能发了一张前往欧洲的搬家通知。比亚迪匈牙利塞格德规划年产30万辆，零跑借Stellantis西班牙萨拉戈萨工厂于2026年10月投产，奇瑞接手巴塞罗那旧厂，小鹏与麦格纳在奥地利合作。2026至2028年恰好是这批产能的投产窗口，也恰好覆盖临时措施到期后的最终裁定。谁先在欧盟境内落成实质性整车生产，谁先拿回数量弹性。</p>
+</section>
+<section id="s3">
+<h2><span class="num">SECTION 03</span>三、总量账：占比没动，逆差动了</h2>
+<p>把「中国冲击」当总量现象来检验，第一步是查占比。Eurostat Comext的官方事实表给出一组干净的年度数：2020年欧盟自中国进口3,849.70亿欧元，对华出口2,027.86亿欧元；2025年进口5,599.90亿欧元，出口1,994.32亿欧元。进口涨45.5%，出口跌1.7%，对华逆差从1,821.84亿扩大到3,605.58亿，接近翻倍。同期欧盟自域外总进口从17,151.19亿增至25,170.54亿，涨46.8%。[FACT:Eurostat Comext Factsheet，2026年更新]</p>
+<table>
+<thead><tr><th>指标</th><th class="n">2020年</th><th class="n">2025年</th><th class="n">变化</th></tr></thead>
+<tbody>
+<tr><td>欧盟自中国进口（百万欧元）</td><td class="n">384,970</td><td class="n">559,990</td><td class="n red">＋45.5%</td></tr>
+<tr><td>欧盟对中国出口（百万欧元）</td><td class="n">202,786</td><td class="n">199,432</td><td class="n">−1.7%</td></tr>
+<tr><td>对华贸易差额（百万欧元）</td><td class="n">−182,184</td><td class="n">−360,558</td><td class="n red">逆差扩大97.9%</td></tr>
+<tr><td>欧盟域外总进口（百万欧元）</td><td class="n">1,715,119</td><td class="n">2,517,054</td><td class="n">＋46.8%</td></tr>
+<tr><td>中国占欧盟域外进口比重</td><td class="n">22.4%</td><td class="n">22.2%</td><td class="n">−0.2个百分点</td></tr>
+</tbody>
+</table>
+<p class="tcap">表2 · 欧盟与中国货物贸易，2020与2025。来源：Eurostat Comext Factsheet（Statistical regime 4），数据库2026年更新。</p>
+
+<p>进口增速比域外总增速低1.3个百分点，占比因此微降0.2个百分点。这就是「总量上没有异常」的全部依据。它足够结实，却也只覆盖五年。若把窗口拉长到2015年，欧盟自华进口从2,950亿增至5,600亿，增长约90%，对华出口从1,450亿增至1,994亿，增长约38%。十年尺度上的剪刀差比五年明显得多；2020年是疫情低基数年，域外总进口当年下滑11.6%，拿它做起点，天然会压低中国的相对增幅。</p>
+<p>口径差也该摊开讲。中文转述的母稿用5,740亿欧元，德国央行第一副行长Mauderer在2026年秋的演讲中同样用「超过5,740亿欧元」，欧委会贸易执法官2026年10月1日给的是约5,710亿欧元。Eurostat Comext是5,599.90亿，欧洲议会研究局EPRS与欧盟中国商会引述的另一套口径为5,713亿、双边总额7,708亿，同比增3.5%，逆差约3,720亿、同比扩大17%。[FACT:Eurostat Comext；欧洲议会EPRS，2026；欧盟中国商会，2026-12-11]</p>
+<table>
+<thead><tr><th>来源</th><th class="n">2025年自华进口</th><th>差异与口径</th></tr></thead>
+<tbody>
+<tr><td>Eurostat Comext Factsheet</td><td class="n">5,599.90亿欧元</td><td>本文基准；进口同比＋6.5%，出口同比−6.6%</td></tr>
+<tr><td>欧盟委员会贸易执法官（2026-10-01）</td><td class="n">约5,710亿欧元</td><td>较基准高约110亿，疑含香港转口或统计制度差异</td></tr>
+<tr><td>欧盟中国商会引Eurostat（2026-12-11）</td><td class="n">5,713亿欧元</td><td>EU27对中国（除香港）口径，数据库更新2026-08-14</td></tr>
+<tr><td>德国央行Mauderer／Demarais母稿</td><td class="n">5,740亿欧元以上</td><td>较基准高约140亿（2.5%），官方未给逐项调节表</td></tr>
+</tbody>
+</table>
+<p class="tcap">表3 · 2025年欧盟自华进口的并存口径。差异约2.5%，不改变「占比横盘」的方向判断；结论取方向不取小数。</p>
+
+<figure>
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2015至2025年欧盟自华进口与对华出口走势图">
+<rect width="680" height="260" fill="#fff"/>
+<text x="16" y="22" font-family="Arial,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#151a1f">图2 · 欧盟对华贸易的剪刀差，2015–2025（十亿欧元）</text>
+<line x1="56" y1="210" x2="650" y2="210" stroke="#9aa2ab"/>
+<line x1="56" y1="40" x2="56" y2="210" stroke="#9aa2ab"/>
+<g stroke="#e8e4dc" stroke-width="1">
+<line x1="56" y1="167" x2="650" y2="167"/><line x1="56" y1="124" x2="650" y2="124"/><line x1="56" y1="81" x2="650" y2="81"/>
+</g>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280" text-anchor="end">
+<text x="50" y="213">0</text><text x="50" y="170">150</text><text x="50" y="127">300</text><text x="50" y="84">450</text><text x="50" y="43">600</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle">
+<text x="90" y="226">2015</text><text x="146" y="226">2016</text><text x="202" y="226">2017</text><text x="258" y="226">2018</text><text x="314" y="226">2019</text><text x="370" y="226">2020</text><text x="426" y="226">2021</text><text x="482" y="226">2022</text><text x="538" y="226">2023</text><text x="594" y="226">2024</text><text x="640" y="226">2025</text>
+</g>
+<polyline fill="none" stroke="#a3312a" stroke-width="2.6" points="90,183 146,181 202,175 258,168 314,161 370,158 426,133 482,96 538,133 594,132 640,121"/>
+<polyline fill="none" stroke="#23415f" stroke-width="2.4" points="90,195 146,193 202,187 258,184 314,181 370,179 426,172 482,168 538,172 594,175 640,178"/>
+<g fill="#a3312a"><circle cx="90" cy="183" r="2.6"/><circle cx="370" cy="158" r="2.6"/><circle cx="482" cy="96" r="2.6"/><circle cx="640" cy="121" r="3.4"/></g>
+<g fill="#23415f"><circle cx="90" cy="195" r="2.6"/><circle cx="370" cy="179" r="2.6"/><circle cx="640" cy="178" r="3.4"/></g>
+<rect x="520" y="34" width="10" height="3" fill="#a3312a"/><text x="535" y="38" font-family="Arial,Microsoft YaHei,sans-serif" font-size="10" fill="#3d4550">自华进口</text>
+<rect x="520" y="49" width="10" height="3" fill="#23415f"/><text x="535" y="53" font-family="Arial,Microsoft YaHei,sans-serif" font-size="10" fill="#3d4550">对华出口</text>
+<text x="16" y="248" font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280">来源：Eurostat Comext Factsheet（2015–2024为图表取整读数，2020与2025为精确值），2026年更新；2024由2025及官方同比派生。</text>
+</svg>
+<figcaption>图2 · 十年尺度上，进口线一路抬升，出口线几乎横着走。2022年能源价格把进口顶出尖峰，2023年回落，2025年再创高；把起点放在2020年，等于把最平缓的一段截出来看。</figcaption>
+</figure>
+
+<p>窗口之外还有更要紧的2026年。Eurostat在2026年11月26日发布的数据显示，第三季度欧盟自中国进口1,630亿欧元，占全部进口22.3%，同比增14.0%；对华出口491亿欧元，同比微降0.1%；单季逆差1,140亿欧元，创季度序列最高纪录。按2026年11月26日最新修订口径，第一季度进口1,515亿、出口474亿、逆差1,041亿；第二季度进口1,590亿、出口504亿、逆差1,086亿。三个季度连成一条向上斜线，而且把欧盟整体货物贸易从2025年第三季度的顺差推成2026年第三季度的逆差。[FACT:Eurostat ddn-20261126-1、ddn-20260826-1，2026-11-26／08-26]</p>
+<p>把2024年第一季度放进对照会更清楚。当时自华进口1,223亿欧元，对华出口562亿，逆差661亿；到2026年第一季度，逆差1,041亿，两年扩大57.4%。再从2026年第一季度走到第三季度，两个季度逆差增加98亿，增幅9.4%；同期进口增加114亿，出口增加17亿，进口贡献了116.9%的逆差扩张，出口只抵消16.9%。这不是出口塌陷的故事，是进口在2026年一季度完成一次台阶式抬升、随后高位继续走宽的故事。</p>
+<p>口径统一之后，一个更重要的判断浮出来：2026年的逆差不是从三季度才开始加速，而是一季度就完成了台阶式跃升。2024Q1至2026Q1的两年增量380亿，占2024Q1至2026Q3全部增量478亿的79.5%；Q1之后两个季度只贡献98亿，不到总增量的21%。配额讨论最热的时候，贸易账已经先走完大部分位移。把政策时点与统计时点对齐，才能看清配额是在追赶既成事实，而不是制造了它。</p>
+<figure>
+<svg viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="欧盟对华季度逆差变化图">
+<rect width="680" height="235" fill="#fff"/>
+<text x="16" y="22" font-family="Arial,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#151a1f">图3 · 欧盟对华季度逆差：台阶式抬升（季调，十亿欧元）</text>
+<line x1="56" y1="190" x2="640" y2="190" stroke="#9aa2ab"/>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="10.5" fill="#3d4550" text-anchor="middle">
+<text x="130" y="120">66.0</text><text x="290" y="83">104.1</text><text x="450" y="79">108.6</text><text x="610" y="74">113.9</text>
+</g>
+<g fill="#23415f">
+<rect x="95" y="126" width="70" height="64"/><rect x="255" y="89" width="70" height="101"/><rect x="415" y="85" width="70" height="105"/>
+</g>
+<rect x="575" y="80" width="70" height="110" fill="#a3312a"/>
+<g font-family="Arial,sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">
+<text x="130" y="205">2024Q1</text><text x="290" y="205">2026Q1</text><text x="450" y="205">2026Q2</text><text x="610" y="205">2026Q3</text>
+</g>
+<text x="16" y="224" font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280">来源：Eurostat Statistics Explained（2026年11月提取）、ddn-20261126-1；柱高按逆差绝对值从零起算。</text>
+</svg>
+<figcaption>图3 · 2024Q1至2026Q1两年增380亿，2026Q1至Q3两个季度再增98亿。台阶发生在2026年一季度，之后是高位抬升，不是持续加速；五年窗口的「横盘」与2026年的台阶，被不同统计区间切开。</figcaption>
+</figure>
+
+<h3>把欧盟放进五个伙伴中间</h3>
+<p>单看对华逆差容易夸大它的分量，放进伙伴表就清楚得多。2026年第三季度，欧盟自中国进口1,630亿欧元，占全部进口22.3%，同比增14.0%；美国1,009亿，占13.8%，同比增10.2%；英国437亿，占6.0%，同比增7.0%；瑞士393亿，占5.4%，同比增12.4%；挪威346亿，占4.7%，同比增46.5%。五个来源地全部增长，挪威增速最快，中国增量最大。[FACT:Eurostat ddn-20261126-1，2026-11-26]</p>
+<p>出口侧秩序不同。第三季度欧盟对美国出口1,370亿欧元，占19.7%，同比增4.8%；对英国942亿，占13.6%，同比增8.9%；对瑞士610亿，占8.8%，同比增12.9%；对中国491亿，占7.1%，同比微降0.1%；对土耳其283亿，占4.1%，同比增2.2%。与2021年第一季度相比，欧盟对美国出口的累计增幅比对华出口高45个百分点，对其余地区高38个百分点，对华出口相对落后13个百分点。这组对照把「中国挤占」还原成一件更朴素的事：欧盟出口的增量去了大西洋方向，对华出口长期横在每月500亿欧元上下。[FACT:Eurostat Statistics Explained，2026年11月提取]</p>
+<p>再看总量平衡。2026年第三季度欧盟自域外进口7,300亿欧元，出口6,940亿，整体货物贸易从2025年第三季度的顺差转为逆差。Eurostat新闻稿直接点名：对华逆差与对挪威逆差扩大，是把整体差额翻过去的两个推手。换言之，中国这一栏不只是双边新闻，它已经改写了欧盟对外收支的符号。这也解释了为什么布鲁塞尔在2026年冬季密集启用数量工具：压力不来自某一个行业的游说，来自总账。</p>
+<p>口径上仍要留一道防范。荷兰的鹿特丹效应会让经鹿特丹港进入欧盟、再转运至其他成员国的货物按荷兰进口记录，抬高荷兰在域外进口中的比重。SITC分产品与HS分产品两套分类也不完全可加总。本文所有比较都在Eurostat同一发布内完成，不跨数据库硬拼，也不把同比增速反推值写成官方公布值。</p>
+<p>德国央行2026年12月月报据此主张定向贸易措施，而不是泛化限制。理由是广泛限制会先抬升欧洲制造商的投入成本，再招致对等报复。德国联邦经济部经济顾问委员会同年10月的评估说得更直白：德国工业自2018年以来的下滑，主因是区位因素与成本负担，不宜把经济安全等同于闭关自守。这两份文件来自德国官方经济部门，与「用配额救德国制造」的流行说法正好拧着。</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">SECTION 04</span>四、部门账：增量刚好落在四根柱子上</h2>
+<p>总量占比横盘，不等于部门结构平静。Eurostat Comext按SITC分类给出的2025年自华进口结构里，第7类机械与运输设备3,047.13亿欧元，占54.4%；第8类杂项制品1,219.49亿，占21.8%；第6类按原料分类的制成品631.37亿，占11.3%；第5类化学品549.32亿，占9.8%。四类合计5,447.31亿，占自华进口97.3%。其中第7类一项就过半，而且它恰是德国工业最厚的那层地基。[FACT:Eurostat Comext Factsheet，2026年更新]</p>
+<p>把2026年前三季度按HS口径的产品增量叠上去，形状更硬。自华进口增长最多的三组是电气设备＋137亿欧元、车辆及零部件＋119亿、机械及机械零部件＋66亿；有机化学品反而减少27亿。对华出口变化则是机械及零部件−31亿、车辆及零部件−43亿，只有药品逆势增加39亿。一边在电气、车辆、机械上双向拉开，一边在药品上守住顺差，这不叫全行业冲击，叫特定供应链上的攻守换位。[FACT:Eurostat Statistics Explained，数据提取2026年11月]</p>
+<table>
+<thead><tr><th>产品组（HS口径）</th><th class="n">2026年前三季度自华进口变化</th><th class="n">2026年前三季度对华出口变化</th></tr></thead>
+<tbody>
+<tr><td>电气设备</td><td class="n red">＋137亿欧元</td><td class="n">—</td></tr>
+<tr><td>车辆及零部件</td><td class="n red">＋119亿欧元</td><td class="n red">−43亿欧元</td></tr>
+<tr><td>机械及机械零部件</td><td class="n red">＋66亿欧元</td><td class="n red">−31亿欧元</td></tr>
+<tr><td>药品</td><td class="n">—</td><td class="n">＋39亿欧元</td></tr>
+<tr><td>有机化学品</td><td class="n">−27亿欧元</td><td class="n">—</td></tr>
+</tbody>
+</table>
+<p class="tcap">表4 · 2026年前三季度中欧分产品贸易变化，十亿欧元四舍五入。来源：Eurostat Statistics Explained「EU trade with China - latest developments」，2026年11月提取。</p>
+
+<p>德国联邦统计局与deutschland.de列出的德国工业四大支柱，正是汽车、机械制造、化学、电子电气。2025年制造业占德国经济总增加值19.4%，高于欧盟27国均值15.8%，也高于波兰16.9%、意大利16.7%、西班牙11.7%、法国11.2%。作者Agathe Demarais在英文母稿中称，中国进口增量三分之二落在电子电气、机械、化工、汽车四个行业，这四业贡献德国制造业增加值一半以上，其他成员国约三成。这一「过半／三成」的逐年官方拆分表未见公开明细，本文按作者口径引用，不自行复算；但德国四大支柱与进口增量集中部门的重叠，方向上无需争议。</p>
+<div class="pull">所谓「中国冲击」，在总量上是平静的，在部门上是尖锐的。它击中的不是欧盟的平均行业，而是德国制造业的平均行业。把这句话再压缩一次：外部压力是真的，压力落在哪里，由本国几十年的资产配置决定。</div>
+<p>这里还藏一个时间差。欧盟汽车业在电动化轨道上转型迟缓，不是2026年才发生的事。2005年大众放弃混动、押注清洁柴油。2015年柴油门爆发。2016年转向纯电，同年约38.6%的销量来自中国。2021年欧委会提出2035年新车二氧化碳减排100%，2023年正式采纳，制度性地关上了混动在欧盟的合法性窗口。2025年12月在德国压力下放宽至90%，2026年11月欧洲议会环境委员会进一步讨论87.5%并给欧盟产低碳钢7.5%抵扣。规则松了，五年产品周期却已经错过。</p>
+<p>中国车企没有停在原地。2026年前10个月，比亚迪在欧盟注册23.7万辆、同比增长150.8%，零跑8.5万辆、同比增长374.8%；欧盟纯电车份额从16.4%升至23.4%。2026年1至9月，在跟踪的93个市场里有39个市场的中国品牌份额超过日本品牌，其中包含欧洲8国；德国市场上中国品牌6%首次超过日本品牌5%。[FACT:本库《中国EV支援37兆円》底稿汇总的行业注册数据，2026-12]</p>
+<p>于是欧盟在2026年11月掏出配额，对着混动车这一格落下数量闸门。可混动只是当前增量最快的一格，不是德国病灶的根。把部门账读到这里，就该翻到德国自己的就业账。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">SECTION 05</span>五、德国账：三成与七成</h2>
+<p>关于德国制造业的流失，最常被引用的一句话是「汽车业把德国拖垮了」。用两套互相独立的官方口径复核，这句话只对三成。</p>
+<p>第一套来自德国联邦就业局。2025年制造业社保缴费就业减少17.7万人，其中汽车及汽车零部件制造减少5.2万人，金属制品减少2.4万人，机械工程减少2.8万人；全经济就业净减10.8万人，其他部门没能把制造业的空缺补回来。汽车及零部件占制造业净减幅的29.38%。[FACT:Bundesagentur für Arbeit，2026-26新闻稿]</p>
+<p>第二套来自德国联邦统计局2026年8月14日发布的2026年上半年数据。制造业就业529万人，同比减少14.41万人，降幅2.7%。汽车工业69.15万人，同比减少4.23万人，降幅5.8%，为2005年以来最低；在雇员超过20万人的大型工业行业里降幅最大。汽车业占制造业净减幅的29.35%。两套口径相差0.024个百分点。[FACT:Destatis，2026-08-14]</p>
+<table>
+<thead><tr><th>指标</th><th class="n">2025年度（联邦就业局）</th><th class="n">2026H1（联邦统计局）</th></tr></thead>
+<tbody>
+<tr><td>制造业就业净变化</td><td class="n">−177,000人</td><td class="n">−144,100人（至529万人）</td></tr>
+<tr><td>汽车业就业净变化</td><td class="n">−52,000人</td><td class="n">−42,300人（至69.15万人）</td></tr>
+<tr><td>汽车业占制造业净减幅</td><td class="n red">29.38%</td><td class="n red">29.35%</td></tr>
+<tr><td>非汽车制造业占净减幅</td><td class="n">70.62%</td><td class="n">70.65%</td></tr>
+<tr><td>其他受影响部门</td><td class="n">金属制品−24,000；机械−28,000</td><td class="n">金属制品−3.8%；化学−3.6%；电气−3.4%；机械−2.7%</td></tr>
+</tbody>
+</table>
+<p class="tcap">表5 · 两套独立口径下的德国制造业岗位分解。两者统计定义不同，不可直接相减；用占比做交叉验证则高度吻合。</p>
+
+<p>汽车业内部还可以再切一刀。2026年上半年，汽车及发动机制造42.92万人，同比降6.1%；零部件及配件21.95万人，同比降7.6%；车身、车厢及挂车4.28万人，同比增10%。用这三个分项和各自同比增速反推上一年基数，加总变化为−42,045人，与官方公布的汽车业整体−42,300人只差255人，占官方降幅0.60%。统计四舍五入能解释这点误差，分项与总量对得上。</p>
+<p>更刺眼的是供应商。VDA与Destatis的年度数据显示，2025年德国汽车工业年均就业从772,949人降至731,928人，减少41,021人，降幅5.31%。分部门看，整车制造从465,277人降至455,634人，降2.1%；挂车与车身从40,861人降至39,073人，降4.4%。零部件及配件从266,810人降至237,221人，降11.1%，回落至1994年以来低位。零部件一项就贡献了全行业降幅的72.13%。整车厂还能靠海外工厂与产品结构缓冲，一级供应商没有这层壳。</p>
+<figure>
+<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="德国制造业减员三成与七成分解图">
+<rect width="680" height="250" fill="#fff"/>
+<text x="16" y="22" font-family="Arial,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#151a1f">图4 · 德国制造业减员的构成：汽车三成，其余七成</text>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="11" fill="#3d4550">
+<text x="16" y="56">2025年度（社保缴费口径，净减177,000人）</text>
+<rect x="16" y="64" width="192" height="26" fill="#a3312a"/><rect x="208" y="64" width="456" height="26" fill="#23415f"/>
+<text x="112" y="82" text-anchor="middle" fill="#fff" font-weight="700">29.38%</text><text x="436" y="82" text-anchor="middle" fill="#fff" font-weight="700">70.62%</text>
+<text x="16" y="122">2026上半年（就业人数口径，净减144,100人）</text>
+<rect x="16" y="130" width="192" height="26" fill="#a3312a"/><rect x="208" y="130" width="456" height="26" fill="#23415f"/>
+<text x="112" y="148" text-anchor="middle" fill="#fff" font-weight="700">29.35%</text><text x="436" y="148" text-anchor="middle" fill="#fff" font-weight="700">70.65%</text>
+</g>
+<rect x="16" y="178" width="10" height="10" fill="#a3312a"/><text x="32" y="187" font-family="Arial,Microsoft YaHei,sans-serif" font-size="10.5" fill="#3d4550">汽车及零部件</text>
+<rect x="150" y="178" width="10" height="10" fill="#23415f"/><text x="166" y="187" font-family="Arial,Microsoft YaHei,sans-serif" font-size="10.5" fill="#3d4550">非汽车制造业（金属、机械、化工、电气等）</text>
+<text x="16" y="216" font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280">来源：德国联邦就业局2026-26新闻稿；Destatis 2026-08-14发布。两套口径定义不同，占比却相差0.024个百分点。</text>
+<text x="16" y="234" font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280">含义：把德国制造的全部失血记在汽车头上，会漏掉七成以上的岗位。</text>
+</svg>
+<figcaption>图4 · 两份独立统计给出同一个三成与七成。汽车是最大的单一伤口，不是全部伤口；非汽车制造业的收缩更符合区位成本与能源价格解释。</figcaption>
+</figure>
+
+<h3>企业账本上的侧证</h3>
+<p>宏观就业之外，企业层面的决定更直白。大众集团协议裁员5万个岗位，目标在2030年前实现年净成本节约超过60亿欧元；博世宣布汽车部门裁员超过两万。VDA在2026年5月估计，到2035年德国汽车业累计流失岗位可达22.5万个，而2019至2025年已经消失约10万个。这些决定发生在中国混动配额落地之前，动力是电动化转型与成本结构，不是某一年的进口数字。[FACT:VDA 2026-05预测；企业公开协议与本库第239篇]</p>
+<p>对华贸易账同样要拆开看。2025年德国对华出口818亿欧元、同比下降9.3%，进口1,712亿欧元，逆差约893亿欧元。2026年1至9月，德国对华出口534亿欧元、同比下降13%，进口接近1,450亿欧元、同比增长10%。[FACT:Destatis／荣鼎；德国央行Mauderer演讲，2026]把德国对华出口的回落全部算成「被中国市场挤出」，忽略了同期欧洲工业整体出口周期与德国产品竞争力在电动化轨道上的失速；把进口增长全部算成「冲击」，也忽略了德国制造商本身在中国供应链里的中间品与设备出口。</p>
+<p>还有一个容易被漏掉的对称项：欧盟对华服务贸易长期顺差。2025年欧盟对华服务出口670.8亿欧元，顺差约213.3亿欧元，在电信计算机服务与特许使用费上优势明显；中国对欧盟直接投资2025年流量121.7亿美元，同比增长106.9%，截至年末中资企业在欧盟27国设立直接投资企业超过3,200家，雇用外方员工超过21.5万人。[FACT:欧盟中国商会与罗兰贝格报告，2026-12-11，引Eurostat与商务部数据]把货物逆差单独抽出来当作「利益失衡」的全部证据，会漏掉服务、投资、就业与产业链分工四本账。这不是替配额辩护，而是给「冲击」这个词加上应有的边界。</p>
+<p>这组数字把因果链拆开了一半。德国汽车业就业从2011年水平继续回落，与电动化转型失速高度相关；可金属制品、化学、电气、机械同步减员，发生在进口激增之前或与它并行，很难全部记到同一外部变量账上。Merics在2026年报告里明确写了一句：没有可靠数字能把德国工业下滑清晰归因于中国。另有调查显示约五分之一受访德国制造企业已把部分或全部生产迁至海外，较两年前提高8个百分点；2025年德国工业产出仍比2018年低约14%，其中汽车降幅超过20%。[FACT:Merics ETNC 2026；德勤与德国工业联合会联合调查；基尔世界经济研究所]</p>
+<p>所以「德国问题」这个判断成立，成立的方式却比原文更窄：外部竞争照亮了裂缝，没有挖出裂缝。裂缝是能源成本、工资成本、监管摇摆与投资方向共同挖的。接下来的第六节，看钱到底去了哪里。</p>
+</section>
+<section id="s6">
+<h2><span class="num">SECTION 06</span>六、钱去哪了：汽车与奶牛</h2>
+<p>如果德国的病是投资方向，就得看账本上的钱。ACEA《Pocket Guide 2026》与2025欧盟工业研发投资记分牌给出一组硬数：2024年欧盟汽车及零部件研发支出843亿欧元，占欧盟企业研发总额33%，几乎是第二大行业医药生物443亿欧元的两倍；2021至2024年欧洲汽车研发增加180亿欧元。汽车业直接加间接就业1,350万人，直接制造就业占欧盟制造业8.0%，对欧盟GDP贡献超过8%。[FACT:ACEA Pocket Guide 2026]</p>
+<p>德国侧的数据同样来自官方与行业协会。VDA年度表显示，德国汽车工业研发支出2023年584.45亿欧元，2024年594.08亿欧元，增长2%；其中德国境内303.46亿增至313.33亿，境外280.99亿微降至280.75亿。同期有形资产投资从404.95亿增至437.33亿，增长8%，但结构分裂得很干净：境内从153.25亿降至145.54亿，降5%；境外从257.10亿增至291.79亿，增16%。2024年境外研发占比47.26%，境外投资占比66.72%。钱没有少花，是越来越多地花在德国以外。[FACT:VDA Annual Figures，最后修改2026-04-13；原始数据来自Destatis与Stifterverband]</p>
+<p>VDA在2026年4月16日的新闻稿里给出前瞻：德国汽车业整车与供应商2026至2030年研发投入约3,200亿欧元，另有约2,200亿欧元用于工厂改造；并援引德国专利商标局数据称，2025年专利申请量前十位企业全部来自汽车行业。这听上去像一份强心剂，但把两个数字并排，问题就冒出来了：一边是境内有形投资下降5%，一边是未来五年承诺3,200亿欧元研发和2,200亿欧元改造。承诺总额越大，越说明这轮竞争要靠持续投入硬扛，而不是靠一道200天配额喘息。</p>
+<table>
+<thead><tr><th>项目</th><th class="n">数值</th><th>来源与口径</th></tr></thead>
+<tbody>
+<tr><td>欧盟汽车及零部件研发，2024</td><td class="n">843亿欧元</td><td>占企业研发总额33%；医药生物443亿居次；ACEA</td></tr>
+<tr><td>德国汽车业研发，2024</td><td class="n">594.08亿欧元</td><td>境内313.33亿、境外280.75亿；VDA／Stifterverband</td></tr>
+<tr><td>德国汽车业有形资产投资，2024</td><td class="n">437.33亿欧元</td><td>境内145.54亿（−5%）、境外291.79亿（＋16%）；VDA</td></tr>
+<tr><td>德国汽车业2026–2030承诺</td><td class="n">研发约3,200亿欧元</td><td>另有工厂改造约2,200亿欧元；VDA，2026-04-16</td></tr>
+<tr><td>共同农业政策（CAP）</td><td class="n">占欧盟预算近三分之一</td><td>2015–2023年农业补贴相当于农业增加值31%；Demarais</td></tr>
+<tr><td>农业补贴／先进技术补贴强度</td><td class="n">约100倍</td><td>作者粗算，非官方逐年拆分</td></tr>
+</tbody>
+</table>
+<p class="tcap">表6 · 研发与预算的错配坐标。ACEA与VDA为一手行业／官方统计；CAP强度比来自英文母稿，属作者口径，已在附录标注未独立复算。</p>
+
+<p>再看布鲁塞尔自己的预算。共同农业政策占欧盟上年支出近三分之一，改革屡屡受阻。英文母稿给了一个尖锐的对照：2015至2023年，欧盟农业补贴相当于农业部门全部增加值的31%，这个比率约为先进技术产业同一指标的100倍。2028至2034年七年预算谈判正在进行，农业游说有大量存量要守。母稿中段受付费墙限制，这一组数字经中文转述引用，未作独立量化结论；但CAP占预算近三分之一这一点，在欧盟预算公开文件里并不陌生。</p>
+<p>把两张表叠起来，错配就显形了：企业研发的三分之一押在汽车，公共预算的三分之一留给农业。一个押的是正在换轨道的旧支柱，一个守的是增加值占比已经很小的传统部门。前沿产业需要的是长期资本、电网、算力、材料与人才，这些都不是200天配额能变出来的。用布鲁塞尔的数汽车，去替柏林的转型买单，账从根上就不平。</p>
+<figure>
+<svg viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="德国汽车业研发与有形资产投资的境内外分布">
+<rect width="680" height="235" fill="#fff"/>
+<text x="16" y="22" font-family="Arial,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#151a1f">图5 · 钱没有少花，花到了德国以外（十亿欧元）</text>
+<text x="16" y="42" font-family="Arial,Microsoft YaHei,sans-serif" font-size="10" fill="#5d646d">欧盟汽车研发843亿欧元，占企业研发总额33%；共同农业政策占欧盟预算近三分之一。</text>
+<line x1="160" y1="175" x2="640" y2="175" stroke="#9aa2ab"/>
+<g font-family="Arial,sans-serif" font-size="9.5" fill="#6b7280" text-anchor="middle">
+<text x="160" y="190">0</text><text x="320" y="190">20</text><text x="480" y="190">40</text><text x="640" y="190">60</text>
+</g>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="10.5" fill="#3d4550">
+<text x="16" y="86">研发支出 59.4</text>
+<rect x="160" y="70" width="251" height="24" fill="#23415f"/><rect x="411" y="70" width="225" height="24" fill="#a3312a"/>
+<text x="16" y="136">有形投资 43.7</text>
+<rect x="160" y="120" width="116" height="24" fill="#23415f"/><rect x="276" y="120" width="233" height="24" fill="#a3312a"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="9.5" fill="#fff" text-anchor="middle">
+<text x="285" y="86">境内 31.3 (52.7%)</text><text x="523" y="86">境外 28.1 (47.3%)</text>
+<text x="218" y="136">境内 14.6 (33.3%)</text><text x="392" y="136">境外 29.2 (66.7%)</text>
+</g>
+<text x="16" y="225" font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280">来源：VDA Annual Figures 2024；ACEA Pocket Guide 2026；欧委会预算公开文件。</text>
+</svg>
+<figcaption>图5 · 研发、预算与投资三个方向同时被旧结构锁住。德国汽车企业把三分之二有形资产投资放到境外，欧洲本地留下的资本开支更少，配额补不上这道缺口。</figcaption>
+</figure>
+
+<h3>研发强度的竞争坐标</h3>
+<p>把研发占比换成绝对额，竞争格局更清楚。欧盟汽车及零部件2024年843亿欧元研发，几乎等于医药生物443亿的两倍；德国一国汽车研发594.08亿欧元，其中境外280.75亿。同一时期，欧盟在先进计算、电池材料、电力电子设备与工业软件上的公共与私人资本开支分散在多个预算科目里，没有哪一项能像汽车研发那样形成33%的集中度。集中度本身不是缺点，缺点是当技术轨道切换时，资产专用性会把整条研发链锁在旧轨道上。</p>
+<p>本库第239篇用「高资产专用性＋弱合约保护」概括德国汽车工业：发动机、变速箱、产销网络与供应商体系围绕内燃机建了几十年，电动化把价值重心挪到电池、电控与软件，原有资产很难平移。这套结构解释了一个看似矛盾的现象：德国车企并不缺研发钱，2024年研发支出还比2023年多2%，专利申请前十全是汽车企业；可就业连续下滑，零部件供应商一年少11.1%的人。钱投得不少，投的还是旧坐标，新增产出却要按新坐标计。</p>
+<p>预算侧的惯性同理。共同农业政策占欧盟支出近三分之一，2015至2023年农业补贴相当于农业增加值31%，先进技术产业同一比率约为其百分之一。这不是说农业补贴该一刀切，而是说2028至2034年预算谈判里，每多守住一个百分点的存量，前沿产业就少一分可预期的长期资金。企业研发与公共预算在两个不同的账本上，却指向同一个方向：把资源优先给已经成熟、组织良好、选票密集的部门，把不确定留给后来者。</p>
+<p>反照面来自本库另两份底稿。中国在开源模型与Nature Index Share上的持续投入，显示前沿部门的资源集中度本身就是竞争力来源；2009至2023年中国汽车业支援约37兆日元，2026年1至9月在跟踪的93个市场中有39个市场中国品牌份额超过日本品牌。对照之下，欧盟的问题是它把「保护既有部门」的工具做得越来越精细，却没把「资助新部门」的预算做成同等精度的制度。数量工具可以争取时间，时间只有配上资本开支才会变成产能。</p>
+<p>这套错配在第239篇《当老师变成学生》里已有完整时间线。德国车企一边在本土游说放宽二氧化碳目标、保住内燃机存量，一边在监事会里讨论把中国电子电气架构反向引入欧洲，以省下40亿至50亿欧元成本。老师向学生反向拆解，不是新闻；用数量闸门替这场反向工程争取时间，才是新事。</p>
+<p>这里必须留一句分寸话：农业补贴有粮食安全、乡村就业与政治合约的职能，不能简单用产业增加值一除了事；汽车研发也并非全是沉没成本，电池、功率半导体、软件与回收仍有外溢。问题不在某一笔钱该不该花，而在2028至2034年预算谈判里，有没有一个新的科目能把比重真正挪过去。若比重不动，配额每延长一次，未来投资的欠账就多记一年。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">SECTION 07</span>七、数量工具不等于成本曲线</h2>
+<p>对做产业与资产定价的人，这一节只说一件事：配额改变的变量，和关税不一样。反补贴税改变单车到岸成本，车企可以通过供应链分摊、终端让利、产品结构上移把冲击吃掉一部分。配额设的是硬顶，额度用尽即无法报关，未用额度结转也不改变总量。它压缩的是渠道备货、交付节奏与产能利用率，不是单车毛利率。评估相关企业欧洲业务时，配额年份的折价应落在交付量与工厂开工率上，套税率模型会算错地方。[研究材料，非投资建议]</p>
+<p>更麻烦的是原产地这条线。非优惠原产地规则把「第三国散件组装」和「换口岸转运」都堵死，只有欧盟境内实质性整车生产才跳出配额。于是政策把出口逼成投资：中国车企必须把工厂搬进欧盟，本地采购、本地用工、本地认证一并跟上。这是一条比出口更难回头的路，也是布鲁塞尔可能没有充分计价的一条路。2026至2028年匈牙利塞格德、西班牙萨拉戈萨与巴塞罗那、奥地利项目的投产兑现率，会比配额本身更能决定2027年6月之后的格局。</p>
+<p>日本是另一面镜子。170,889辆的200天额度折合年化31.2万辆，欧方原拟年化25.7万辆，磋商后上调。日本车企长期是混动路线的主角，如今被同一把尺子量过。它们在欧盟本土已有产能，混动技术存量厚，短期反而可能比纯整车出口者更从容。这条线索与本库《中国EV支援37兆円》底稿的判断相接：把欧洲市场简单看成「中国对德国」的二元替换，会漏掉第三方的位置。</p>
+<p>工具还在成批出现。2026年10月8日至9日，中欧贸易投资磋商机制第二次例会在北京确认合规、尊重事实、非歧视三原则，并就混动达成谅解。10月30日，欧委会发起混动全球保障措施调查并通报WTO。11月23日至24日，(EU)2026/2614通过并公布。12月9日，欧委会通过DiversifyEU一揽子，包含多元化工具、贸易防御提速与ReadyEU快速反制。12月18日，欧盟联合研究中心报告称2025年欧盟约94%进口稀土永磁体来自中国。大西洋另一侧，2026年12月美国国会通过《联网汽车安全法案》与《2026年出口管制现代化法案》。[FACT:欧委会IP/26/2720及QANDA_26_2721，2026-12-09；JRC报告，2026-12-18]</p>
+<table>
+<thead><tr><th>日期</th><th>事件</th><th>制度含义</th></tr></thead>
+<tbody>
+<tr><td>10月8–9日</td><td>中欧贸易投资磋商机制第二次例会</td><td>配额的谈判前置，确认三原则</td></tr>
+<tr><td>10月30日</td><td>欧委会发起混动全球保障措施调查</td><td>WTO程序启动</td></tr>
+<tr><td>11月23–24日</td><td>通过并公布(EU)2026/2614</td><td>200天数量硬顶落地，12月1日生效</td></tr>
+<tr><td>12月9日</td><td>通过DiversifyEU一揽子</td><td>从个案救济转为常设架构，贸易防御最多提前两个月实施</td></tr>
+<tr><td>12月17–21日</td><td>美方两项汽车与出口管制法案通过</td><td>大西洋两岸同步收紧技术与数据边界</td></tr>
+</tbody>
+</table>
+<p class="tcap">表7 · 2026年10至12月政策时间线。来源：欧委会新闻稿与问答、中国商务部世贸司、公开立法进程；均为公开可核事件。</p>
+
+<p>DiversifyEU的三条线值得单独留档。Diversification Instrument允许欧委会在认定高风险依赖后，混合使用关税或配额、融资限制、需求集中采购与可信伙伴合作，并修订《机动车型式批准条例》与《商业秘密指令》，限制联网车远程访问与敏感车辆数据收集。贸易防御提速让反倾销与反补贴措施比现行时间表最多提前两个月实施，允许立案之初即登记进口；欧委会称现有约260项贸易防御措施保护逾70万个岗位，2026年新立案数几乎增至四倍。ReadyEU建立快速执法与成员国团结机制。官方问答强调工具「国别中立」，但方向无需点名。</p>
+<h3>历史类比：数量工具的三份旧考卷</h3>
+<p>给跨境汽车设数量上限，不是2026年的发明。把过去三份考卷摊开，能看清今天这张卷子大概会怎么判。</p>
+<p>第一份是1981年起的日美汽车自愿出口限制。美方要求日本限制对美整车出口，日方以「自愿」形式接受年度上限。后来的多项研究给出一致的机制：数量上限没有把日本车挡出美国市场，它给在美日系经销商撑起一把价格伞，单车利润上升，出口车型从经济型上移到更大、更贵的级别；同时日本车企把产能搬到美国本土，田纳西、肯塔基、俄亥俄一带陆续落成整车厂。限制期满后，日系在美国的市场份额并未塌回去。数量工具改变的是生产地点与产品结构，不是最终份额。这段历史与本轮(EU)2026/2614的相似处不在政治语境，在激励结构：额度稀缺时，企业先算的是「在哪造」和「造什么」，而不是「卖不卖」。</p>
+<p>第二份是欧盟光伏的最低进口价格承诺与后续保障措施。2013年欧盟与中国就光伏组件达成最低进口价格承诺，2018年又转为保障措施与关税。结果是欧洲下游电站与安装商承受了更高的组件成本，装机节奏受扰；供应侧则通过第三国组装与转口重新组织，政策在数年后先后退出。它留给今天的教训有两条：价格下限会被产品结构与产地重组绕开，数量上限同样会被本地化绕开；而保护上游制造的成本，往往由下游安装、分销与消费者分摊。把这条搬到混动车，就能读懂为什么德国联邦经济部顾问委员会反对泛化限制：欧洲制造商本身也是全球供应链的下游用户。</p>
+<p>第三份是欧盟钢铁进口配额。2018年美国对钢铝加征关税后，欧盟对部分钢材设进口配额以防贸易转移，2021年又改为全球关税配额。公开评估普遍指出，配额把进口来源地重新排了一遍，却没有让欧洲钢铁下游的成本回到保护前的水平；汽车、机械与建筑等用钢行业对价格更敏感，政策收益与成本在不同部门之间不对称。这与本次混动配额的结构同构：整车进口被限额，零部件、电池包与模具仍要跨境流动，欧盟境内的组装厂反而可能因投入成本上升而承压。</p>
+<p>三份考卷的共同判决是：数量工具在短期内有效，中期会诱发产地迁移与产品上移，长期能否改变竞争格局，取决于受保护一方有没有同步完成投资。美国汽车业在1980年代利用VER窗口完成了部分产能与效率调整，欧洲光伏上游却没能在价格伞下建立有竞争力的完整制造链。欧盟混动车这轮会落到哪一端，不取决于200天配额本身，取决于2026至2028年欧洲本土的电池、电驱与软件配套能不能跟上来。历史类比只作机制参照，不作严格计量对照，具体的因果仍需未来数据检验。</p>
+<p>把配额与DiversifyEU并排看，Demarais的批评就有了制度落点：数量工具越用越顺手，预算却仍把近三分之一留给农业，研发仍把三分之一押在汽车。保护工具的精度提高了，投资方向的精度没有变。用本库三变量口径表述：Tute（技术迭代节奏）在欧盟汽车链上偏正，Uncertainty（规则不确定性）因DiversifyEU、2035目标反复与联网车立法叠加上行，Downside（需求与成本下档风险）由能源、工资与产能外迁共同抬升。既定阈值下，Unc≥0.30时信号归零，Down≥0.15时只做防守与清货，不因「配额利好本土车企」而加仓。这与第245篇《别把台海当成霍尔木兹》同构：把政策动作直接翻译成成本曲线，是最常见也最昂贵的一类定价错误。[研究材料，非投资建议]</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">SECTION 08</span>八、实盘核验：Sheppard协议与五道闸门</h2>
+<p>本节用面板计量实盘核验，把上文所有可被数字推翻的判断重跑一遍。方法遵循Sheppard十大框架T1至T10：T1端到端流水线、T2数据边界先行、T3先图后数、T4可复现纪律、T5设定估计检验诊断四步循环、T6简单模型预热、T7目标函数与阈值、T8先正确后优化、T9性能阶梯、T10输出即纪律。执行层按五道闸门G0至G4走完，全部输入为公开一手数据，无模拟观测、无随机占位。</p>
+<h3>G0数据契约与预期方向</h3>
+<p>六组输入各有出处。贸易侧是Eurostat Comext 2015至2025年度序列，以及Eurostat季调季度贸易2024Q1至2026Q3。就业侧是德国联邦就业局2025年度制造业社保缴费就业变化，以及Destatis 2026年上半年制造业与汽车业就业变化。行业与政策侧是VDA年度表2024与2025就业、研发与投资，以及(EU)2026/2614国别配额表。变量定义、样本期、缺失处理与剔除规则均在核验脚本内锁定，随机种子固定。事前写下四条预期方向：进口年度斜率大于出口斜率；2026年逆差显著高于2024Q1基准；汽车业占德国制造业岗位降幅约三成；配额按2025年基数统一上浮约15.9%并按200天折算。</p>
+<h3>模块一：十年剪刀差的斜率检验</h3>
+<p>用2015至2025年11个年度观测做稳健标准误回归，被解释变量依次为自华进口、对华出口、对华逆差，核心解释变量为年份。结果见表8。进口平均每年增加31,845.61百万欧元（t＝8.77，R²＝0.8181），出口平均每年增加6,877.91百万欧元（t＝3.45，R²＝0.6625），逆差平均每年扩大24,967.70百万欧元（t＝7.30，R²＝0.7639）。三条斜率在1%水平上显著，方向与第一、三节叙述一致。</p>
+<table>
+<thead><tr><th>被解释变量</th><th class="n">样本</th><th class="n">年份系数</th><th class="n">稳健标准误</th><th class="n">t值</th><th class="n">p值</th><th class="n">R²</th></tr></thead>
+<tbody>
+<tr><td>自华进口（百万欧元）</td><td class="n">11</td><td class="n">31,845.61</td><td class="n">3,632.93</td><td class="n">8.77</td><td class="n">0.000</td><td class="n">0.8181</td></tr>
+<tr><td>对华出口（百万欧元）</td><td class="n">11</td><td class="n">6,877.91</td><td class="n">1,991.71</td><td class="n">3.45</td><td class="n">0.007</td><td class="n">0.6625</td></tr>
+<tr><td>对华逆差（百万欧元）</td><td class="n">11</td><td class="n">24,967.70</td><td class="n">3,419.43</td><td class="n">7.30</td><td class="n">0.000</td><td class="n">0.7639</td></tr>
+<tr><td>逆差：剔除2020与2022</td><td class="n">9</td><td class="n">22,646.38</td><td class="n">2,504.15</td><td class="n">9.04</td><td class="n">0.000</td><td class="n">0.9259</td></tr>
+<tr><td>逆差：2020–2025子样本</td><td class="n">6</td><td class="n">28,012.06</td><td class="n">9,899.45</td><td class="n">2.83</td><td class="n">0.047</td><td class="n">0.4598</td></tr>
+</tbody>
+</table>
+<p class="tcap">表8 · 欧盟对华贸易年度趋势回归，稳健标准误。全部年度值为Eurostat Comext精确值；子样本结果仅作窗口纪律参照，不夸大显著性。</p>
+<p>G3稳健性做了两道。剔除2020年疫情低基数与2022年能源价格尖峰后，逆差斜率22,646.38百万欧元／年，t＝9.04，拟合优度升至0.9259，方向未变。把窗口收窄到母稿使用的2020至2025年，斜率28,012.06，t＝2.83，p＝0.047，95%置信区间为[526.78，55,497.33]百万欧元，在5%水平上刚好显著。这一行仍要照实呈现：六个观测只有四个自由度，单条斜率不足以支撑结构判断；它能说明方向，却不能替代十年尺度与季度边际。</p>
+<h3>模块二：季度恒等与台阶</h3>
+<p>五个季度观测中，进口减出口与官方逆差绝对值完全一致，最大绝对误差不足0.001亿欧元。2024Q1到2026Q1，逆差从661亿增至1,041亿欧元，增57.4%；2026Q1到Q3，从1,041亿增至1,139亿，增9.4%。同期进口从1,223亿增至1,630亿，出口从562亿降至491亿；其中Q1至Q3进口增加114亿、出口增加17亿，进口贡献116.9%的逆差扩张，出口只抵消16.9%。替代设定改用进口额本身，2024Q1至2026Q1增23.9%，2026Q1至Q3再增7.6%，同样指向进口台阶而非出口塌陷。</p>
+<h3>模块三：三成与七成的两套口径复核</h3>
+<p>2025年度联邦就业局口径，汽车及零部件占制造业减幅29.38%；2026年上半年Destatis口径，汽车业占29.35%，两套口径差0.024个百分点，非汽车制造业占70.65%。2026年上半年汽车业三个分项按各自同比反推上年基数，加总变化−42,045.2人，与官方整体−42,300人相差254.8人，残差占官方降幅0.60%。VDA年度表三分项加总2024年为772,948人、2025年为731,928人，与公布合计分别差1人和0人；零部件降幅29,589人占全行业降幅41,021人的72.13%。所有恒等校验都在四舍五入可解释范围内。</p>
+<h3>模块四：配额分配的比例一致性</h3>
+<p>五个公布年化值的来源地，年化除以200天配额的系数均值为1.82374，标准差0.00237，理论值365／200＝1.82500，偏差不到0.07%。中国200天配额除年化值0.54794，理论200／365＝0.54795。以2025年自华混动进口302,400辆为基数，年化350,000辆上浮15.74%。全部来源地配额合计759,681辆，中国191,780辆占25.24%，日本170,889辆占22.50%。这组结果说明所谓「专门针对某一来源地」的说法在分配公式上站不住，九个来源地共用同一套比例规则。</p>
+<figure>
+<svg viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="年度趋势回归系数与置信区间森林图">
+<rect width="680" height="215" fill="#fff"/>
+<text x="16" y="22" font-family="Arial,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#151a1f">图6 · 年度趋势斜率与95%置信区间（百万欧元／年）</text>
+<line x1="300" y1="38" x2="300" y2="172" stroke="#9aa2ab" stroke-dasharray="3,3"/>
+<line x1="385" y1="38" x2="385" y2="172" stroke="#e5e7eb"/><line x1="471" y1="38" x2="471" y2="172" stroke="#e5e7eb"/><line x1="556" y1="38" x2="556" y2="172" stroke="#e5e7eb"/><line x1="641" y1="38" x2="641" y2="172" stroke="#e5e7eb"/>
+<g font-family="Arial,sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">
+<text x="300" y="186">0</text><text x="385" y="186">10k</text><text x="471" y="186">20k</text><text x="556" y="186">30k</text><text x="641" y="186">40k</text>
+</g>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="10.5" fill="#3d4550">
+<text x="16" y="62">自华进口</text>
+<line x1="501" y1="58" x2="641" y2="58" stroke="#a3312a" stroke-width="2"/><rect x="566" y="52" width="10" height="12" fill="#a3312a"/>
+<text x="16" y="96">对华出口</text>
+<line x1="320" y1="92" x2="397" y2="92" stroke="#23415f" stroke-width="2"/><rect x="354" y="86" width="10" height="12" fill="#23415f"/>
+<text x="16" y="130">对华逆差</text>
+<line x1="447" y1="126" x2="579" y2="126" stroke="#a3312a" stroke-width="2"/><rect x="508" y="120" width="10" height="12" fill="#a3312a"/>
+<text x="16" y="164">逆差（剔除2020／2022）</text>
+<line x1="443" y1="160" x2="544" y2="160" stroke="#23415f" stroke-width="2"/><rect x="488" y="154" width="10" height="12" fill="#23415f"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="9.5" fill="#5d646d" text-anchor="middle">
+<text x="552" y="50">31,846 [23,627; 40,064]</text><text x="358" y="84">6,878 [2,372; 11,383]</text>
+<text x="513" y="118">24,968 [17,232; 32,703]</text><text x="493" y="152">22,646 [16,725; 28,568]</text>
+</g>
+<text x="16" y="205" font-family="Arial,Microsoft YaHei,sans-serif" font-size="9.5" fill="#6b7280">来源：面板计量实盘核验，2015–2025年度Eurostat Comext数据，稳健标准误；四组95%置信区间均不跨零。</text>
+</svg>
+<figcaption>图6 · 进口斜率是出口斜率的4.63倍，剔除异常年份后逆差斜率依旧为正且更紧。十年尺度上的结构性剪刀差，不是母稿五年窗口能否定的。</figcaption>
+</figure>
+
+<h3>G4外部一致性与三态判定</h3>
+<p>第一条，年度进口与逆差斜率方向，与Eurostat Comext 2026年更新一致，判定方向一致。第二条，2026Q3逆差1,140亿欧元创纪录，与Eurostat新闻稿ddn-20261126-1一致，方向一致。第三条，汽车业占德国制造业岗位减幅约三成，与联邦就业局2025年度和Destatis 2026年上半年两套独立发布一致，方向一致。第四条，配额按2025年基数统一上浮约15.9%并按200天折算，与(EU)2026/2614文本及商务部世贸司解读一致，方向一致。第五条，配额公布窗口内的二级市场个股收益，因未接入授权行情源，明确记为无法外部验证，不进入结论链。按纪律，未走G4的结论不得写进对外判断；本报告所有量化结论均来自前四条已过闸门的核验。</p>
+<h3>方法学注释：Sheppard框架逐条落地</h3>
+<p>把十大框架落到这份报告的具体动作上，方便复核。T1端到端流水线对应「数据登记→清洗→图形→估计→稳健性→台账→成稿」七段，每一段都能回到核验脚本与日志。T2数据边界先行，先查缺失、量级与来源时效，把年度精确值与季度修订值分开标注，把原始发布值与最新修订值分开标注，再进入回归。T3先图后数，图1至图6各自回答一个问题：谁被限额、十年斜率怎么走、季度逆差有没有台阶、德国减员由谁构成、钱锁在哪、斜率是否稳健。</p>
+<p>T4可复现纪律要求固定随机种子、锁定参数与保留中间态；本报告固定种子为246，核验脚本与日志随报告归档，换环境重跑应得同一组系数。T5建模四步循环在年度斜率回归上完整走了一遍：设定年份线性趋势、稳健标准误估计、t检验与F检验、剔除异常年份与缩短窗口作诊断。T6两步估计思维体现在先用年度线性趋势给出简单基准，再用季度窗口与国别折算系数核对方向，复杂叙事始终贴着简单基准走。T7优化求解纪律在本篇不涉及数值优化器，但三变量阈值与守门员逻辑按既定参数锁定，不因结论需要临时调阈值。</p>
+<p>T8先正确后优化，先过禁用词、数字一致性与G4闸门，再做A4打印紧凑排版。T9性能阶梯在本篇数据量级下无需并行或向量化加速，样本仅11个年度与10个来源地，朴素最小二乘即为性价比最高方案。T10输出即纪律，表格统一右对齐与千分位，图号表号连续，台账逐条列出「原稿声称｜实盘复算｜判定」，报告不手工抄写任何未进核验脚本的关键系数。</p>
+<h3>数据边界与窗口纪律</h3>
+<p>三项边界须在解读前写明。样本长度上，年度序列11个观测、季度序列5个观测、国别配额10个观测，都属小样本，稳健标准误只能缓解异方差，不能替代更多观测；因此年度回归只作趋势描述，不作因果识别，也不构造事件研究中的异常收益。口径上，Comext与EPRS／欧盟中国商会两套贸易统计存在约2%差异，Destatis与联邦就业局的就业统计定义不同，均不跨口径相减，只用占比与增速做交叉验证。时点上，(EU)2026/2614自12月1日生效，可得的贸易数据只到2026年第三季度，配额的真实流量效果尚未进入统计窗口，任何关于「配额已压低进口」的说法都提前于数据。</p>
+<div class="call">闸门清单：G0数据契约已过；G1可复现脚本已过；G2仅读实际输出、逐项报告系数标准误t值样本量与R²，已过；G3替代设定与异常年份剔除已过；G4外部一致性四条方向一致、一条无法验证且已隔离，已过。归因残差要求小于5%：德国就业分项加总残差0.60%，配额折算系数偏差小于0.07%，均达标；年度贸易趋势属描述性斜率估计，不作因果归因，故不适用因果残差指标。</div>
+</section>
+<section id="s9">
+<h2><span class="num">SECTION 09</span>九、红队压测：五个可能推翻本文的假设</h2>
+<p>一份只挑顺手数字的说法不配叫研究。把本文的核心判断放到红队桌上，最容易被打穿的地方有五处。逐条写清在什么条件下本文会错，比再补三段论证更有用。</p>
+<h3>假设一：2020至2025占比横盘，因此总量无冲击</h3>
+<p>这个判断依赖起点和统计口径。2020年是疫情低基数年，域外总进口当年下滑11.6%；换成2015年起点，自华进口增长约90%，对华出口增长约38%，剪刀差立刻显形。口径上，Comext是5,599.90亿欧元，德国央行与母稿用5,740亿以上，按后者算占比从22.4%升至约22.8%，依然是横盘，但斜率方向反了。2026年又是另一回事：前三季度逆差1,041亿、1,086亿、1,139亿欧元逐季抬升，五年窗口把这道台阶切在门外。本文因此只把「占比横盘」限定在2020至2025年，不拿它回答2026年的问题。</p>
+<h3>假设二：汽车业只占德国制造业减员三成，所以汽车不是主因</h3>
+<p>三成是岗位口径，不是增加值口径，也不是利润口径。汽车业单位岗位资本密集度与增加值高，30%的岗位损失可能对应更高的产出与投资损失；零部件供应商的72.13%降幅还会沿产业链向上传导。反过来说，用三成去否定汽车业的影响同样过头。本文的准确表述是：汽车是最大的单一伤口，非汽车制造业的同步收缩说明病因不止一个，不能把全部失血归给外部竞争。</p>
+<h3>假设三：配额会推动中国车企本地化，且本地化能拿回数量弹性</h3>
+<p>非优惠原产地规则确实只认欧盟境内实质性整车生产，但「承诺建厂」与「实质性整车生产」之间隔着电池包、电驱、认证、工会与审批。匈牙利塞格德规划年产30万辆，西班牙萨拉戈萨2026年10月投产，这些项目的爬坡兑现率无保证；若2027年6月18日临时措施转为长期且门槛提高，本地化也可能被重新定义。本文把2026至2028年投产兑现率列为观察点，不把任何未落地项目当成既成事实。</p>
+<h3>假设四：数量工具不改变成本曲线</h3>
+<p>在配额未用尽时，这条成立；额度接近用尽，配额会变成稀缺资源，证书分配、排期等待与渠道囤货都会产生隐含成本，性质接近一张涨价券。中国机电产品进出口商会签发《出口配额证书》后，额度在出口企业之间的分配方式与透明度，会决定隐性成本由谁承担。这是本文在数量工具上最容易低估的一层，需要在2027年第一期86,301辆的消耗速度出来后复核。</p>
+<h3>假设五：预算结构不动，因为CAP改革受阻</h3>
+<p>2028至2034年七年预算谈判仍在进行，成员国立场并未锁死。若能源价格、防务开支与产业补贴同时挤压农业份额，CAP占比实质低于三分之一，本文「投资方向没变」的判断就需要下调。反过来，若份额守住而前沿产业新增岗位仍停留在四位数，那道裂缝只会更深。</p>
+<h3>±30%情景压测</h3>
+<p>把2026年第三季度1,140亿欧元单季逆差作为基准，上下各拨30%：下档约798亿欧元，仍显著高于2024Q1的661亿，说明「台阶式抬升」判断在30%的负向冲击下不翻。上档约1,482亿欧元，会进一步压缩欧盟内部要求放宽数量工具的缓冲空间，并抬高报复风险。把汽车业占德国制造业减幅29.35%上下拨30%，区间为20.55%至38.16%，无论落在哪一端，非汽车制造业都占六成以上，「德国问题不等于汽车问题」的结构判断同样不翻。情景压测不预测点位，只检验结论是否被单一参数绑架。</p>
+<h3>三变量灯号与情景树</h3>
+<p>把产业事实翻译到本库三变量框架，结论并不复杂。Tute看技术迭代节奏，欧盟汽车链在电动化与软件定义汽车上仍落后于最快的一梯队，但2026年规则放宽与反向引入中国电子电气架构，使迭代方向偏正。Unc看规则不确定性，DiversifyEU常设架构、2035目标反复、200天临时措施到期未定、跨大西洋联网车立法叠加，明显上行。Down看需求与成本下档，能源与工资成本、产能外迁、供应商裁员、2026Q3逆差创纪录共同抬升下档风险。[研究材料，非投资建议]</p>
+<table>
+<thead><tr><th>变量</th><th>方向</th><th>本轮主要依据</th><th>阈值判定</th></tr></thead>
+<tbody>
+<tr><td>Tute（技术迭代）</td><td>偏正</td><td>2035目标放宽至90%，企业反向引入新架构；研发投入仍维持高位</td><td>不触发冻结</td></tr>
+<tr><td>Unc（规则不确定性）</td><td class="n red">上行</td><td>200天临时措施2027-06-18到期未定；DiversifyEU与联网车立法叠加</td><td>按既定口径Unc≥0.30时信号归零</td></tr>
+<tr><td>Down（下档风险）</td><td class="n red">抬升</td><td>制造业与汽车就业连续收缩；境外投资占比66.72%；单季逆差1,140亿欧元</td><td>按既定口径Down≥0.15时只做清货与防守</td></tr>
+</tbody>
+</table>
+<p class="tcap">表11 · 欧盟汽车链三变量方向性评估。阈值沿用本库单一权威口径；本表为方向性灯号，不是可交易信号，研究材料，非投资建议。</p>
+<p>情景树只有两条主路。路径A是2027年6月18日临时措施转为长期保障，年化额度按约6%递增且本地化认定趋严。这条路径下，中国与日本车企的欧盟本地产能兑现率成为决定性变量，欧洲下游制造成本因投入品与整车价格伞继续抬升，CAP与研发占比若不动，产业政策的保护成本会逐年显性化。路径B是临时措施到期后转入谈判与配额管理常态化，数量上限放宽、证书分配透明化，出口恢复弹性，但德国制造业的就业与投资缺口不会因为贸易缓和而自动回填。</p>
+<p>两条路径共同依赖同一个外生变量：2028至2034年欧盟预算与成员国产业基金里的前沿科目占比。若这个占比实质抬升，路径A的窗口才可能转化为产能；若占比不动，路径B只是把下一次数量工具的出现时间往后推。把这条情景树压缩成一句话：额度决定节奏，预算决定结局。</p>
+<h3>四条可证伪的硬指标</h3>
+<p>第一，2027年6月18日临时措施到期后是否转为长期保障措施，以及年化额度是否按约6%递增。第二，2028至2034年欧盟预算中CAP占比是否实质低于三分之一。第三，德国电子、制药等前沿产业就业净增能否从四位数抬升至五位数；2020至2024年该口径仅新增约9,000个岗位，属母稿中段转述数字，待核原文。第四，中国车企欧洲本地工厂2026至2028年投产兑现率，尤其是欧盟境内实质性整车认定的实际进度。四条里若有两条朝相反方向落地，本文的制度判断应当重写。</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">SECTION 10</span>十、结论与一页纸摘要</h2>
+<p>回到开头那句话：布鲁塞尔数错了车。它数的是九个来源地的整车跨境数量，真正决定欧洲制造位置的，是境内能源与工资成本、供应链配套、以及每年写进预算和研发表的钱。配额可以拉长中国车企出海的时间表，却拉不回德国已经减少的32.4万个制造业岗位（2020至2025年国民账户口径）；它能让日本混动车同样排队，却改变不了欧盟企业把33%研发押在汽车、把近三分之一预算留给农业的分配惯性。</p>
+<p>可这篇文章不该被读成「配额无用」。数量工具在短期很有用，它把出口逼成投资，把跨境贸易逼成境内产能，把谈判筹码从税率挪到额度。它的问题不是无效，是药不对症：病灶在资本配置，处方开在报关口。2026年第三季度1,140亿欧元的单季逆差还会继续给布鲁塞尔施加压力，新的数量工具大概率会陆续上来；只要预算和研发表不动，这些工具就会一件叠一件，成本却由欧洲制造商和消费者一起摊。</p>
+<p>给决策者的判断只有三句。第一，区分价格工具与数量工具，配额年份看交付节奏与产能利用率，不看单车毛利率。第二，把本地化当成门槛而非选项，非优惠原产地规则已经把「搬家」写进通行证条件。第三，按三变量灯号防守，Unc≥0.30时信号归零，Down≥0.15时只做清货，不因一纸配额去押注本土车企的估值修复。[研究材料，非投资建议]</p>
+<h3>一页纸：给决策者的八栏摘要</h3>
+<table class="brief">
+<thead><tr><th style="width:16%">栏目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>一句话结论</td><td>总量占比横盘，部门精准击中德国；配额管的是整车跨境，改不了研发与预算的旧分配。</td></tr>
+<tr><td>事件</td><td>(EU)2026/2614自2026年12月1日起实施200天混动车配额，中国191,780辆、日本170,889辆，至2027年6月18日。</td></tr>
+<tr><td>关键假设</td><td>占比横盘限定2020至2025年；2026年逆差台阶式抬升为独立事实；汽车业占德国制造业减员约三成。</td></tr>
+<tr><td>分歧</td><td>母稿5,740亿与Comext5,599.90亿口径差约2.5%；四业占德国制造业增加值过半未获官方逐年拆分；2026Q3逆差创纪录与五年窗口结论不同向。</td></tr>
+<tr><td>催化</td><td>2027年6月18日临时措施到期裁定；2028至2034年欧盟预算谈判；中国车企欧洲工厂2026至2028年投产兑现。</td></tr>
+<tr><td>不做什么</td><td>不用税率模型估配额影响；不把未落地本地工厂当既成事实；不把配额公布窗口的二级市场收益当已验证结论。</td></tr>
+<tr><td>风险</td><td>证书分配隐性成本上升；报复性措施抬高欧洲制造商投入成本；CAP占比若守住，未来投资欠账继续累积。</td></tr>
+<tr><td>纪律</td><td>Unc≥0.30信号归零，Down≥0.15只做清货与防守；研究材料，非投资建议。</td></tr>
+</tbody>
+</table>
+<p class="tcap">表9 · 八栏速览。所有数值均可回溯至正文核验台账与一手来源。</p>
+</section>
+
+<section id="s11">
+<h2><span class="num">APPENDIX</span>十一、附录：数据口径、双账本与来源</h2>
+<h3>双账本三列台账（原稿声称｜实盘复算｜判定）</h3>
+<table>
+<thead><tr><th>项目</th><th>原稿／通行声称</th><th>实盘复算</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>2020–2025自华进口增幅</td><td class="n">＋49%，5,740亿欧元</td><td class="n">＋45.5%，5,599.90亿欧元（Comext）</td><td>方向一致；口径差2.5%</td></tr>
+<tr><td>中国占欧盟域外进口比重</td><td class="n">基本横盘</td><td class="n">22.4%→22.2%，−0.2个百分点</td><td>核实</td></tr>
+<tr><td>2026Q3对华逆差</td><td class="n">1,140亿欧元，创纪录</td><td class="n">1,630−491＝1,139亿，官方约1,140亿</td><td>核实</td></tr>
+<tr><td>德国制造业就业2020→2025</td><td class="n">减少32.4万人</td><td class="n">国民账户758.6万→726.2万，−32.4万</td><td>核实（另有2026H1更新）</td></tr>
+<tr><td>汽车业占德国制造业减员</td><td class="n">未拆分</td><td class="n">2025年29.38%；2026H1为29.35%</td><td>新增实盘核验</td></tr>
+<tr><td>欧盟汽车研发2024</td><td class="n">820亿欧元（母稿中段转述）</td><td class="n">ACEA口径843亿欧元，占企业研发33%</td><td>以ACEA一手口径为准</td></tr>
+<tr><td>中国200天配额与上浮</td><td class="n">191,780辆，上浮约15.9%</td><td class="n">302,400→350,000，＋15.74%；系数1.82374</td><td>核实</td></tr>
+<tr><td>中国在总配额中的份额</td><td class="n">居首</td><td class="n">191,780／759,681＝25.24%</td><td>核实；非独占</td></tr>
+<tr><td>配额公布窗口个股收益</td><td class="n">—</td><td class="n">未接入授权行情源</td><td>无法外部验证，隔离</td></tr>
+</tbody>
+</table>
+<p class="tcap">表10 · 双账本核验台账。判定遵循「方向一致／口径分歧／无法验证」三态，未核项目不进入结论链。</p>
+
+<h3>口径统一约定与分歧的估值含义</h3>
+<p>本报告在全部量化结论中统一采用Eurostat Comext作为贸易基准、Destatis与联邦就业局各自原生口径作为就业基准、ACEA与VDA作为行业研发与投资基准、欧盟官方公报作为配额基准。凡出现并存口径，一律并列展示，不静默择高或择低。这样做的原因不是形式主义：5,599.90亿与5,740亿之间约140亿欧元的差，占2025年自华进口不到2.5%，对「占比横盘」的方向判断没有影响；但若把两套口径混进同一条时间序列，2024到2025年的增速就会凭空多出两个百分点，足以把「温和增长」写成「激增」。</p>
+<p>口径分歧在估值上的含义更大。评估欧洲车企或中国车企欧洲业务时，用哪一套进口口径决定了对市场容量的判断，用哪一套就业口径决定了对成本收缩速度的判断。Destatis 2026年上半年529万制造业就业与联邦就业局2025年12月650万社保缴费就业不可直接相减，前者是就业人数口径，后者是社保缴费就业口径，时点与定义都不同；本报告只用它们各自的同比变化与内部占比做交叉验证，从不拼接成一条长序列。同一纪律也适用于荷兰鹿特丹效应带来的转运重复记录，以及SITC与HS两套商品分类的不可加总。</p>
+<p>反方最强的一条论证值得再写一次。若2026年第三季度1,140亿欧元逆差扩大到1,300亿以上，且配额从混动扩展到纯电与零部件，本文的判断就要收窄。额度稀缺到成为渠道瓶颈时，配额会演化成隐性价格。它产生与关税相似的成本效应，只是成本落在拿不到证书的企业与等待交付的经销商身上。本文保留这条边界，并把2027年第一期86,301辆的消耗速度列为最近的复核点。</p>
+<h3>未确认事项与处理口径</h3>
+<p>其一，英文母稿中段受付费墙限制，其中德国对华出口减少152亿欧元、法意荷对华出口两位数增长、德国企业研发占GDP约2.1%、汽车占企业研发过半、2020至2024年德国电子与制药等高端产业仅新增9,000个岗位等数字，仅见中文转述，未作独立量化结论。其二，「四业占德国制造业增加值一半以上、其他成员国约三成」未见逐年官方拆分表，按作者口径引用。其三，2025年自华进口5,740亿与Comext5,599.90亿的口径差约140亿欧元，官方未给逐项调节表，双口径并列。其四，2026年混动出口量与年度折算基准存在海关、媒体与行业口径并存，仅采用法规口径的2025年30.24万辆与200天19.178万辆。其五，(EU)2026/2614在2027年6月18日到期后的最终裁定、中国车企欧洲本地工厂投产兑现率、2026年欧盟新车注册国别拆分、日刊后編独立增补内容，均未落地或未取得，列为观察点。</p>
+
+<h3>与第239篇SVI框架的互证</h3>
+<p>第239篇《当老师变成学生》用结构性脆弱指数（SVI）观察德国汽车工业内部五个层面的同向恶化，五项标准化变化z值介于−1.18至＋1.67。本篇从欧盟总量与部门错位切入，两者合起来，把「中国冲击」从一个外部归因还原成内部识别问题：外部压力是真实的，压力落在哪里，由本国过去的资产配置决定。第245篇《别把台海当成霍尔木兹》则提供另一条方法纪律：地缘叙事不能直接翻译成成本曲线，风险传导要看具体通道。本篇的配额属数量上限冲击，与霍尔木兹式价格冲击不同，不能套用同一套成本传导模型。</p>
+<p>三篇合读，可以给出一条贯穿的投研底线。先问冲击通过哪条通道进入（价格、数量、规则、保费），再问它落在哪个部门、哪个区域、哪张资产负债表上，最后才问资产价格是否已经把这条通道定价。跳过前两步、直接把标题里的「冲击」二字折成仓位，是这套系列报告反复拆解的同一类错误。</p>
+<h3>后续跟踪日历</h3>
+<p>第一项是2027年3月一期86,301辆中国配额的消耗节奏与证书分配透明度。第二项是2027年6月18日临时措施到期后的最终裁定。第三项是2027年二季度起德国电子、制药等前沿产业就业净增是否抬升。第四项是2028年前后匈牙利塞格德、西班牙萨拉戈萨与巴塞罗那项目的实质性整车认定进度。第五项是2028至2034年欧盟预算谈判中CAP占比的实质变化。五项按时间排列，任何一项落地都应对照第九节的四条可证伪指标更新判断。</p>
+<h3>主要数据来源</h3>
+<ul class="src">
+<li>Eurostat Comext Factsheet「European Union, Trade in goods with China」，2026年更新；Eurostat Statistics Explained「EU trade with China - latest developments」，数据提取2026年11月；Eurostat News ddn-20261126-1（2026-11-26）、ddn-20260826-1（2026-08-26）。</li>
+<li>欧盟委员会实施条例(EU)2026/2614，2026-11-23通过、11-24刊载官方公报、12-1生效；欧委会DiversifyEU一揽子IP/26/2720与QANDA_26_2721，2026-12-09。</li>
+<li>Destatis「Employment National Accounts」（2026-08-14）与2026H1制造业就业发布；Bundesagentur für Arbeit「Employment in the manufacturing sector fell by 177,000」（2026-26）；VDA「Annual Figures」（最后修改2026-04-13）与2026-04-16新闻稿。</li>
+<li>ACEA「The Automobile Industry Pocket Guide 2026」；欧洲议会研究局EPRS「EU-China trade and investment relations」（2026）；欧盟中国商会与罗兰贝格《中国企业在欧盟发展报告2026/2027》（2026-12-11）；Merics「Germany: From mutual benefit to existential competition with China」（ETNC 2026）。</li>
+<li>Agathe Demarais,「Europe's 'China Shock' Is Really a German Malaise」,Foreign Policy,2026-12-14；《新闻周刊》日本版前編，2026-12-24。</li>
+<li>本库互证：第239篇《当老师变成学生》、第245篇《别把台海当成霍尔木兹》、《中国EV支援37兆円》底稿、《Hugging_Face开源AI》与《中国科学论文三篇》底稿。</li>
+</ul>
+
+<div class="disc">免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。本报告为研究材料，非投资建议。数据截止2026年12月24日；全部实盘核验输入为公开一手数据，未使用模拟观测。</div>
+
+<div class="foot"><span>张德鸿投研团队 · 系列报告第246篇 · 最终完成稿</span><span>数错了车 · 2026-12-24</span></div>
+</section>
+</main>
+</body>
+</html>
